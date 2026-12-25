@@ -1,0 +1,129 @@
+/* 도감 자료. 분야(테마)마다 한 묶음입니다. 새 분야는 묶음 하나와 art.js의 그림만 더하면 됩니다.
+   b = [기름짐, 고소함, 부드러움, 쫄깃함] 1~5, s = 처음 맛 점수. 둘 다 참고용 초안입니다.
+   lo, hi = 100g 시세(원). 시세를 못 찾은 부위에는 넣지 않습니다. */
+const AXES = ['기름짐', '고소함', '부드러움', '쫄깃함'];
+const THEMES = {};
+
+THEMES.tuna = {
+  name: '참치', kindTab: '어종', kindTitle: '어종 소개', kindLabel: '어종', piece: 10, unit: 'p',
+  priceNote: '온라인 판매가를 모은 값',
+  kinds: ['참다랑어', '눈다랑어', '황다랑어', '남방참다랑어', '황새치'],
+  views: [['side', '옆모습'], ['cross', '자른 면']],
+  regions: ['aka', 'chu', 'oto', 'kama', 'bae', 'tail'].map(id => ({ id, cuts: [id] })),
+  cuts: {
+    aka: { name: '적신', alt: '붉은 속살', where: '등 쪽', kind: '참다랑어', d: '담백하면서 진한 붉은 살입니다.', b: [1, 2, 4, 2], s: 7.5, lo: 6500, hi: 10000, xy: [1.6, 1.6], c: '#A3252F', f: 2 },
+    chu: { name: '주도로', alt: '중뱃살', where: '배 가운데', kind: '참다랑어', d: '고소함과 살맛의 균형이 좋고, 힘줄이 있어 씹는 맛도 있습니다.', b: [4, 4, 4, 2], s: 9, lo: 8100, hi: 13440, xy: [3.7, 2.2], c: '#D9707A', f: 5 },
+    oto: { name: '오도로', alt: '대뱃살', where: '배 앞쪽', kind: '참다랑어', d: '가장 기름지고 입에서 녹는 살입니다.', b: [5, 5, 5, 1], s: 9.5, lo: 13520, hi: 13520, xy: [4.9, 1.1], c: '#F0A8A6', f: 9 },
+    kama: { name: '가마', alt: '아가미 옆 살', where: '가슴지느러미 자리', kind: '참다랑어', d: '겉은 녹고 속은 쫄깃합니다. 한 마리에서 몇 점만 나옵니다.', b: [5, 5, 4, 3], s: 9.5, lo: 9000, hi: 9000, xy: [4.8, 3.6], c: '#E58A88', f: 8, note: '가마 시세는 뼈가 붙은 덩어리 값일 수 있습니다.' },
+    bae: { name: '배꼽', alt: '뱃살 맨 앞 끝', where: '배 앞쪽 아래', kind: '참다랑어', d: '기름지면서 꼬들꼬들하게 씹힙니다.', b: [4, 4, 2, 5], s: 9, lo: 10400, hi: 14640, xy: [4.3, 4.6], c: '#F5C4BC', f: 7 },
+    tail: { name: '꼬리', alt: '꼬리 앞 살', where: '꼬리 쪽', kind: '', d: '지방이 적고 쫄깃한 살입니다.', b: [1, 2, 2, 4], s: 6.5, xy: [1.4, 4.5], c: '#B5434A', f: 3 },
+    mek: { name: '메까', alt: '황새치 살', where: '몸통', kind: '황새치', d: '담백하고 부드럽습니다. 다랑어가 아니라 새치입니다.', b: [2, 3, 4, 2], s: 6, lo: 3600, hi: 3600, xy: [2.4, 2.3], c: '#F3D9C6', f: 3 },
+    akami: { name: '아까미', alt: '눈다랑어 붉은 살', where: '등 쪽', kind: '눈다랑어', d: '담백하고 가벼운 붉은 살입니다.', b: [1, 1, 3, 3], s: 6, lo: 5440, hi: 5440, xy: [1, 3.4], c: '#BC3B3F', f: 1, note: '메뉴의 아까미를 눈다랑어로 본 것은 추정입니다.' },
+    bok: { name: '복육', alt: '눈다랑어 뱃살', where: '배 쪽', kind: '눈다랑어', d: '적당히 고소한 뱃살입니다.', b: [3, 3, 3, 3], s: 7, xy: [3.2, 3.4], c: '#DE8C86', f: 4, note: '메뉴의 복육을 눈다랑어로 본 것은 추정입니다.' }
+  },
+  maps: [['', ['aka', 'chu', 'oto', 'kama', 'bae', 'tail', 'mek', 'akami', 'bok']]],
+  src: [['부위 · YTN', 'https://www.ytn.co.kr/_ln/0120_201501141006418009'], ['부위 설명', 'https://merriman-and-co.tistory.com/728'], ['어종 · YTN', 'https://www.ytn.co.kr/_ln/0120_201501131027587283'], ['시세 · 서림참치', 'https://www.foodspring.co.kr/seller/2188'], ['시세 · 튜나타임', 'https://tunatime.co.kr/cham/?idx=248'], ['시세 · G마켓', 'https://item.gmarket.co.kr/Item?goodscode=965065861']]
+};
+
+const BANG = { lo: 7380, hi: 17600 };
+THEMES.bangeo = {
+  name: '방어', kindTab: '크기', kindTitle: '크기와 제철', kindLabel: '크기', piece: 10, unit: 'g',
+  priceNote: '부위 구분 없는 방어회 값. 덩어리가 싸고 썬 회가 비쌉니다',
+  kinds: ['대방어', '중방어', '소방어', '부시리'],
+  views: [['side', '옆모습'], ['cross', '자른 면']],
+  regions: ['deung', 'jung', 'bae', 'baekkop', 'gama', 'kkori', 'bol', 'sai'].map(id => ({ id, cuts: [id] })),
+  cuts: {
+    deung: { ...BANG, name: '등살', alt: '등 쪽 살', where: '등 쪽', d: '담백하고 깔끔합니다. 살이 단단해 씹는 맛이 있습니다.', b: [2, 2, 3, 4], s: 7, xy: [1.8, 3.6], c: '#D0706C', f: 2, edge: 1 },
+    jung: { ...BANG, name: '중뱃살', alt: '등살과 뱃살 사이', where: '옆구리', d: '등살과 뱃살 사이라 담백함과 고소함이 반반입니다.', b: [3, 4, 4, 3], s: 8, xy: [3.1, 2.8], c: '#E2938B', f: 4, edge: 1 },
+    bae: { ...BANG, name: '뱃살', alt: '흰빛이 도는 뱃살', where: '배 쪽', d: '지방이 많아 고소하고 부드럽습니다. 묵은지와 잘 어울립니다.', b: [5, 5, 5, 2], s: 9, xy: [4.8, 1.5], c: '#F3C3B8', f: 8 },
+    baekkop: { ...BANG, name: '배꼽살', alt: '내장을 감싸는 살', where: '배 아래쪽', d: '꼬들꼬들하고 고소합니다. 대방어에서도 몇 점만 나옵니다.', b: [4, 5, 2, 5], s: 9, xy: [4.4, 4.7], c: '#F7D8CC', f: 7 },
+    gama: { ...BANG, name: '가마살', alt: '목살', where: '아가미와 지느러미 사이', d: '지방이 많고 쫄깃합니다. 구이로도 먹습니다.', b: [5, 5, 4, 4], s: 9.5, xy: [4.7, 3.3], c: '#E9A99C', f: 8 },
+    kkori: { ...BANG, name: '꼬리살', alt: '꼬리 앞 살', where: '꼬리 쪽', d: '근육이 많아 탄탄하고 쫀득합니다.', b: [1, 2, 2, 5], s: 6.5, xy: [1.2, 4.7], c: '#C25F5E', f: 2, edge: 1 },
+    bol: { ...BANG, name: '볼살', alt: '머리에서 나오는 살', where: '머리', d: '머리에서만 조금 나오는 특수 부위입니다. 쫀득하게 씹힙니다.', b: [2, 3, 3, 4], s: 8, xy: [2.5, 4.3], c: '#D88F80', f: 3 },
+    sai: { ...BANG, name: '사잇살', alt: '척추뼈에 붙은 붉은 살', where: '등뼈 둘레', d: '생김새와 맛이 육회와 비슷하고 붉은 살 맛이 진합니다.', b: [1, 3, 4, 2], s: 7, xy: [1.2, 1.6], c: '#8E2F35', f: 1 }
+  },
+  maps: [['', ['deung', 'jung', 'bae', 'baekkop', 'gama', 'kkori', 'bol', 'sai']]],
+  src: [['부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/35753'], ['부위 · 푸드아이콘', 'https://www.foodicon.co.kr/news/articleView.html?idxno=5063'], ['부위 · 매일신문', 'https://www.imaeil.com/page/view/2016122904524567485'], ['크기와 부시리 구별 · 아이뉴스24', 'https://www.inews24.com/view/1429725'], ['시세 · 헤럴드경제', 'https://biz.heraldcorp.com/article/10970111']]
+};
+
+const BUL = { lo: 4000, hi: 4000, note: '불고기용으로 묶어 파는 값입니다.' }, SAT = { lo: 4000, hi: 6980, note: '사태로 묶어 파는 값입니다.' }, YANG = { lo: 6000, hi: 6000, note: '양지로 묶어 파는 값입니다.' }, DS = { lo: 12000, hi: 12183, note: '등심으로 묶어 파는 값입니다.' }, JJIM = { lo: 9000, hi: 9000, note: '찜갈비 값이라 뼈 무게가 들어 있습니다.' };
+THEMES.beef = {
+  name: '소고기', kindTab: '등급', kindTitle: '소고기 등급', kindLabel: '등급', piece: 15, unit: 'g',
+  priceNote: '한우 1등급 이상 판매가',
+  kinds: ['한우 1++등급', '한우 1+등급', '한우 1등급', '한우 2·3등급', '수입'],
+  views: [['side', '옆모습']],
+  regions: [
+    { id: 'mok', name: '목심', where: '목', cuts: ['moksim'] },
+    { id: 'deung', name: '등심', where: '등 앞쪽', cuts: ['kkot', 'salchi', 'wit', 'arae'] },
+    { id: 'chae', name: '채끝', where: '등 뒤쪽', cuts: ['chaekkeut'] },
+    { id: 'an', name: '안심', where: '허리뼈 안쪽', cuts: ['ansim'] },
+    { id: 'gal', name: '갈비', where: '갈비뼈 둘레', cuts: ['kkotgalbi', 'galbisal', 'anchang', 'tosi', 'jebi', 'bon', 'cham', 'maguri'] },
+    { id: 'ap', name: '앞다리', where: '어깨와 앞다리', cuts: ['buchae', 'kkuri', 'apdari', 'deot', 'deopgae'] },
+    { id: 'yang', name: '양지', where: '가슴과 배', cuts: ['chadol', 'eopjin', 'chima', 'yangmeori', 'chimayang', 'eopan', 'apchima'] },
+    { id: 'seol', name: '설도', where: '엉덩이 아래쪽', cuts: ['bosup', 'seolgit', 'dogani', 'samgak', 'seolmeori'] },
+    { id: 'woo', name: '우둔', where: '엉덩이 안쪽', cuts: ['udun', 'hongdu'] },
+    { id: 'sa', name: '사태', where: '다리', cuts: ['arong', 'mungchi', 'apsa', 'dwitsa', 'sangbak'] }
+  ],
+  cuts: {
+    moksim: { ...BUL, name: '목심살', use: '국·불고기', d: '젤라틴이 많아 육즙이 풍부한 편입니다. 수육이나 전골에 씁니다.', b: [2, 3, 2, 4], s: 6.5, xy: [2.2, 3.7], c: '#9E3A33', f: 3 },
+    kkot: { ...DS, name: '꽃등심살', use: '구이', d: '등심 가운데 부분입니다. 마블링이 고르게 퍼져 부드럽고 육즙이 많습니다.', b: [4, 5, 4, 2], s: 9, xy: [4.1, 2.2], c: '#C2473F', f: 7 },
+    salchi: { name: '살치살', use: '구이', d: '눈꽃 같은 마블링이 입에서 녹습니다. 양이 적어 비싼 편입니다.', b: [5, 5, 5, 1], s: 9.5, lo: 19000, hi: 19000, xy: [4.9, 1.1], c: '#D4605A', f: 10 },
+    wit: { ...DS, name: '윗등심살', use: '구이·샤브샤브', d: '목에 가까운 등심입니다. 씹는 맛과 고소함이 함께 있습니다.', b: [3, 4, 3, 3], s: 8, c: '#BC443C', f: 5 },
+    arae: { ...DS, name: '아래등심살', use: '구이·샤브샤브', d: '채끝에 가까운 등심입니다. 결이 고른 편입니다.', b: [3, 4, 4, 2], s: 8, c: '#BF4840', f: 5 },
+    chaekkeut: { name: '채끝살', use: '구이·스테이크', d: '결이 곱고 부드럽습니다. 안심의 부드러움과 등심의 고소함을 함께 갖췄습니다.', b: [3, 4, 4, 2], s: 9, lo: 13000, hi: 13000, xy: [3.2, 1.9], c: '#C75B4C', f: 6 },
+    ansim: { name: '안심살', use: '구이·스테이크', d: '가장 부드럽고 지방이 적어 담백합니다. 오래 익히면 퍽퍽해집니다.', b: [1, 3, 5, 1], s: 8.5, lo: 16000, hi: 16170, xy: [1.3, 1.1], c: '#A8302F', f: 2 },
+    kkotgalbi: { name: '꽃갈비', use: '구이', d: '마블링이 좋고 살이 두툼합니다. 부드러우면서 쫄깃합니다.', b: [5, 5, 4, 3], s: 9.5, xy: [4.8, 2.7], c: '#CE5B52', f: 9 },
+    galbisal: { name: '갈비살', use: '구이', d: '갈비뼈 사이 살을 발라낸 것입니다. 고소하고 씹는 맛이 있습니다.', b: [4, 5, 3, 4], s: 8.5, lo: 16000, hi: 16000, xy: [4, 3.6], c: '#C65049', f: 6 },
+    anchang: { name: '안창살', use: '구이', d: '굵은 결이 쫄깃하고 육즙이 고소합니다. 내장 옆이라 향이 진합니다.', b: [3, 5, 3, 4], s: 9, lo: 21000, hi: 21000, xy: [3.1, 3.9], c: '#8F2A2C', f: 4, st: 'grain' },
+    tosi: { name: '토시살', use: '구이', d: '지방이 적지만 부드럽고 풍미가 진합니다. 향이 강해 호불호가 있습니다.', b: [2, 4, 4, 3], s: 8.5, lo: 21000, hi: 21000, xy: [1.8, 2.9], c: '#7E2428', f: 2, st: 'grain' },
+    jebi: { name: '제비추리', use: '구이', d: '길쭉한 살입니다. 기름기가 적고 쫄깃하지만 질기지 않습니다.', b: [1, 3, 3, 4], s: 8, lo: 15750, hi: 15750, note: '1++ 등급 값이라 다른 부위보다 높게 잡혔습니다.', xy: [1.2, 4.1], c: '#8A2A2E', f: 1, st: 'grain' },
+    bon: { ...JJIM, name: '본갈비', use: '구이·찜', d: '앞쪽 갈비입니다. 살과 지방, 뼈가 함께 붙어 있습니다.', b: [4, 4, 3, 4], s: 8, c: '#C4504A', f: 6, st: 'rib' },
+    cham: { ...JJIM, name: '참갈비', use: '찜·탕', d: '뒤쪽 갈비입니다. 오래 익히는 찜과 탕에 많이 씁니다.', b: [4, 4, 3, 4], s: 7.5, c: '#BF4C46', f: 6, st: 'rib' },
+    maguri: { name: '마구리', use: '탕·장조림', d: '갈비 양쪽 끝부분입니다. 국물을 내기에 좋습니다.', b: [3, 3, 2, 4], s: 6, c: '#B34741', f: 4, st: 'rib' },
+    buchae: { name: '부채살', use: '구이', d: '가운데 힘줄이 쫀득하고 씹을수록 감칠맛이 납니다. 낙엽살이라고도 합니다.', b: [3, 4, 4, 3], s: 8.5, lo: 14000, hi: 14000, xy: [2.8, 2.9], c: '#B8423D', f: 5, st: 'tendon' },
+    kkuri: { name: '꾸리살', use: '육회·국', d: '지방이 적고 조금 쫄깃합니다. 육회로 많이 먹습니다.', b: [1, 3, 3, 3], s: 7.5, xy: [1.3, 2.8], c: '#A13430', f: 1 },
+    apdari: { ...BUL, name: '앞다리살', use: '불고기·국', d: '많이 움직이는 근육이라 살맛이 진한 편입니다.', b: [2, 3, 3, 3], s: 6.5, xy: [2.4, 2.6], c: '#A9493F', f: 2 },
+    deot: { name: '갈비덧살', use: '구이·장조림', d: '갈비 바깥쪽에 덮인 앞다리 살입니다.', b: [3, 4, 3, 3], s: 7.5, c: '#B0483F', f: 4 },
+    deopgae: { name: '부채덮개살', use: '불고기·국', d: '부채살 안쪽을 덮은 얇은 살입니다.', b: [2, 3, 3, 3], s: 6.5, c: '#A8463D', f: 3 },
+    chadol: { name: '차돌박이', use: '구이·샤브샤브', d: '희고 단단한 지방이 박혀 있어 얇게 썰어 굽습니다. 고소하고 꼬들합니다.', b: [5, 5, 2, 5], s: 8.5, lo: 9000, hi: 9000, xy: [4.8, 4.7], c: '#B6413B', f: 6, st: 'stripe' },
+    eopjin: { name: '업진살', use: '구이·수육', d: '살과 지방이 층을 이룹니다. 육즙이 많고 고소합니다.', b: [5, 5, 4, 3], s: 9, lo: 18880, hi: 18880, xy: [4.5, 3.3], c: '#C04A42', f: 8, st: 'layer' },
+    chima: { name: '치마살', use: '구이·육회', d: '결이 뚜렷하고 육즙이 풍부합니다. 은은한 단맛이 납니다.', b: [3, 4, 4, 3], s: 9, lo: 13000, hi: 13000, xy: [3.6, 2.9], c: '#C0504A', f: 5, st: 'grain' },
+    yangmeori: { ...YANG, name: '양지머리', use: '국·수육', d: '단단한 편이지만 오래 끓이면 국물이 진해집니다.', b: [3, 4, 1, 5], s: 7, xy: [3.2, 4.8], c: '#A8453C', f: 4 },
+    chimayang: { ...YANG, name: '치마양지', use: '국·장조림', d: '결대로 잘 찢어져 육개장이나 장조림에 씁니다.', b: [2, 4, 2, 4], s: 7, xy: [2.6, 4.3], c: '#A9483F', f: 3, st: 'grain' },
+    eopan: { name: '업진안살', use: '구이·탕', d: '업진살 안쪽의 얇은 살입니다.', b: [4, 4, 3, 4], s: 8, c: '#B54840', f: 6, st: 'layer' },
+    apchima: { name: '앞치마살', use: '구이·국', d: '치마살과 이어진 배 뒤쪽 살입니다.', b: [3, 4, 3, 4], s: 7.5, c: '#B24B43', f: 4, st: 'grain' },
+    bosup: { ...BUL, name: '보섭살', use: '스테이크·산적', d: '엉덩이 위쪽 살입니다. 설도 가운데 부드러운 편입니다.', b: [2, 3, 3, 3], s: 7, xy: [2, 2.3], c: '#B0483F', f: 3 },
+    seolgit: { ...BUL, name: '설깃살', use: '불고기·산적', d: '넓적다리 바깥쪽 살입니다. 결이 거칠고 담백합니다.', b: [1, 2, 2, 4], s: 6, xy: [1.7, 4], c: '#A6433B', f: 2 },
+    dogani: { ...BUL, name: '도가니살', use: '불고기·국', d: '무릎뼈 위쪽 살입니다. 담백하고 씹는 맛이 강합니다.', b: [1, 2, 2, 4], s: 6, xy: [1.1, 4], c: '#A03E38', f: 1 },
+    samgak: { name: '삼각살', use: '구이·불고기', d: '설도 앞쪽의 세모난 살입니다.', b: [3, 3, 3, 3], s: 7.5, c: '#B54B42', f: 4 },
+    seolmeori: { name: '설깃머리살', use: '국·불고기', d: '설깃살에 붙은 작은 살입니다.', b: [1, 2, 2, 4], s: 6, c: '#A5423B', f: 2 },
+    udun: { ...BUL, name: '우둔살', use: '육회·불고기·산적', d: '살코기가 많고 지방이 거의 없어 담백합니다.', b: [1, 2, 3, 3], s: 6.5, xy: [1.1, 3.2], c: '#A63A36', f: 1 },
+    hongdu: { name: '홍두깨살', use: '육회·장조림', d: '결이 거칠지만 고르고 단단합니다. 장조림과 육회에 씁니다.', b: [1, 2, 2, 4], s: 6.5, lo: 5000, hi: 5000, xy: [1.2, 4.6], c: '#A9403A', f: 1, st: 'grain' },
+    arong: { ...SAT, name: '아롱사태', use: '수육·찜·육회', d: '기름기가 적고 쫀득합니다. 오래 익힐수록 부드러워집니다.', b: [1, 3, 2, 5], s: 7.5, xy: [1.8, 4.9], c: '#8C2F2D', f: 1, st: 'tendon' },
+    mungchi: { ...SAT, name: '뭉치사태', use: '찜·국', d: '뒷다리 사태의 큰 덩어리입니다. 담백하고 쫄깃합니다.', b: [1, 2, 2, 5], s: 6.5, xy: [1.1, 5], c: '#8A2F2E', f: 1 },
+    apsa: { ...SAT, name: '앞사태', use: '국·찜', d: '앞다리 정강이 살입니다. 기름기가 적습니다.', b: [1, 2, 1, 5], s: 6, c: '#852C2C', f: 1, st: 'tendon' },
+    dwitsa: { ...SAT, name: '뒷사태', use: '국·찜', d: '뒷다리 정강이 살입니다. 오래 끓이는 요리에 씁니다.', b: [1, 2, 1, 5], s: 6, c: '#822B2B', f: 1, st: 'tendon' },
+    sangbak: { ...SAT, name: '상박살', use: '국·찜', d: '앞다리 위쪽 뼈에 붙은 살입니다.', b: [1, 2, 2, 5], s: 6, c: '#8A3030', f: 1 }
+  },
+  maps: [['구이', ['ansim', 'kkot', 'salchi', 'chaekkeut', 'kkotgalbi', 'galbisal', 'anchang', 'tosi', 'jebi', 'buchae', 'chadol', 'eopjin', 'chima']],
+    ['국·찜·육회', ['moksim', 'yangmeori', 'chimayang', 'arong', 'mungchi', 'udun', 'hongdu', 'kkuri', 'apdari', 'bosup', 'seolgit', 'dogani']]],
+  src: [['부위 분류와 쓰임', 'https://www.yugacrew.com/crewletter/beef-cuts-chart'], ['특수부위', 'https://www.yugacrew.com/crewletter/beef-special-cuts'], ['부위별 맛 · 아손', 'https://www.asonmall.com/MAGAZINE/?bmode=view&idx=169599703'], ['부위별 맛 · 명성축산', 'https://www.msmeat.kr/bbs/content.php?co_id=tabs'], ['등급 표시 · 농림축산식품부', 'https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do'], ['등급 번호', 'https://wikidocs.net/blog/@ranking/30223/'], ['시세 · 낙동강한우촌', 'https://ndhanwoo.co.kr/?act=shop.goods_list&GC=GD01'], ['시세 · 서울경제', 'https://www.sedaily.com/article/20129669'], ['시세 · 이마트몰', 'https://www.ssg.com/item/itemView.ssg?itemId=0000008290820'], ['시세 · 설로인', 'https://www.sirloin.co.kr/products/1100000228']]
+};
+for (const [id, t] of Object.entries(THEMES)) {
+  t.id = id;
+  for (const r of t.regions) {
+    for (const c of r.cuts) t.cuts[c].region = r.id;
+    if (!r.name) Object.assign(r, { name: t.cuts[r.cuts[0]].name, where: t.cuts[r.cuts[0]].where });
+    for (const c of r.cuts) if (!t.cuts[c].where) Object.assign(t.cuts[c], { where: r.where, alt: r.name + ' · ' + t.cuts[c].use });
+  }
+}
+const PRICE_DAY = '2026년 12월 25일';
+
+/* 처음 한 번만 넣는 기록: 12월 25일 메뉴 다섯 가지 */
+const FIRST_VISIT = { id: 'first-20261225', theme: 'tuna', date: '2026-12-25', shop: '', place: 'shop', memo: '', photos: [], items: [
+  ['실속', 29000, 25, ['mek', 'akami', 'bok', 'aka']],
+  ['기본가성비', 35000, 30, ['mek', 'akami', 'bok', 'aka', 'chu', 'oto', 'kama']],
+  ['기본', 42000, 30, ['mek', 'akami', 'bok', 'aka', 'chu', 'oto', 'kama', 'bae']],
+  ['고급', 54000, 30, ['mek', 'akami', 'bok', 'tail', 'aka', 'chu', 'oto', 'kama', 'bae']],
+  ['혼마고급', 44000, 20, ['aka', 'chu', 'oto', 'kama', 'bae']]
+].map(([name, price, amount, cuts], i) => ({ id: 'first-' + (i + 1), name, price, amount, unit: 'p', pw: 10, kind: '', cuts })) };

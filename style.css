@@ -42,7 +42,7 @@ main { flex: 1; padding-bottom: 24px; }
 .themes a, .switch button { min-height: var(--tap); display: grid; place-items: center; border-radius: var(--r); font-size: var(--f16); font-weight: 500; text-decoration: none; color: var(--ink); }
 .switch { background: var(--soft); } .switch button { font-size: var(--f15); color: var(--sub); }
 .themes [aria-current], .switch [aria-pressed=true] { background: #fff; font-weight: 700; color: var(--ink); } .switch [aria-pressed=true] { box-shadow: 0 1px 3px rgba(19, 38, 46, .16); }
-nav { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #fff; }
+nav { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #fff; }
 nav a { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: var(--f13); line-height: 1.2; font-weight: 500; color: var(--sub); text-decoration: none; }
 nav [aria-current] { color: var(--red); font-weight: 700; }
 
@@ -98,3 +98,12 @@ input[type=range] { width: 100%; height: 36px; margin: 0; accent-color: var(--re
 .notice { padding: 10px var(--pad); background: var(--high-bg); color: var(--high); font-size: var(--f14); font-weight: 600; }
 .none { padding: 28px var(--pad); color: var(--sub); text-align: center; }
 .ask { width: min(340px, calc(100vw - 40px)); padding: 22px 20px 18px; border: 0; border-radius: var(--r-l); color: var(--ink); } .ask p { margin-bottom: 18px; } dialog::backdrop { background: rgba(11, 21, 25, .5); }
+
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; } .versus h3 { grid-column: 1 / 3; display: flex; align-items: center; gap: 6px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--f14); font-weight: 600; color: var(--sub); } .versus h3:first-of-type { border: 0; padding-top: 0; } .versus > p { font-size: var(--f15); line-height: 1.45; margin-top: 3px; font-weight: 600; color: var(--low); } .versus > p.no { color: var(--high); }
+.versus h3 i, .meat i { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font: 700 var(--f12)/1 var(--body); }
+.pic { display: block; text-align: left; } .pic > b { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; border-radius: var(--r) var(--r) 0 0; font-size: var(--f15); } .pic.good > b { background: var(--low-bg); color: var(--low); } .pic.bad > b { background: var(--high-bg); color: var(--high); }
+.meat { position: relative; display: block; } .meat canvas { display: block; width: 100%; height: auto; border-radius: 0 0 var(--r) var(--r); background: #E9EDEE; } .meat i { position: absolute; margin: -10px 0 0 -10px; outline: 1.5px solid rgba(255, 255, 255, .85); }
+.tipbox { padding: 12px 14px; border-radius: var(--r); background: var(--soft); font-size: var(--f15); }
+.shots { display: grid; gap: 16px; } figure { margin: 0; } .shots button { display: block; width: 100%; border-radius: var(--r-l); overflow: hidden; background: var(--soft); } .shots img { display: block; width: 100%; height: auto; } figcaption { margin-top: 6px; font-size: var(--f14); color: var(--sub); }
+.todo li { position: relative; padding: 9px 0 9px 16px; border-top: 1px solid var(--line); font-size: var(--f15); } .todo li:first-child { border: 0; padding-top: 0; } .todo li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); } .todo li:first-child::before { top: .55em; }
+.zoom { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 60px 12px 16px; max-width: 480px; margin: 0 auto; }

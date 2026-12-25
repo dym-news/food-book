@@ -5,7 +5,7 @@ const dayText = s => { const [y, m, d] = s.split('-').map(Number); return (y ===
 const PLACE = { shop: '식당', mart: '마트·온라인' };
 
 /* 화면이 기억하는 것 */
-const S = { theme: 'tuna', page: 'cut', arg: '', sel: { tuna: 'chu', bangeo: 'bae', beef: 'kkot' }, view: 'side', map: 0, q: '', w: 50, from: '', visits: [], scores: {}, draft: null, cq: '', allCuts: false, urls: new Map() };
+const S = { theme: 'tuna', shop: 0, page: 'cut', arg: '', sel: { tuna: 'chu', bangeo: 'bae', beef: 'kkot' }, view: 'side', map: 0, q: '', w: 50, from: '', visits: [], scores: {}, draft: null, cq: '', allCuts: false, urls: new Map() };
 const T = () => THEMES[S.theme], scoreOf = (t, id) => S.scores[t + '.' + id] ?? THEMES[t].cuts[id]?.s;
 const go = (page, arg = '') => { location.hash = `#${S.theme}-${page}${arg ? '-' + arg : ''}`; };
 let toastTimer; const toast = m => { $('.toast')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div class="toast" role="status">${esc(m)}</div>`); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('.toast')?.remove(), 3000); };
@@ -18,7 +18,7 @@ const ask = (text, yes) => new Promise(ok => {
 
 /* 공통 조각 */
 const head = title => `<div class="band"><div class="top"><h1>${title}</h1><button class="btn main add" data-do="add">${ic(I.plus, 20, 2)}가격 넣기</button></div><div class="themes">${Object.values(THEMES).map(t => `<a href="#${t.id}-${S.page === 'c' ? 'cut' : S.page}"${t.id === S.theme ? ' aria-current="true"' : ''}>${t.name}</a>`).join('')}</div>`;
-const nav = () => `<nav aria-label="${T().name} 메뉴">${[['cut', '부위', S.theme === 'beef' ? I.meat : I.cut], ['taste', '맛', I.taste], ['kind', T().kindTab, S.theme === 'beef' ? I.kind : I.fish], ['price', '가격', I.price]].map(([p, n, d]) => { const on = p === S.page || p === 'price' && S.page === 'compare'; return `<a href="#${S.theme}-${p}"${on ? ' aria-current="page"' : ''}>${ic(d)}<span>${n}</span></a>`; }).join('')}</nav>`;
+const nav = () => `<nav aria-label="${T().name} 메뉴">${[['cut', '부위', S.theme === 'beef' ? I.meat : I.cut], ['taste', '맛', I.taste], ['pick', '고르기', I.check], ['kind', T().kindTab, S.theme === 'beef' ? I.kind : I.fish], ['price', '가격', I.price]].map(([p, n, d]) => { const on = p === S.page || p === 'price' && S.page === 'compare'; return `<a href="#${S.theme}-${p}"${on ? ' aria-current="page"' : ''}>${ic(d)}<span>${n}</span></a>`; }).join('')}</nav>`;
 const bars = (c, one) => `<div class="bars${one ? ' one' : ''}">${AXES.map((a, i) => `<div class="bar">${a}<span role="img" aria-label="5점 중 ${c.b[i]}점">${[1, 2, 3, 4, 5].map(v => `<i${v <= c.b[i] ? ' class="on"' : ''}></i>`).join('')}</span></div>`).join('')}</div>`;
 const step = (name, value, label, mode = 'numeric') => `<div class="step"><button type="button" data-step="${name}" data-dir="-1" aria-label="${label} 줄이기">${ic(I.minus, 20, 2)}</button><input data-num="${name}" inputmode="${mode}" autocomplete="off" aria-label="${label}" value="${value}" placeholder="0"><button type="button" data-step="${name}" data-dir="1" aria-label="${label} 늘리기">${ic(I.plus, 20, 2)}</button></div>`;
 const sources = () => `<details><summary>자료와 출처</summary><p>맛 막대와 처음 점수는 참고용 초안입니다. 드셔 보고 점수를 고치시면 세트 비교에 반영됩니다. 부위 경계와 이름은 가게마다 다를 수 있습니다.</p><p>시세는 ${PRICE_DAY}에 확인한 ${T().priceNote}입니다.</p><ul>${T().src.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></details>`;
@@ -41,10 +41,34 @@ PAGES.c = () => {
   const mine = S.visits.filter(v => v.theme === S.theme).flatMap(v => v.items.filter(i => i.cuts.length === 1 && i.cuts[0] === id).map(i => ({ v, i }))).sort((a, b) => b.v.date.localeCompare(a.v.date));
   return `<div class="band hero"><a class="icon" style="margin-left:-10px" href="#${S.theme}-cut" data-do="back" aria-label="뒤로">${ic(I.back)}</a><div class="row"><div><p class="where">${esc(c.kind || t.name)} · ${c.where}</p><h1>${c.name}</h1><p class="sub">${c.alt}</p></div>${slice(S.theme, c, 150)}</div><p style="margin-top:14px">${c.d}</p></div>
 <div class="box"><h2>맛 특징</h2>${bars(c, 1)}<div class="row rule"><div><h2>내 맛 점수</h2><p class="tiny">세트 비교에 이 점수를 씁니다</p></div><div class="score">${step('score:' + id, scoreOf(S.theme, id).toFixed(1), '맛 점수', 'decimal')}</div></div>
+<a class="btn" href="#${S.theme}-pick-${id}">${c.name} 고르는 법${ic(I.right, 18, 2)}</a>
 <div class="rule" style="display:grid;gap:10px"><h2>가격</h2><div class="row"><span>온라인 시세 100g</span><strong class="num">${marketText(c)}</strong></div>${c.lo ? `<p class="tiny">${c.note || t.priceNote + '입니다.'}</p>` : c.note ? `<p class="tiny">${c.note}</p>` : ''}
 <div class="row"><span>내 단품 기록</span><strong>${mine.length}건</strong></div>${mine.slice(0, 5).map(({ v, i }) => itemRow(v, i, dayText(v.date) + (v.shop ? ' · ' + v.shop : ''))).join('')}${mine.length < 3 ? '<p class="tiny">단품 기록이 3건 모이면 싼 편인지 알려 드립니다.</p>' : ''}</div>${sources()}</div>
 <div class="save" style="margin-top:auto"><button class="btn main big" data-do="add" data-with="${id}">이 부위 가격 넣기</button></div>`;
 };
+/* 고르는 법 */
+PAGES.pick = () => {
+  const t = T(), id = S.sel[S.theme], c = t.cuts[id], p = PICK[S.theme][id], r = t.regions.find(r => r.cuts.includes(id)), spots = marks(p.pic, p.rows), shop = SHOP[S.theme], where = shop[S.shop] || shop[0];
+  const many = t.regions.length > 9, names = many ? r.cuts : Object.keys(t.cuts);
+  const side = b => `<button class="pic ${b ? 'bad' : 'good'}" data-zoom="${b}" aria-label="${c.name} ${b ? '피할 것' : '좋은 것'} 그림 크게 보기"><b>${ic(b ? I.close : I.check, 18, 2.6)}${b ? '피할 것' : '좋은 것'}</b><span class="meat"><canvas width="360" height="270" data-meat="${b}"></canvas>${spots.map(([x, y], i) => `<i style="left:${(x / 3.6).toFixed(1)}%;top:${(y / 2.7).toFixed(1)}%">${i + 1}</i>`).join('')}</span></button>`;
+  return head('고르는 법') + `</div>${many ? `<div class="tabs" style="grid-template-columns:repeat(5,1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x === r}">${x.name}</button>`).join('')}</div>` : ''}
+<div class="box"><div class="chips slide">${names.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>
+<div class="row"><h2 class="name">${c.name}</h2><a class="btn" href="#${S.theme}-c-${id}" style="padding-right:10px">맛과 가격${ic(I.right, 18, 2)}</a></div>
+<div class="versus">${side(0)}${side(1)}${p.rows.map(([n, g, b], i) => `<h3><i>${i + 1}</i>${n}</h3><p>${g}</p><p class="no">${b}</p>`).join('')}</div>
+<p class="tipbox">${p.tip}</p>
+${p.ph ? `<h2>실제 사진</h2><div class="shots">${p.ph.map(k => `<figure><button data-shot="${k}" aria-label="사진 크게 보기"><img src="${PHOTO[k][0]}" alt="" width="400" height="300"></button><figcaption>${PHOTO[k][1]}</figcaption></figure>`).join('')}</div>` : ''}
+<div class="rule" style="display:grid;gap:12px"><h2>살 때 확인할 것</h2><div class="switch">${shop.map(([n], i) => `<button data-shop="${i}" aria-pressed="${shop[i] === where}">${n}</button>`).join('')}</div><ul class="todo">${where[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
+<details><summary>자료와 출처</summary><p>비교 그림은 차이가 잘 보이도록 그린 것이라 실제 고기보다 뚜렷합니다. ${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}${p.ph ? '' : '이 부위는 쓸 수 있는 실제 사진을 찾지 못했습니다. '}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${p.ph ? `<p>사진: Unsplash · ${p.ph.map(k => PHOTO[k][2]).join(', ')}</p>` : ''}</details></div>`;
+};
+/* 비교 그림은 한 번 그린 것을 16장까지 기억해 둡니다 */
+const drawn = new Map();
+function paintMeat(root = document) {
+  const id = S.sel[S.theme], p = PICK[S.theme][id];
+  for (const el of $$('canvas[data-meat]', root)) { const bad = +el.dataset.meat, key = S.theme + id + bad; requestAnimationFrame(() => {
+    if (!drawn.has(key)) { if (drawn.size > 15) drawn.clear(); const m = document.createElement('canvas'); meat(m, p.pic, p.rows, bad, 17); drawn.set(key, m); }
+    el.getContext('2d').drawImage(drawn.get(key), 0, 0); }); }
+}
+const showBig = html => { document.body.insertAdjacentHTML('beforeend', `<dialog class="view">${html}<button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return v; };
 /* 맛 지도 */
 function place(ids) {
   const W = Math.min(480, innerWidth) - 40, H = 380, p = ids.map(id => { const [x, y] = T().cuts[id].xy; return { id, x: 34 + (x - 1) / 4 * (W - 68), y: 46 + (5 - y) / 4 * (H - 92) }; });
@@ -149,11 +173,11 @@ function draw() {
   document.documentElement.dataset.theme = S.theme;
   $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
   const full = S.page === 'add' || S.page === 'c', html = PAGES[S.page]();
-  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics();
+  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics(); if (S.page === 'pick') { paintMeat(); const row = $('.chips.slide'), on = $('.chips.slide [aria-pressed=true]'); row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
 }
 async function route() {
   const [t, p, a] = location.hash.slice(1).split('-'), was = S.theme + S.page + S.arg;
-  if (THEMES[t]) S.theme = t; S.page = PAGES[p] ? p : 'cut'; S.arg = a || '';
+  if (THEMES[t]) S.theme = t; S.page = PAGES[p] ? p : 'cut'; S.arg = a || ''; if (S.page === 'pick' && PICK[S.theme][S.arg]) S.sel[S.theme] = S.arg;
   if (S.page === 'add') { if (!S.draft) startDraft('new'); S.theme = S.draft.theme; }
   draw(); if (was !== S.theme + S.page + S.arg && !(S.page === 'cut' && was.endsWith('cut'))) scrollTo(0, 0);
 }
@@ -191,7 +215,7 @@ const DO = {
   async backup() { try { const a = document.createElement('a'); a.href = URL.createObjectURL(await makeBackup()); a.download = `food-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast('백업 파일을 내려받습니다.'); } catch (e) { toast('백업 파일을 만들지 못했습니다.'); } }
 };
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut]'); if (!el) return; const d = el.dataset;
+  const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-zoom],[data-shop]'); if (!el) return; const d = el.dataset;
   if (d.do) return DO[d.do](el, e);
   if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; return draw(); }
   if (d.cut) { S.sel[S.theme] = d.cut; const x = $('.chips.slide')?.scrollLeft; draw(); if (x && $('.chips.slide')) $('.chips.slide').scrollLeft = x; return; }
@@ -202,7 +226,10 @@ document.addEventListener('click', async e => {
   if (d.pick) { const c = S.draft.item.cuts; return setCuts(c.includes(d.pick) ? c.filter(x => x !== d.pick) : [...c, d.pick]); }
   if (d.own) { S.cq = ''; $('[data-cq]').value = ''; return setCuts([...new Set([...S.draft.item.cuts, 'x:' + d.own.slice(0, 20)])]); }
   if (d.unphoto) { S.draft.visit.photos = S.draft.visit.photos.filter(p => p !== d.unphoto); $('#photos').innerHTML = photoBox(); pics(); return keepDraft(); }
-  if (d.photo) { document.body.insertAdjacentHTML('beforeend', `<dialog class="view"><img data-img="${d.photo}" alt="등록한 사진"><button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return pics(v); }
+  if (d.photo) return pics(showBig(`<img data-img="${d.photo}" alt="등록한 사진">`));
+  if (d.shot) return showBig(`<img src="${PHOTO[d.shot][0]}" alt="${esc(PHOTO[d.shot][1])}">`);
+  if (d.zoom) return paintMeat(showBig(`<div class="zoom">${$$('.versus .pic').map(b => `<div class="${b.className}">${b.innerHTML}</div>`).join('')}</div>`));
+  if (d.shop) { S.shop = +d.shop; const y = scrollY; draw(); return scrollTo(0, y); }
   if ('shut' in d) return el.closest('dialog').close();
   if (d.edit || d.visit || d.more) { const [vid, iid] = (d.edit || d.visit || d.more).split('/'), v = S.visits.find(x => x.id === vid); await dropDraft(); startDraft(d.edit ? 'edit' : d.visit ? 'visit' : 'more', v, iid && v.items.find(x => x.id === iid)); return go('add'); }
 });

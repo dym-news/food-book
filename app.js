@@ -294,7 +294,7 @@ document.addEventListener('click', async e => {
   if (d.unphoto) { S.draft.visit.photos = S.draft.visit.photos.filter(p => p !== d.unphoto); $('#photos').innerHTML = photoBox(); pics(); return keepDraft(); }
   if (d.photo) return pics(showBig(`<img data-img="${d.photo}" alt="등록한 사진">`));
   if (d.shot) return showBig(`<img src="${PHOTO[d.shot][0]}" alt="${esc(PHOTO[d.shot][1])}">`);
-  if (d.big) { const id = S.sel[S.theme], [k, name, , , look] = looks().p[1][d.big]; return void showBig(`<div class="zoom">${slab(S.theme, id, +d.big)}<h2>${T().cuts[id].name} · ${name}</h2><p>${look}</p>${REAL(k) ? `<img src="${tileSrc(k)}" alt="" width="480" height="360"><p>이런 무늬를 가까이에서 찍은 실제 사진입니다. 부위는 다를 수 있습니다.</p>` : ''}</div>`); }
+  if (d.big) { const id = S.sel[S.theme], [k, name, , , look] = looks().p[1][d.big]; return void showBig(`<div class="zoom">${slab(S.theme, id, +d.big)}<h2>${T().cuts[id].name} · ${name}</h2><p>${look}</p>${REAL(k) ? `<img src="${tileSrc(k)}" alt="" width="480" height="360"><p>이런 무늬를 가까이에서 찍은 실제 사진입니다. 어두운 그늘은 밝게 고쳤고, 부위는 다를 수 있습니다.</p>` : ''}</div>`); }
   if (d.look) { const g = d.look[0], i = +d.look.slice(1); S.look[g] = S.look[g] === i ? null : i; S.look.last = g; $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', S.look[b.dataset.look[0]] === +b.dataset.look.slice(1))); return void ($('#answer').innerHTML = lookBar()); }
   if (d.shop) { S.shop = +d.shop; const y = scrollY; draw(); return scrollTo(0, y); }
   if ('shut' in d) return el.closest('dialog').close();

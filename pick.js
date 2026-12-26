@@ -10,8 +10,8 @@ const TILE = {
   none: ['무늬 없는 살', '흰 줄이 거의 없는 살코기', 'Eiliv Aceron'],
   grain: ['나란한 결', '굵은 결이 한 방향으로 이어짐', 'Jakob Trost'],
   seam: ['굵은 지방 줄', '흰 지방 줄이 살을 가르고 지나감', 'yang jia'],
-  film: ['두껍게 덮인 막', '흰 막과 지방이 겉을 덮음', 'Cristi Caval'],
-  shank: ['살 사이 흰 막', '얇은 막이 살과 살을 나눔', 'Cristi Caval'],
+  film: ['두껍게 덮인 막', '흰 막과 지방이 겉을 덮음'],
+  shank: ['살 사이 흰 막', '얇은 막이 살과 살을 나눔'],
   cube: ['깔끔한 살코기', '막이 거의 없고 살이 고름', 'Satmar Meats'],
   bits: ['막이 군데군데', '흰 막과 지방이 드문드문 붙음', 'Satmar Meats'],
   lay: ['살과 지방이 번갈아', '붉은 살과 흰 지방이 비슷하게 섞임', 'Daniel'],
@@ -45,8 +45,9 @@ const TILE = {
   'm-bangeo-bol2': ['거뭇한 살', '갈색이 돌고 칙칙함'],
   'm-bangeo-sai1': ['선명한 붉은 살', '진한 붉은색에 윤기가 있음'],
   'm-bangeo-sai2': ['갈색으로 변한 살', '검거나 갈색으로 변함'],
-  pgood: ['고른 세 겹', '살이 지방보다 넓고 겹이 또렷함'],
+  pgood: ['고른 세 겹', '겹이 또렷하고 오돌뼈가 안쪽에 박힘'],
   plean: ['살이 많은 겹', '지방 겹이 얇고 오돌뼈가 없음'],
+  pend: ['끝에 걸친 오돌뼈', '오돌뼈가 가장자리에 치우침'],
   pfat: ['지방이 더 많은 겹', '흰 지방 겹이 살보다 두꺼움'],
   lcap: ['두꺼운 겉 지방', '가장자리의 흰 띠가 손가락 굵기만 함']
 };
@@ -83,7 +84,7 @@ const FAM = {
   bred: { t: '살 상태', tone: 0, p: [['m-bangeo-sai1', 'best', '방금 손질한 색입니다. 바로 드세요.'], ['m-bangeo-sai2', 'no', '가장 빨리 변하는 부위입니다. 비린 맛이 강하니 피하세요.']] }
 };
 Object.assign(FAM, {
-  pbelly: { t: '겹 무늬', fat: 1, p: [['pgood', 'best', '살과 지방이 7 대 3쯤이면 고소하면서 덜 느끼합니다.'], ['plean', 'ok', '뒤쪽 배에서 나온 삼겹살입니다. 담백하지만 조금 뻑뻑할 수 있습니다.'], ['pfat', 'no', '구우면 기름만 많이 나옵니다. 겉 지방은 1cm를 넘지 않는 것이 좋습니다.']] },
+  pbelly: { t: '겹 무늬', fat: 1, p: [['pgood', 'best', '오돌뼈가 한쪽 끝에서 4분의 1에서 가운데 사이에 있으면 갈비 쪽 삼겹살이라 구이에 가장 좋습니다.'], ['plean', 'ok', '뒤쪽 배에서 나온 삼겹살입니다. 담백하지만 조금 뻑뻑할 수 있습니다.'], ['pend', 'ok', '갈비 쪽에서 멀어진 뒤쪽에 가깝습니다. 구이보다 수육이나 찌개에 어울립니다.'], ['pfat', 'no', '구우면 기름만 많이 나옵니다. 겉 지방은 1cm를 넘지 않는 것이 좋습니다.']] },
   pneck: { t: '지방 무늬', fat: 1, p: [['net', 'best', '살 사이로 지방이 고르게 퍼졌습니다. 구이로 가장 좋습니다.'], ['fine', 'ok', '담백한 목살입니다. 수육이나 찌개에도 잘 맞습니다.'], ['none', 'use', '구우면 퍽퍽하기 쉽습니다. 얇게 썰어 볶거나 삶아 드세요.'], LUMP] },
   pjowl: { t: '지방 줄무늬', fat: 1, p: [['snow', 'best', '고운 지방 줄이 촘촘한 항정살입니다. 아삭하고 고소합니다.'], ['net', 'ok', '지방이 조금 적어 덜 느끼합니다. 구이로 괜찮습니다.'], ['none', 'chk', '흰 지방 줄이 없으면 항정살이 아닐 수 있습니다. 부위를 물어보세요.'], LUMP] },
   psoft: { t: '지방 무늬', fat: 1, p: [['net', 'best', '부드럽고 고소한 무늬입니다. 센 불에 짧게 구우세요.'], ['fine', 'ok', '담백한 편입니다. 너무 익히지 않으면 부드럽습니다.'], FILMED, LUMP] },
@@ -176,7 +177,7 @@ const PICK = {
     sangbak: { fam: 'soup', own: 1, tip: '오래 끓이는 국과 찜에 쓰는 부위입니다. 구이용으로는 질깁니다.' }
   },
   pork: {
-    samgyeop: { fam: 'pbelly', own: 1, tip: '포장 밑에 겹쳐 둔 조각까지 보세요. 오돌뼈가 보이면 갈비 쪽 앞삼겹이고, 없으면 뒤쪽 삼겹입니다.', ph: ['psam'] },
+    samgyeop: { fam: 'pbelly', own: 1, tip: '포장 밑에 겹쳐 둔 조각까지 보세요. 지방 반대쪽 면이 매끈하게 이어진 것이 좋고, 울퉁불퉁하면 다른 부위를 붙인 것일 수 있습니다.', ph: ['psam'] },
     ogyeop: { fam: 'pbelly', own: 1, tip: '껍질이 붙어 있어 겉 지방이 삼겹살보다 조금 두껍습니다. 1.5cm 안쪽이면 좋습니다.', ph: ['psam'] },
     moksim: { fam: 'pneck', tip: '가운데 큰 살 하나에 작은 살이 둘러 붙은 모양이 목살입니다. 큰 지방 덩어리가 없는지 보세요.', ph: ['pneck'] },
     hangjeong: { fam: 'pjowl', own: 1, tip: '한 마리에서 200~400g만 나옵니다. 지방 줄이 촘촘하고 흰 것을 고르세요.', ph: ['phang'] },
@@ -231,6 +232,6 @@ const PICK_SRC = {
   tuna: [['힘줄 무늬 보는 법 · 마루코수산', 'https://www.maruko-fish.co.jp/tuna-saku.html'], ['부위별 덩어리 고르기 · 사라이', 'https://serai.jp/gourmet/347220/2'], ['색과 물기 · 후루나비', 'https://furunavi.jp/discovery/?p=6353'], ['마트 참치회 · 위키트리', 'https://www.wikitree.co.kr/articles/1147978'], ['녹이기와 표시 · 토리세쓰', 'https://torisetsu.jp/manual/tuna-guide/']],
   bangeo: [['살 색과 지방 · 다나와', 'https://plan.danawa.com/info/?nPlanSeq=13429'], ['붉은 띠와 투명감 · 요무노', 'https://yomuno.jp/posts/121562'], ['등살·뱃살 구별과 피할 부위 · 위키트리', 'https://www.wikitree.co.kr/articles/1173753'], ['무게와 덩어리 · 위키트리', 'https://www.wikitree.co.kr/articles/1178430'], ['방어사상충 · 코메디닷컴', 'https://kormedi.com/1645938/'], ['횟감 고르기 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/61177']],
   beef: [['마블링 무늬와 쓰임 · VnExpress', 'https://e.vnexpress.net/news/life/wellness/what-beef-marbling-reveals-about-steak-quality-5120946.html'], ['색, 지방, 막 · 위키트리', 'https://www.wikitree.co.kr/articles/1021711'], ['부위별 고르기 · 농촌진흥청', 'https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=691'], ['부위별 고르기 · 뉴시스', 'https://www.newsis.com/view/NISX20210914_0001582973'], ['색, 지방, 진공 포장 · 브런치', 'https://brunch.co.kr/@bonastory/404'], ['등심 나누기 · 뉴시스', 'https://www.newsis.com/view/NISX20240507_0002725639'], ['살치살 · 스테이크모심', 'https://steakmosim.com/how-to-choose-salchisal/'], ['차돌박이 · 위키트리', 'https://www.wikitree.co.kr/articles/1079037'], ['부채살 · 나무위키', 'https://namu.wiki/w/%EB%B6%80%EC%B1%97%EC%82%B4'], ['토시살·아롱사태 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72703'], ['이력번호 조회 · 축산물이력제', 'https://mtrace.go.kr']],
-  pork: [['살 색과 지방 · 정책브리핑', 'https://www.korea.kr/news/policyNewsView.do?newsId=148677337'], ['삼겹살 고르기 · 위키트리', 'https://www.wikitree.co.kr/articles/1078843'], ['앞쪽·뒤쪽 삼겹살 · 위키트리', 'https://www.wikitree.co.kr/articles/1138850'], ['지방 두께 기준 · SBS Biz', 'https://biz.sbs.co.kr/amp/article/20000152022'], ['창백한 고기와 검붉은 고기 · 한국식품과학회', 'https://www.koreascience.or.kr/article/JAKO199703042063611.page'], ['특수부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72285']],
+  pork: [['살 색과 지방 · 정책브리핑', 'https://www.korea.kr/news/policyNewsView.do?newsId=148677337'], ['삼겹살 고르기 · 위키트리', 'https://www.wikitree.co.kr/articles/1078843'], ['앞쪽·뒤쪽 삼겹살 · 위키트리', 'https://www.wikitree.co.kr/articles/1138850'], ['오돌뼈 자리와 모양 · 미트러버뉴스', 'https://www.meatlovernews.co.kr/news/articleView.html?idxno=199'], ['오돌뼈 자리와 쓰임 · 오토트리뷴', 'https://www.autotribune.co.kr/news/articleView.html?idxno=38606'], ['지방 두께 기준 · SBS Biz', 'https://biz.sbs.co.kr/amp/article/20000152022'], ['창백한 고기와 검붉은 고기 · 한국식품과학회', 'https://www.koreascience.or.kr/article/JAKO199703042063611.page'], ['특수부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72285']],
   lamb: [['살 색, 지방, 뼈 색 · 딜리셔스 매거진', 'https://www.deliciousmagazine.co.uk/?p=25653'], ['겉 지방과 마블링 · 테이스팅테이블', 'https://www.tastingtable.com/1756813/right-amount-fat-buying-lamb-expert'], ['나이, 냄새, 부위 · 브라보 마이 라이프', 'https://bravo.etoday.co.kr/view/atc_view/8386']]
 };

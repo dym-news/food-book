@@ -41,7 +41,7 @@ const TAG = { low: '싼 편', mid: '보통', high: '비싼 편' };
 /* 내 기록이 모자랄 때 쓰는 온라인 시세 비교. 단품만 하고, 시세와 어종·등급이 다르면 하지 않습니다.
    식당 값은 시세보다 높은 것이 보통이라 이름표(side)를 붙이지 않습니다. */
 const SIDE = { below: '시세보다 낮음', near: '시세와 비슷', above: '시세보다 높음' };
-const sameKind = (t, it, c) => !it.kind || (t === 'tuna' ? !c.kind || it.kind === c.kind : t === 'beef' ? /1/.test(it.kind) : it.kind !== '부시리');
+const sameKind = (t, it, c) => !it.kind || (t === 'tuna' ? !c.kind || it.kind === c.kind : t === 'beef' ? /1/.test(it.kind) : it.kind === { pork: '국내산', lamb: '램' }[t] || t === 'bangeo' && it.kind !== '부시리');
 function market(t, place, it) {
   const c = it.cuts.length === 1 && cutOf(t, it.cuts[0]), g = grams(it);
   if (!c || !c.lo || !g || !it.price || !sameKind(t, it, c)) return null;
@@ -55,7 +55,7 @@ function why(t, place, it, j) {
   const w = worth(t, it), out = [];
   const m1 = market(t, place, it), c1 = cutOf(t, it.cuts[0]);
   if (m1) out.push((it.unit === 'g' ? '' : `100g으로 치면 ${won(m1.v)}입니다. `) + `온라인 시세는 100g에 ${marketText(c1)}` + (m1.raw === 'near' ? '이고, 이 값과 비슷합니다.' : m1.raw === 'below' ? `이고, 이보다 ${m1.off}% 낮습니다.` : `이고, 이보다 ${m1.off}% 높습니다.`) + (place === 'shop' && m1.raw === 'above' ? ' 식당 값은 시세보다 높은 것이 보통입니다.' : ''));
-  else if (it.cuts.length === 1 && c1.lo && grams(it)) out.push(`온라인 시세는 ${t === 'beef' ? '한우 1등급 이상' : t === 'tuna' ? c1.kind : '방어'} 값이라 ${it.kind} 값과는 비교하지 않습니다.`);
+  else if (it.cuts.length === 1 && c1.lo && grams(it)) out.push(`온라인 시세는 ${t === 'beef' ? '한우 1등급 이상' : t === 'tuna' ? c1.kind : { bangeo: '방어', pork: '국내산 돼지고기', lamb: '수입 램' }[t]} 값이라 ${it.kind} 값과는 비교하지 않습니다.`);
   else if (w.value && it.cuts.length > 1) out.push(`온라인 시세로 약 ${man(w.value)}어치입니다.` + (w.skip.length ? ` 시세가 없는 ${w.skip.join('·')} 부위는 뺐습니다.` : ''));
   else if (it.unit === 's') out.push('무게를 모르면 같은 조건의 1인분 값끼리만 비교합니다.');
   else if (it.cuts.length > 1) out.push('고른 부위의 시세가 없어 비교하지 못합니다.');

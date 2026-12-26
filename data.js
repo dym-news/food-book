@@ -109,6 +109,69 @@ THEMES.beef = {
     ['국·찜·육회', ['moksim', 'yangmeori', 'chimayang', 'arong', 'mungchi', 'udun', 'hongdu', 'kkuri', 'apdari', 'bosup', 'seolgit', 'dogani']]],
   src: [['부위 분류와 쓰임', 'https://www.yugacrew.com/crewletter/beef-cuts-chart'], ['특수부위', 'https://www.yugacrew.com/crewletter/beef-special-cuts'], ['부위별 맛 · 아손', 'https://www.asonmall.com/MAGAZINE/?bmode=view&idx=169599703'], ['부위별 맛 · 명성축산', 'https://www.msmeat.kr/bbs/content.php?co_id=tabs'], ['등급 표시 · 농림축산식품부', 'https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do'], ['등급 번호', 'https://wikidocs.net/blog/@ranking/30223/'], ['시세 · 낙동강한우촌', 'https://ndhanwoo.co.kr/?act=shop.goods_list&GC=GD01'], ['시세 · 서울경제', 'https://www.sedaily.com/article/20129669'], ['시세 · 이마트몰', 'https://www.ssg.com/item/itemView.ssg?itemId=0000008290820'], ['시세 · 설로인', 'https://www.sirloin.co.kr/products/1100000228']]
 };
+/* 돼지고기: 시세는 농산물유통정보 소매가와 온라인 판매가. 부위 묶음은 소·돼지 식육의 표시방법 및 부위 구분기준을 따릅니다 */
+THEMES.pork = {
+  name: '돼지고기', kindTab: '종류', kindTitle: '종류와 등급', kindLabel: '종류', piece: 20, unit: 'g',
+  priceNote: '국내산 소매가',
+  kinds: ['국내산', '국내산 흑돼지', '수입'],
+  views: [['side', '옆모습']],
+  regions: [
+    { id: 'mok', name: '목심', where: '목 위쪽', cuts: ['moksim'] },
+    { id: 'deung', name: '등심', where: '등', cuts: ['deungsim', 'gabeuri'] },
+    { id: 'an', name: '안심', where: '허리뼈 안쪽', cuts: ['ansim'] },
+    { id: 'sam', name: '삼겹살', where: '배', cuts: ['samgyeop', 'ogyeop', 'deunggalbi', 'galmaegi'] },
+    { id: 'gal', name: '갈비', where: '가슴 앞쪽', cuts: ['galbi'] },
+    { id: 'ap', name: '앞다리', where: '어깨와 앞다리', cuts: ['apdari', 'hangjeong'] },
+    { id: 'dwi', name: '뒷다리', where: '엉덩이와 뒷다리', cuts: ['dwitdari', 'satae'] }
+  ],
+  cuts: {
+    moksim: { name: '목살', use: '구이·수육', d: '살 사이사이에 지방이 섞여 고소하고 촉촉합니다. 삼겹살보다 덜 기름집니다.', b: [3, 4, 4, 3], s: 8.5, lo: 2574, hi: 2574, xy: [3.1, 2.7], c: '#C4696A', f: 5 },
+    deungsim: { name: '등심', use: '돈가스·잡채', d: '결이 곱고 지방이 가장자리에만 있어 담백합니다. 오래 익히면 퍽퍽해집니다.', b: [1, 2, 3, 2], s: 6.5, lo: 1600, hi: 2000, xy: [1.6, 2.4], c: '#D98A84', f: 1 },
+    gabeuri: { name: '가브리살', use: '구이', d: '등심 앞쪽 위에 덮인 얇은 살입니다. 부드럽고 고소합니다.', b: [3, 4, 4, 3], s: 9, lo: 3580, hi: 3580, note: '항정살, 갈매기살과 함께 골라 파는 상품 값입니다.', xy: [3.6, 2], c: '#CE7672', f: 5 },
+    ansim: { name: '안심', use: '돈가스·장조림', d: '돼지고기에서 가장 부드러운 살코기입니다. 지방이 거의 없습니다.', b: [1, 2, 5, 1], s: 7, lo: 1900, hi: 2600, xy: [1.2, 1.2], c: '#CF7F7A', f: 1 },
+    samgyeop: { name: '삼겹살', use: '구이·수육', d: '살과 지방이 세 겹으로 쌓여 고소하고 육즙이 많습니다.', b: [5, 5, 4, 3], s: 9, lo: 2769, hi: 2769, xy: [4.6, 2.5], c: '#E3A098', f: 8, st: 'layer' },
+    ogyeop: { name: '오겹살', use: '구이·수육', d: '껍질까지 붙은 삼겹살입니다. 껍질이 쫀득하게 씹힙니다.', b: [5, 5, 3, 5], s: 9, xy: [4.8, 4.2], c: '#E0A79C', f: 8, st: 'layer' },
+    deunggalbi: { name: '등갈비', use: '구이·찜', d: '등뼈 쪽 갈비입니다. 살은 얇지만 뼈 사이 살이 쫄깃하고 고소합니다.', b: [3, 4, 3, 4], s: 8.5, lo: 2699, hi: 4908, note: '할인가와 정가입니다. 뼈 무게가 들어 있습니다.', xy: [3, 3.7], c: '#C76D69', f: 4, st: 'rib' },
+    galmaegi: { name: '갈매기살', use: '구이', d: '배와 가슴 사이 가로막 살입니다. 색이 진하고 소고기처럼 육향이 납니다.', b: [2, 4, 3, 5], s: 8.5, lo: 3580, hi: 3580, note: '항정살, 가브리살과 함께 골라 파는 상품 값입니다.', xy: [2, 4.4], c: '#A8393F', f: 2, st: 'grain' },
+    galbi: { name: '갈비', use: '양념구이·찜', d: '앞쪽 갈비입니다. 살이 두툼하고 진한 맛이 나 양념과 잘 어울립니다.', b: [3, 4, 3, 4], s: 8, lo: 1541, hi: 1541, note: '뼈 무게가 들어 있습니다.', xy: [3.4, 3.4], c: '#C26560', f: 4, st: 'rib' },
+    apdari: { name: '앞다리살', use: '불고기·찌개·수육', d: '여러 근육이 모여 씹는 맛이 있고 살맛이 진합니다. 값이 쌉니다.', b: [3, 3, 3, 4], s: 7, lo: 1594, hi: 1594, xy: [2.6, 3.8], c: '#BF6862', f: 3 },
+    hangjeong: { name: '항정살', use: '구이', d: '목덜미에서 어깨로 이어지는 살입니다. 고운 지방이 고르게 퍼져 아삭하게 씹힙니다.', b: [5, 5, 3, 5], s: 9.5, lo: 2800, hi: 4000, xy: [4.4, 4.7], c: '#E9B7AE', f: 9 },
+    dwitdari: { name: '뒷다리살', use: '불고기·장조림·찌개', d: '지방이 적은 큰 살코기입니다. 퍽퍽할 수 있어 얇게 썰어 씁니다.', b: [1, 2, 2, 4], s: 5.5, lo: 900, hi: 1300, xy: [1.3, 3.8], c: '#C8716B', f: 1 },
+    satae: { name: '사태', use: '수육·찜·찌개', d: '다리 쪽의 힘줄 많은 살입니다. 오래 삶으면 쫀득하고 부드러워집니다.', b: [1, 3, 2, 5], s: 6.5, xy: [1.6, 4.8], c: '#B25A57', f: 1, st: 'tendon' }
+  },
+  maps: [['', ['moksim', 'deungsim', 'gabeuri', 'ansim', 'samgyeop', 'ogyeop', 'deunggalbi', 'galmaegi', 'galbi', 'apdari', 'hangjeong', 'dwitdari', 'satae']]],
+  src: [['부위별 쓰임 · 위키트리', 'https://www.wikitree.co.kr/articles/1160836'], ['부위와 고르기 · 정책브리핑', 'https://www.korea.kr/news/policyNewsView.do?newsId=148677337'], ['특수부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72285'], ['특수부위 · 코메디닷컴', 'https://kormedi.com/1340396/'], ['등급 기준 · SBS Biz', 'https://biz.sbs.co.kr/amp/article/20000171395'], ['시세 · 농산물유통정보 소매가(시세피디아)', 'https://sisepedia.com/시세/돼지'], ['시세 · 부위별 판매가', 'https://meat.8892-house.com/handon-cuts-margin/']]
+};
+
+/* 양고기: 시세는 대형 온라인몰 판매가 */
+THEMES.lamb = {
+  name: '양고기', kindTab: '나이', kindTitle: '양의 나이', kindLabel: '종류', piece: 20, unit: 'g',
+  priceNote: '대형 온라인몰의 수입 램 판매가',
+  kinds: ['램', '머튼', '국내산'],
+  views: [['side', '옆모습']],
+  regions: [
+    { id: 'mok', name: '목', where: '목', cuts: ['moksim'] },
+    { id: 'eo', name: '어깨', where: '어깨와 앞쪽 갈비', cuts: ['shoulder', 'eokkae'] },
+    { id: 'gal', name: '갈비', where: '등 쪽 갈비', cuts: ['french', 'galbisal'] },
+    { id: 'heo', name: '허리', where: '허리', cuts: ['deungsim', 'ansim', 'tbone'] },
+    { id: 'da', name: '다리', where: '엉덩이와 뒷다리', cuts: ['dari'] },
+    { id: 'sa', name: '정강이', where: '다리 아래쪽', cuts: ['satae'] }
+  ],
+  cuts: {
+    moksim: { name: '목심', use: '꼬치·구이', d: '양꼬치집에서 알등심이라고도 부릅니다. 숄더랙보다 부드럽고 덜 쫄깃합니다.', b: [3, 4, 4, 3], s: 8, lo: 3400, hi: 3400, xy: [2.9, 2.3], c: '#A8474A', f: 4 },
+    shoulder: { name: '숄더랙', use: '구이', d: '목에 가까운 앞쪽 갈비입니다. 담백하면서 쫄깃하고 살이 많습니다.', b: [3, 4, 3, 4], s: 8.5, lo: 4633, hi: 7980, note: '뼈 무게가 들어 있습니다.', xy: [3, 3.9], c: '#AE4B4C', f: 5, st: 'rib' },
+    eokkae: { name: '어깨살', use: '찜·카레·꼬치', d: '여러 근육과 지방이 섞여 맛이 진합니다. 오래 익히면 부드러워집니다.', b: [4, 4, 2, 4], s: 7, lo: 2324, hi: 4282, xy: [3.8, 4.4], c: '#A4484A', f: 5 },
+    french: { name: '프렌치랙', use: '구이·오븐', d: '등 쪽 갈비의 뼈 끝을 깔끔하게 다듬은 것입니다. 부드럽고 맛이 진합니다.', b: [4, 5, 5, 2], s: 9.5, lo: 5759, hi: 9980, note: '뼈 무게가 들어 있습니다.', xy: [4.1, 1.5], c: '#B9504F', f: 6, st: 'rib' },
+    galbisal: { name: '갈비살', use: '구이', d: '갈비뼈 사이의 살입니다. 기름지고 고소하며 쫄깃합니다.', b: [5, 5, 3, 4], s: 8.5, lo: 4551, hi: 5755, xy: [4.6, 3.6], c: '#B14B4B', f: 6 },
+    deungsim: { name: '등심', use: '구이·스테이크', d: '뼈를 뺀 허리 쪽 살입니다. 결이 곱고 담백합니다.', b: [2, 4, 4, 2], s: 8.5, lo: 5851, hi: 8980, xy: [2.2, 1.9], c: '#A83F43', f: 3 },
+    ansim: { name: '안심', use: '구이', d: '양 한 마리에서 조금만 나오는 가장 부드러운 살입니다.', b: [1, 3, 5, 1], s: 8.5, xy: [1.3, 1.1], c: '#A23B40', f: 1 },
+    tbone: { name: '티본', use: '구이', d: 'T자 뼈 양쪽에 등심과 안심이 함께 붙은 허리 갈비입니다.', b: [3, 4, 4, 2], s: 8.5, xy: [3.2, 1.6], c: '#AC4447', f: 4, st: 'rib' },
+    dari: { name: '다리살', use: '구이·샤브샤브', d: '지방이 적은 큰 살코기입니다. 두껍게 굽거나 얇게 썰어 먹습니다.', b: [2, 3, 3, 3], s: 7, xy: [1.8, 3.2], c: '#A03F42', f: 2 },
+    satae: { name: '정강이', use: '찜·탕', d: '뼈가 붙은 다리 아래쪽입니다. 오래 익히면 뼈에서 살이 떨어질 만큼 부드러워집니다.', b: [2, 4, 1, 5], s: 7.5, xy: [1.9, 4.8], c: '#96393D', f: 1, st: 'tendon' }
+  },
+  maps: [['', ['moksim', 'shoulder', 'eokkae', 'french', 'galbisal', 'deungsim', 'ansim', 'tbone', 'dari', 'satae']]],
+  src: [['나이와 부위 · 브라보 마이 라이프', 'https://bravo.etoday.co.kr/view/atc_view/8386'], ['나이 구분 · 호주축산공사', 'https://solutionstofeedback.mla.com.au/Sheep/AgeDentition'], ['부위별 조리 · 어메이징립스', 'https://amazingribs.com/tested-recipes-lamb-recipes-lamb-cuts/'], ['부위별 조리 · 제이미 올리버', 'https://www.jamieoliver.com/features/ultimate-guide-to-lamb-cuts'], ['시세 · SSG', 'https://www.ssg.com/disp/category.ssg?ctgId=6000094633'], ['시세 · 이마트(더퍼블릭)', 'https://www.thepublic.kr/news/articleView.html?idxno=273402']]
+};
 for (const [id, t] of Object.entries(THEMES)) {
   t.id = id;
   for (const r of t.regions) {
@@ -117,7 +180,7 @@ for (const [id, t] of Object.entries(THEMES)) {
     for (const c of r.cuts) if (!t.cuts[c].where) Object.assign(t.cuts[c], { where: r.where, alt: r.name + ' · ' + t.cuts[c].use });
   }
 }
-const PRICE_DAY = '2026년 12월 25일';
+const PRICE_DAY = '2026년 12월 25~26일';
 
 /* 처음 한 번만 넣는 기록: 12월 25일 메뉴 다섯 가지 */
 const FIRST_VISIT = { id: 'first-20261225', theme: 'tuna', date: '2026-12-25', shop: '', place: 'shop', memo: '', photos: [], items: [

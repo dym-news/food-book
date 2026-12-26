@@ -75,6 +75,69 @@ ART.lamb = {
       `<path d="M112 62C100 50 82 50 70 58C56 68 44 82 36 98C34 108 42 114 52 112C68 110 84 112 96 108C108 102 116 80 112 62Z" fill="#5E4A44"/><path d="M78 56C74 44 84 36 94 40C100 32 114 36 114 46C124 50 122 64 112 66C104 72 88 70 78 56Z" fill="#FFFDF8"/><path d="M100 66C112 64 124 70 128 82C116 86 104 82 98 74Z" fill="#46352F"/><circle cx="68" cy="78" r="3.6" fill="#fff"/><circle cx="68" cy="78" r="2.2" fill="${INK}"/><path d="M40 104C46 106 50 105 54 102" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M146 191H166L165 202H147ZM292 191H312L311 202H293ZM173 190H190L189 200H173ZM263 190H280L279 200H263Z" fill="${INK}"/>`);
   }
 };
+/* 소·돼지·양의 정면(앞에서 본 모습과 뒤에서 본 모습)과 자른 면. 왼쪽 그림은 가운데가 x 98, 오른쪽은 x 292입니다 */
+const mir = (d, c) => d + d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${2 * c - x} ${y}`);
+const note = (x, t) => `<text x="${x}" y="217" fill="${INK}" font-size="12" font-weight="600" text-anchor="middle">${t}</text>`;
+let bodyNo = 0;
+function zoned(body, Z, C, sel, base) {
+  const n = ++bodyNo;
+  return `<clipPath id="b${n}"><path clip-rule="evenodd" d="${body}"/></clipPath><g clip-path="url(#b${n})"><path d="M0 0H390V230H0Z" fill="${base}"/>${zones(body, Z, C, sel)}</g>`;
+}
+const two = (label, a, b, na, nb) => `<svg role="img" aria-label="${label}" viewBox="0 20 390 200">${a}${b}${note(98, na)}${note(292, nb)}</svg>`;
+/* 몸통 고리: c 가운데 x, rx·ry 바깥 크기, ix·iy 속 빈 자리 크기 */
+const hoop = (c, rx, ry, ix, iy, low = 188) => { const o = (x, y, cy) => `M${c - x} ${cy}A${x} ${y} 0 1 1 ${c + x} ${cy}A${x} ${y} 0 1 1 ${c - x} ${cy}Z`; return o(rx, ry, 116) + o(ix, iy, low - iy); };
+/* 속 빈 자리와 등뼈 양옆의 둥근 등심살 */
+const cave = (c, ix, iy, low = 188) => `<ellipse cx="${c}" cy="${low - iy}" rx="${ix}" ry="${iy}" fill="#fff" opacity=".45"/>`;
+const eyes = (c, y) => `<g fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" pointer-events="none"><ellipse cx="${c - 34}" cy="${y}" rx="24" ry="15" transform="rotate(-14 ${c - 34} ${y})"/><ellipse cx="${c + 34}" cy="${y}" rx="24" ry="15" transform="rotate(14 ${c + 34} ${y})"/></g>`;
+const spine = (c, y, wide) => `<g pointer-events="none" fill="#F6EFE6" stroke="#C9B9A6" stroke-width="1.2"><path d="M${c - 3} ${y - 22}h6l2 18h-10z"/>${wide ? `<path d="M${c - 30} ${y + 9}L${c - 7} ${y - 1}V${y + 7}ZM${c + 30} ${y + 9}L${c + 7} ${y - 1}V${y + 7}Z"/>` : ''}<circle cx="${c}" cy="${y}" r="9"/><circle cx="${c}" cy="${y}" r="3" fill="#C9B9A6" stroke="none"/></g>`;
+/* 등뼈 아래 안쪽에 붙은 안심 두 덩이 */
+const fillet = (c, y, k, color, sel) => `<g data-r="${k}" fill="${color}" stroke="${k === sel ? INK : '#fff'}" stroke-width="${k === sel ? 3.5 : 1.5}"><ellipse cx="${c - 19}" cy="${y}" rx="14" ry="9.5"/><ellipse cx="${c + 19}" cy="${y}" rx="14" ry="9.5"/></g><path d="M${c - 17} ${y + 6}L${c - 10} ${y + 23}M${c + 17} ${y + 6}L${c + 10} ${y + 23}" stroke="${INK}" stroke-width="1.2" pointer-events="none"/>` + inn(c, y + 36, k, '안심');
+const inn = (x, y, k, t, w = 0) => `${w ? `<path d="M${x - w} ${y - 5}H${x - 18}M${x + 18} ${y - 5}H${x + w}" stroke="${INK}" stroke-width="1.2" pointer-events="none"/>` : ''}<text data-r="${k}" x="${x}" y="${y}" fill="${INK}" font-size="13" font-weight="700" text-anchor="middle">${t}</text>`;
+const ribs = (c, a, b, x = 62) => `<g fill="none" stroke="#F6EFE6" stroke-width="3" stroke-linecap="round" pointer-events="none" opacity=".9"><path d="M${c - x} ${a}Q${c - x - 7} ${(a + b) / 2} ${c - x + 2} ${b}M${c + x} ${a}Q${c + x + 7} ${(a + b) / 2} ${c + x - 2} ${b}"/></g>`;
+const band = (c, a, b) => `M${c - 95} ${a}H${c + 95}V${b}H${c - 95}Z`;
+
+Object.assign(ART.beef, {
+  front(sel) {
+    const c = { mok: '#9E3A33', ap: '#A9493F', yang: '#EDB3A1', sa: '#7E2B2B', woo: '#9A3B38', seol: '#B5524A' };
+    const B = 'M98 62C124 58 148 70 154 94C161 118 158 140 150 156L146 204H118L116 166C108 172 88 172 80 166L78 204H50L46 156C38 140 35 118 42 94C48 70 72 58 98 62Z', R = 'M292 50C320 48 344 58 350 82C356 110 354 136 346 154L340 204H312L306 160C302 152 282 152 278 160L272 204H244L238 154C230 136 228 110 234 82C240 58 264 48 292 50Z';
+    const F = { ap: mir('M20 40L70 40L72 130L78 156L20 156Z', 98), mok: 'M70 40H126L124 128L98 134L72 128Z', yang: 'M72 128L98 134L124 128L118 156V172H78V156Z', sa: mir('M20 156L78 156L80 210L20 210Z', 98) };
+    const K = { seol: mir('M220 40L262 40L266 142L276 156L220 156Z', 292), woo: 'M262 40H322L318 142L308 156H276L266 142Z', sa: mir('M220 156L278 156L280 210L220 210Z', 292) };
+    const head = `<path d="M78 38C70 36 64 30 66 22C72 28 80 28 88 31ZM118 38C126 36 132 30 130 22C124 28 116 28 108 31Z" fill="#CDB392"/><path d="M78 44C64 38 54 42 48 52C60 58 72 57 80 53ZM118 44C132 38 142 42 148 52C136 58 124 57 116 53Z" fill="#6E4A3A"/><path d="M98 29C112 29 121 36 121 50C121 64 115 74 115 86C115 98 107 104 98 104C89 104 81 98 81 86C81 74 75 64 75 50C75 36 84 29 98 29Z" fill="#8A5F4B"/><ellipse cx="98" cy="92" rx="18" ry="12" fill="#D9B3A0"/><g fill="${INK}"><circle cx="84" cy="59" r="3.5"/><circle cx="112" cy="59" r="3.5"/><circle cx="91" cy="90" r="2.4"/><circle cx="105" cy="90" r="2.4"/></g><path d="M92 97Q98 101 104 97" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+    const hoof = `<path d="M50 194H78V204H50ZM118 194H146V204H118ZM244 194H273L272 204H244ZM311 194H341L340 204H312Z" fill="${INK}"/>`;
+    return two('소를 앞과 뒤에서 본 모습과 부위 위치', zoned(B, F, c, sel, '#8A5F4B') + head, zoned(R, K, c, sel, '#8A5F4B') + hoof + `<path d="M292 54C314 44 344 50 358 78C364 94 360 112 362 126" fill="none" stroke="#6E4A3A" stroke-width="5" stroke-linecap="round"/><path d="M362 120l8 20-13 0z" fill="#6E4A3A"/>` + lbl(98, 121, '목심', '#fff', 12) + lbl(57, 112, '앞다리', '#fff', 11) + lbl(98, 154, '양지', INK, 12) + lbl(64, 178, '사태', '#fff', 12) + lbl(292, 104, '우둔') + lbl(248, 116, '설도', '#fff', 12) + lbl(258, 178, '사태', '#fff', 12), '앞에서 본 모습', '뒤에서 본 모습');
+  },
+  cross(sel) {
+    const c = { deung: '#B8453B', gal: '#D98674', yang: '#EDB3A1', chae: '#C75B4C' };
+    return two('소 몸통을 자른 면. 가슴 쪽은 위가 등심, 옆이 갈비, 아래가 양지. 허리 쪽은 위가 채끝, 등뼈 아래 안쪽이 안심', cave(98, 53, 50) + zoned(hoop(98, 76, 88, 53, 50), { deung: band(98, 20, 94), gal: band(98, 94, 162), yang: band(98, 162, 210) }, c, sel, '#fff') + ribs(98, 100, 156, 62) + eyes(98, 66) + spine(98, 74) + lbl(62, 71, '등심') + inn(98, 142, 'gal', '갈비', 48) + lbl(98, 200, '양지', INK, 12),
+      cave(292, 60, 50) + zoned(hoop(292, 76, 88, 60, 50), { chae: band(292, 20, 94), yang: band(292, 94, 210) }, c, sel, '#fff') + eyes(292, 62) + spine(292, 70, 1) + fillet(292, 94, 'an', '#8C2A2A', sel) + lbl(256, 67, '채끝') + lbl(292, 200, '양지', INK, 12), '가슴 쪽을 자른 면', '허리 쪽을 자른 면');
+  }
+});
+Object.assign(ART.pork, {
+  front(sel) {
+    const c = { mok: '#B9615C', ap: '#C76F69', dwi: '#BE6660' };
+    const B = 'M98 44C132 44 158 66 160 104C161 130 154 146 146 158L144 200H116L114 170C106 174 90 174 82 170L80 200H52L50 158C42 146 35 130 36 104C38 66 64 44 98 44Z', R = 'M292 44C326 44 352 66 354 104C355 130 348 146 340 158L338 200H310L306 166C302 158 282 158 278 166L274 200H246L244 158C236 146 229 130 230 104C232 66 258 44 292 44Z';
+    const head = `<path d="M70 82C54 78 46 66 48 52C62 52 76 60 82 72ZM126 82C142 78 150 66 148 52C134 52 120 60 114 72Z" fill="#CF8F86"/><path d="M98 68C120 68 134 82 134 102C134 124 118 138 98 138C78 138 62 124 62 102C62 82 76 68 98 68Z" fill="#E9B4AA"/><ellipse cx="98" cy="112" rx="18" ry="13" fill="#D99A92"/><g fill="${INK}"><circle cx="80" cy="94" r="3.6"/><circle cx="116" cy="94" r="3.6"/><ellipse cx="91" cy="112" rx="2.6" ry="3.6"/><ellipse cx="105" cy="112" rx="2.6" ry="3.6"/></g><path d="M89 129Q98 134 107 129" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+    return two('돼지를 앞과 뒤에서 본 모습과 부위 위치', zoned(B, { ap: 'M20 30H176V210H20Z', mok: 'M52 30H144L134 96H62Z' }, c, sel, '#fff') + head, zoned(R, { dwi: 'M220 30H364V210H220Z' }, c, sel, '#fff') + `<path d="M292 88V152" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M292 80C304 70 310 84 300 88C290 90 288 76 300 74" fill="none" stroke="#F0BDB2" stroke-width="5" stroke-linecap="round"/><path d="M52 190H80V200H52ZM116 190H144V200H116ZM246 190H275L274 200H246ZM309 190H338V200H310Z" fill="${INK}"/>` + lbl(98, 62, '목심') + lbl(98, 158, '앞다리') + lbl(258, 124, '뒷다리'), '앞에서 본 모습', '뒤에서 본 모습');
+  },
+  cross(sel) {
+    const c = { mok: '#B9615C', ap: '#C76F69', gal: '#E0988E', deung: '#D98A84', sam: '#F0BDB2' }, layer = (x, y) => `<path d="M${292 - x} 100C${292 - x - 2} ${y - 20} ${292 - 44} ${y} 292 ${y}C${292 + 44} ${y} ${292 + x + 2} ${y - 20} ${292 + x} 100" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85" pointer-events="none"/>`;
+    return two('돼지 몸통을 자른 면. 앞쪽은 위가 목심, 안쪽이 갈비, 바깥이 앞다리. 허리 쪽은 위가 등심, 등뼈 아래 안쪽이 안심, 옆과 아래가 삼겹살', cave(98, 41, 36, 170) + zoned(hoop(98, 80, 86, 41, 36, 170), { ap: band(98, 98, 210), gal: 'M38 98H158V122C158 158 132 180 98 180C64 180 38 158 38 122Z', mok: band(98, 20, 98) }, c, sel, '#fff') + ribs(98, 106, 146, 49) + spine(98, 78) + lbl(58, 80, '목심') + inn(98, 140, 'gal', '갈비', 36) + lbl(98, 196, '앞다리', '#fff', 12),
+      cave(292, 54, 46) + zoned(hoop(292, 80, 86, 54, 46), { deung: band(292, 20, 98), sam: band(292, 98, 210) }, c, sel, '#fff') + layer(71, 194) + layer(63, 184) + eyes(292, 66) + spine(292, 74, 1) + fillet(292, 100, 'an', '#A84B49', sel) + lbl(256, 71, '등심') + `<rect x="270" y="179" width="44" height="17" rx="4" fill="#F0BDB2" pointer-events="none"/>` + lbl(292, 192, '삼겹살', INK, 12), '앞쪽을 자른 면', '허리 쪽을 자른 면');
+  }
+});
+Object.assign(ART.lamb, {
+  front(sel) {
+    const c = { mok: '#A8504E', eo: '#C06A62', sa: '#8E3B3B', da: '#C98076' };
+    const top = x => `M${x - 48} 156C${x - 62} 146 ${x - 62} 128 ${x - 56} 118C${x - 66} 104 ${x - 58} 86 ${x - 48} 82C${x - 48} 66 ${x - 30} 56 ${x - 18} 60C${x - 10} 50 ${x + 10} 50 ${x + 18} 60C${x + 30} 56 ${x + 48} 66 ${x + 48} 82C${x + 58} 86 ${x + 66} 104 ${x + 56} 118C${x + 62} 128 ${x + 62} 146 ${x + 48} 156L${x + 42} 202H${x + 20}L${x + 18} 164C${x + 10} 172 ${x - 10} 172 ${x - 18} 164L${x - 20} 202H${x - 42}Z`;
+    const leg = x => mir(`M${x - 80} 154L${x} 154L${x} 210L${x - 80} 210Z`, x), shoe = x => `M${x - 41} 192H${x - 19.5}L${x - 20} 202H${x - 42}ZM${x + 19.5} 192H${x + 41}L${x + 42} 202H${x + 20}Z`;
+    const head = `<path d="M78 66C64 60 52 66 46 76C58 84 72 82 80 76ZM118 66C132 60 144 66 150 76C138 84 124 82 116 76Z" fill="#46352F"/><path d="M98 46C114 46 120 58 119 72C118 86 112 94 110 102C108 108 88 108 86 102C84 94 78 86 77 72C76 58 82 46 98 46Z" fill="#5E4A44"/><path d="M74 58C70 46 80 36 90 40C96 32 108 34 110 41C122 40 126 52 120 60C110 66 84 66 74 58Z" fill="#FFFDF8"/><g fill="#fff"><circle cx="86" cy="76" r="4"/><circle cx="110" cy="76" r="4"/></g><g fill="${INK}"><circle cx="86" cy="76" r="2.4"/><circle cx="110" cy="76" r="2.4"/></g><path d="M93 95L98 99L103 95" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
+    return two('양을 앞과 뒤에서 본 모습과 부위 위치', zoned(top(98), { eo: 'M20 30H176V156H20Z', mok: 'M70 30H126L122 136L98 144L74 136Z', sa: leg(98) }, c, sel, '#fff') + head, zoned(top(292), { da: 'M210 30H374V156H210Z', sa: leg(292) }, c, sel, '#fff') + `<path d="M292 100V160" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M280 62C278 86 284 100 292 104C300 100 306 86 304 62C298 56 286 56 280 62Z" fill="#FFFDF8"/><path d="${shoe(98)}${shoe(292)}" fill="${INK}"/>` + lbl(98, 126, '목') + lbl(56, 122, '어깨', '#fff', 12) + lbl(67, 181, '정강이', '#fff', 10) + lbl(258, 124, '다리') + lbl(261, 181, '정강이', '#fff', 10), '앞에서 본 모습', '뒤에서 본 모습');
+  },
+  cross(sel) {
+    const c = { gal: '#DDA091', heo: '#B7605A' };
+    return two('양 몸통을 자른 면. 가슴 쪽은 갈비, 허리 쪽은 등심과 안심이 있는 허리', cave(98, 53, 50) + zoned(hoop(98, 74, 86, 53, 50), { gal: band(98, 20, 210) }, c, sel, '#fff') + ribs(98, 98, 168, 62) + eyes(98, 66) + spine(98, 74) + lbl(62, 71, '갈비', INK), cave(292, 58, 50) + zoned(hoop(292, 74, 86, 58, 50), { heo: band(292, 20, 210) }, c, sel, '#fff') + eyes(292, 62) + spine(292, 70, 1) + fillet(292, 94, 'heo', '#8E3B3B', sel) + lbl(256, 67, '허리'), '가슴 쪽을 자른 면', '허리 쪽을 자른 면');
+  }
+});
 /* 회 한 점, 고기 한 조각. 그림 파일은 m/분야-부위-s.webp */
 const slice = (theme, id, w) => `<img class="slice" src="m/${theme}-${id}-s.webp" alt="" width="${w}" height="${Math.round(w * .62)}" decoding="async">`;
 /* 어종 그림 */

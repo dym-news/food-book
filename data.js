@@ -51,7 +51,7 @@ THEMES.beef = {
   name: '소고기', kindTab: '등급', kindTitle: '소고기 등급', kindLabel: '등급', piece: 15, unit: 'g',
   priceNote: '한우 1등급 이상 판매가',
   kinds: ['한우 1++등급', '한우 1+등급', '한우 1등급', '한우 2·3등급', '수입'],
-  views: [['side', '옆모습']],
+  views: [['side', '옆모습'], ['front', '정면'], ['cross', '자른 면']],
   regions: [
     { id: 'mok', name: '목심', where: '목', cuts: ['moksim'] },
     { id: 'deung', name: '등심', where: '등 앞쪽', cuts: ['kkot', 'salchi', 'wit', 'arae'] },
@@ -114,7 +114,7 @@ THEMES.pork = {
   name: '돼지고기', kindTab: '종류', kindTitle: '종류와 등급', kindLabel: '종류', piece: 20, unit: 'g',
   priceNote: '국내산 소매가',
   kinds: ['국내산', '국내산 흑돼지', '수입'],
-  views: [['side', '옆모습']],
+  views: [['side', '옆모습'], ['front', '정면'], ['cross', '자른 면']],
   regions: [
     { id: 'mok', name: '목심', where: '목 위쪽', cuts: ['moksim'] },
     { id: 'deung', name: '등심', where: '등', cuts: ['deungsim', 'gabeuri'] },
@@ -148,7 +148,7 @@ THEMES.lamb = {
   name: '양고기', kindTab: '나이', kindTitle: '양의 나이', kindLabel: '종류', piece: 20, unit: 'g',
   priceNote: '대형 온라인몰의 수입 램 판매가',
   kinds: ['램', '머튼', '국내산'],
-  views: [['side', '옆모습']],
+  views: [['side', '옆모습'], ['front', '정면'], ['cross', '자른 면']],
   regions: [
     { id: 'mok', name: '목', where: '목', cuts: ['moksim'] },
     { id: 'eo', name: '어깨', where: '어깨와 앞쪽 갈비', cuts: ['shoulder', 'eokkae'] },

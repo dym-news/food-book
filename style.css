@@ -113,7 +113,7 @@ input[type=range] { width: 100%; height: 36px; margin: 0; accent-color: var(--re
 .todo li { position: relative; padding: 9px 0 9px 16px; border-top: 1px solid var(--line); font-size: var(--f15); } .todo li:first-child { border: 0; padding-top: 0; } .todo li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); } .todo li:first-child::before { top: .55em; }
 
 .top h1 { flex: 1; } .top .icon { margin-right: -8px; color: var(--main); }
-.art { position: relative; } .flip { position: absolute; left: 10px; bottom: 0; min-height: var(--tap); padding: 0 10px; font-size: var(--f14); font-weight: 600; color: var(--main); text-decoration: underline; text-underline-offset: 3px; }
+.art { position: relative; } .turn { display: flex; justify-content: center; gap: 4px; padding: 2px 0 0; } .art .tiny { text-align: center; color: var(--ink); } .turn button { min-width: 76px; min-height: var(--tap); padding: 0 14px; border-radius: 22px; font-size: var(--f14); font-weight: 600; color: var(--sub); } .turn [aria-pressed=true] { background: rgba(255, 255, 255, .72); color: var(--ink); font-weight: 700; }
 .cost { margin-top: 6px; } .cost b { font-size: var(--f17); white-space: nowrap; } .two.even { grid-template-columns: 1fr 1fr; }
 .near { width: 100%; min-height: 56px; padding: 8px 0; display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; text-align: left; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); } .near b { display: block; font-size: var(--f16); font-weight: 600; } .near .sub { display: block; } .near .tag { justify-self: end; }
 .tag.side { background: var(--pick); color: var(--main); }

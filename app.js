@@ -28,8 +28,8 @@ const PAGES = {};
 PAGES.cut = () => {
   const t = T(), id = S.sel[S.theme], c = t.cuts[id], r = t.regions.find(r => r.id === c.region) || t.regions[0], view = t.views.some(v => v[0] === S.view) ? S.view : 'side';
   const cols = t.regions.length > 8 ? 5 : t.regions.length > 6 ? 4 : t.regions.length;
-  const other = t.views.find(v => v[0] !== view);
-  return head('음식') + `<div class="art">${ART[S.theme][view](r.id)}${other ? `<button class="flip" data-view="${other[0]}">${other[1]} 보기</button>` : ''}</div></div>
+  const pic = v => ART[S.theme][v](r.id), here = pic(view), seen = here.includes(`data-r="${r.id}"`) ? 0 : t.views.find(v => pic(v[0]).includes(`data-r="${r.id}"`));
+  return head('음식') + `<div class="art">${here}${seen ? `<p class="tiny">${r.name}${josa(r.name, '은', '는')} ${seen[1]} 그림에 나옵니다.</p>` : ''}</div><div class="turn">${t.views.map(v => `<button data-view="${v[0]}" aria-pressed="${v[0] === view}">${v[1]}</button>`).join('')}</div></div>
 <div class="tabs" style="grid-template-columns:repeat(${cols},1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x.id === r.id}">${x.name}</button>`).join('')}</div>
 <div class="box">${r.cuts.length > 1 ? `<div class="chips slide">${r.cuts.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>` : ''}
 <div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${meat() ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div></div>
@@ -116,7 +116,7 @@ ${p.ph ? `<h2>실제 사진</h2><div class="shots">${p.ph.map(k => `<figure><but
 <div class="rule" style="display:grid;gap:12px"><h2>살 때 확인할 것</h2><div class="switch">${shop.map(([n], i) => `<button data-shop="${i}" aria-pressed="${shop[i] === where}">${n}</button>`).join('')}</div><ul class="todo">${where[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
 <details><summary>자료와 출처</summary><p>정면, 측면, 마트 포장 그림은 부위의 대표적인 생김새에 맞춰 만든 그림입니다. ${meat() ? '살결과 마블링은 실제 고기 사진에서 가져왔습니다. ' : ''}써는 방향과 두께, 가게마다 모양이 다를 수 있습니다. ${L.c ? (S.theme === 'lamb' ? '색 비교는 만든 그림의 살 색만 바꾼 것입니다. ' : '색 비교는 실제 사진의 살 색만 바꾼 것입니다. ') : ''}${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].concat(VIEW_SRC).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${by.length ? `<p>사진: Unsplash · ${by.join(', ')}</p>` : ''}</details></div><div id="answer">${lookBar()}</div>`;
 };
-const josa = w => { const c = w.charCodeAt(w.length - 1); return c >= 44032 && c <= 55203 && (c - 44032) % 28 ? '과' : '와'; };
+const josa = (w, a = '과', b = '와') => { const c = w.charCodeAt(w.length - 1); return c >= 44032 && c <= 55203 && (c - 44032) % 28 ? a : b; };
 const showBig = html => { document.body.insertAdjacentHTML('beforeend', `<dialog class="view">${html}<button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return v; };
 /* 맛 지도 */
 function place(ids) {

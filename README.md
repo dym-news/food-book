@@ -7,6 +7,9 @@
 - `pick.js` 고르는 법 자료: `TILE` 무늬 그림, `FAM` 무늬별 판단, `PICK` 부위마다 쓰는 무늬 묶음, 살 때 확인할 것, 출처
 - `shape.js` 부위 한 덩이의 생김새 설명(`SHAPE`)과 나란히 볼 헷갈리는 부위(`TWIN`)
 - `slabs.js` 덩어리 그림 위 이름표 자리. `tools/slab/pack.py`가 만듭니다.
+- `views.js` 측면 설명(`SIDETEXT`), 마트에서 파는 모양과 살 때 볼 것(`FORM`, `MART`), 두께 자료 출처
+- `seen.js` 측면 그림 위 이름표 자리. `tools/slab/pack_view.py`가 만듭니다.
+- `v/` 측면 그림(`-side`)과 마트 포장 그림(`-mart`). `tools/slab/view.py`가 `sell.py`에 적은 모양대로 그립니다.
 - `d/` 부위 한 덩이 그림. `분야-부위.webp`는 큰 그림, `분야-부위-p.webp`는 무늬별 그림을 가로로 이은 것(순서는 `FAM`의 `p`). 모양과 빛은 3D로 만들고, 소·돼지·양의 살결과 마블링은 Unsplash 사진에서 가져왔습니다.
 - `w/` 가까이서 본 실제 사진(Unsplash 무료 사진). `c-`는 살 색이나 지방 색만 바꾼 것이고, `c-lamb`는 만든 그림에서 자른 것입니다.
 - `m/` 3D로 만든 한 점 그림(`-s`)과 등급 그림. 겉면 잔결에 Unsplash의 Jonathan Borba 사진을 썼습니다.

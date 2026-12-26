@@ -32,7 +32,7 @@ PAGES.cut = () => {
   return head('음식') + `<div class="art">${ART[S.theme][view](r.id)}${other ? `<button class="flip" data-view="${other[0]}">${other[1]} 보기</button>` : ''}</div></div>
 <div class="tabs" style="grid-template-columns:repeat(${cols},1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x.id === r.id}">${x.name}</button>`).join('')}</div>
 <div class="box">${r.cuts.length > 1 ? `<div class="chips slide">${r.cuts.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>` : ''}
-<div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${S.theme === 'beef' ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div>${slice(S.theme, c, 104)}</div>
+<div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${S.theme === 'beef' ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div>${slice(S.theme, id, 104)}</div>
 <p>${c.d}</p>${bars(c)}
 <div class="two even"><a class="btn" href="#${S.theme}-pick-${id}">고르는 법${ic(I.right, 18, 2)}</a><a class="btn" href="#${S.theme}-c-${id}">자세히${ic(I.right, 18, 2)}</a></div></div>`;
 };
@@ -49,14 +49,14 @@ function ruler(t, id, now) {
 const alike = (t, id) => { const cs = THEMES[t].cuts, b = cs[id].b; return Object.keys(cs).filter(k => k !== id).map(k => ({ k, d: Math.hypot(...cs[k].b.map((x, i) => x - b[i])) + (cs[k].lo ? 0 : .3) })).sort((x, y) => x.d - y.d).slice(0, 3).map(x => x.k); };
 function alikeRow(t, id, k) {
   const c = THEMES[t].cuts[id], o = THEMES[t].cuts[k], off = c.lo && o.lo && t !== 'bangeo' ? Math.round((mid(o) / mid(c) - 1) * 100) : 0;
-  return `<a class="near" href="#${t}-c-${k}">${slice(t, o, 56)}<span><b>${o.name}</b><span class="sub">${o.lo ? '시세 100g ' + marketText(o) : '시세 없음'}</span></span>${Math.abs(off) >= 5 ? `<span class="tag ${off < 0 ? 'low' : 'mid'}">${Math.abs(off)}% ${off < 0 ? '저렴' : '비쌈'}</span>` : ''}</a>`;
+  return `<a class="near" href="#${t}-c-${k}">${slice(t, k, 56)}<span><b>${o.name}</b><span class="sub">${o.lo ? '시세 100g ' + marketText(o) : '시세 없음'}</span></span>${Math.abs(off) >= 5 ? `<span class="tag ${off < 0 ? 'low' : 'mid'}">${Math.abs(off)}% ${off < 0 ? '저렴' : '비쌈'}</span>` : ''}</a>`;
 }
 /* 부위 상세 */
 PAGES.c = () => {
   const t = T(), id = t.cuts[S.arg] ? S.arg : S.sel[S.theme], c = t.cuts[id]; S.sel[S.theme] = id;
   const mine = S.visits.filter(v => v.theme === S.theme).flatMap(v => v.items.filter(i => i.cuts.length === 1 && i.cuts[0] === id).map(i => ({ v, i }))).sort((a, b) => b.v.date.localeCompare(a.v.date));
   const all1 = singles(S.theme, id), cheap = all1.length > 1 && all1.reduce((a, b) => b.p < a.p ? b : a);
-  return `<div class="band hero"><a class="icon" style="margin-left:-10px" href="#${S.theme}-cut" data-do="back" aria-label="뒤로">${ic(I.back)}</a><div class="row"><div><p class="where">${esc(c.kind || t.name)} · ${c.where}</p><h1>${c.name}</h1><p class="sub">${c.alt}</p></div>${slice(S.theme, c, 150)}</div><p style="margin-top:14px">${c.d}</p></div>
+  return `<div class="band hero"><a class="icon" style="margin-left:-10px" href="#${S.theme}-cut" data-do="back" aria-label="뒤로">${ic(I.back)}</a><div class="row"><div><p class="where">${esc(c.kind || t.name)} · ${c.where}</p><h1>${c.name}</h1><p class="sub">${c.alt}</p></div>${slice(S.theme, id, 150)}</div><p style="margin-top:14px">${c.d}</p></div>
 <div class="box"><h2>맛 특징</h2>${bars(c, 1)}<div class="row rule"><div><h2>내 맛 점수</h2><p class="tiny">세트 비교에 이 점수를 씁니다</p></div><div class="score">${step('score:' + id, scoreOf(S.theme, id).toFixed(1), '맛 점수', 'decimal')}</div></div>
 <a class="btn" href="#${S.theme}-pick-${id}">${c.name} 고르는 법${ic(I.right, 18, 2)}</a>
 <div class="rule" style="display:grid;gap:10px"><h2>가격</h2><div class="row"><span>온라인 시세 100g</span><strong class="num">${marketText(c)}</strong></div>${c.lo ? `<p class="tiny">${c.note || t.priceNote + '입니다.'}</p>` : c.note ? `<p class="tiny">${c.note}</p>` : ''}
@@ -68,31 +68,24 @@ ${ruler(S.theme, id)}<div class="row"><span>내 단품 기록</span><strong>${mi
 const ALSO = { aka: '아카미', chu: '츄도로 추도로', oto: '오토로', akami: '아카미', mek: '메카', kama: '가마토로', kkot: '새우살 알등심', buchae: '낙엽살', eopjin: '우삼겹', chadol: '차돌', kkotgalbi: '꽃갈비살', yangmeori: '양지 국거리', arong: '아롱', gama: '목살' };
 function found(q) {
   const rows = Object.values(THEMES).map(t => [t, Object.entries(t.cuts).filter(([k, c]) => !q || [c.name, c.alt, c.where, c.use, ALSO[k]].join(' ').includes(q))]).filter(x => x[1].length);
-  return rows.map(([t, cs]) => `<h2>${t.name}</h2>${cs.map(([k, c]) => `<button class="near" data-goto="${t.id}-c-${k}">${slice(t.id, c, 56)}<span><b>${c.name}</b><span class="sub">${c.alt}</span></span>${ic(I.right, 18, 2)}</button>`).join('')}`).join('') || `<p class="none">'${esc(q)}' 부위를 찾지 못했습니다.</p>`;
+  return rows.map(([t, cs]) => `<h2>${t.name}</h2>${cs.map(([k, c]) => `<button class="near" data-goto="${t.id}-c-${k}">${slice(t.id, k, 56)}<span><b>${c.name}</b><span class="sub">${c.alt}</span></span>${ic(I.right, 18, 2)}</button>`).join('')}`).join('') || `<p class="none">'${esc(q)}' 부위를 찾지 못했습니다.</p>`;
 }
-/* 고르는 법 */
+/* 고르는 법. CLOSE = 볼 곳을 확대하는 배수 */
+const CLOSE = 2.6;
 PAGES.pick = () => {
-  const t = T(), id = S.sel[S.theme], c = t.cuts[id], p = PICK[S.theme][id], r = t.regions.find(r => r.cuts.includes(id)), spots = marks(p.pic, p.rows), shop = SHOP[S.theme], where = shop[S.shop] || shop[0];
+  const t = T(), id = S.sel[S.theme], c = t.cuts[id], p = PICK[S.theme][id], r = t.regions.find(r => r.cuts.includes(id)), file = b => `m/${S.theme}-${id}-${b ? 'b' : 'g'}.webp`, spots = SPOT[S.theme][id], shop = SHOP[S.theme], where = shop[S.shop] || shop[0];
   const many = t.regions.length > 9, names = many ? r.cuts : Object.keys(t.cuts);
-  const side = b => `<button class="pic ${b ? 'bad' : 'good'}" data-zoom="${b}" aria-label="${c.name} ${b ? '피할 것' : '좋은 것'} 그림 크게 보기"><b>${ic(b ? I.close : I.check, 18, 2.6)}${b ? '피할 것' : '좋은 것'}</b><span class="meat"><canvas width="360" height="270" data-meat="${b}"></canvas>${spots.map(([x, y], i) => `<i style="left:${(x / 3.6).toFixed(1)}%;top:${(y / 2.7).toFixed(1)}%">${i + 1}</i>`).join('')}</span></button>`;
+  const side = b => `<button class="pic ${b ? 'bad' : 'good'}" data-zoom="${b}" aria-label="${c.name} ${b ? '피할 것' : '좋은 것'} 그림 크게 보기"><b>${ic(b ? I.close : I.check, 18, 2.6)}${b ? '피할 것' : '좋은 것'}</b><span class="meat"><img src="${file(b)}" alt="" width="760" height="570">${spots[b].map(([x, y], i) => `<i style="left:${x}%;top:${y}%">${i + 1}</i>`).join('')}</span></button>`;
   return head('고르는 법') + `</div>${many ? `<div class="tabs" style="grid-template-columns:repeat(5,1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x === r}">${x.name}</button>`).join('')}</div>` : ''}
 <div class="box"><div class="chips slide">${names.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>
 <div class="row"><h2 class="name">${c.name}</h2><a class="btn" href="#${S.theme}-c-${id}" style="padding-right:10px">맛과 가격${ic(I.right, 18, 2)}</a></div>
-<div class="versus">${side(0)}${side(1)}${p.rows.map(([n, g, b], i) => `<h3><i>${i + 1}</i>${n}</h3><p>${g}</p><p class="no">${b}</p>`).join('')}</div>
+<div class="versus">${side(0)}${side(1)}${p.rows.map(([n, g, b], i) => `<h3><i>${i + 1}</i>${n}</h3>${[g, b].map((x, j) => `<p class="look${j ? ' no' : ''}"><span role="img" aria-label="${n} 확대" style="background-image:url(${file(j)});background-position:${spots[j][i].map(v => Math.round(Math.max(0, Math.min(1, (v / 100 * CLOSE - .5) / (CLOSE - 1))) * 100) + '%').join(' ')};background-size:${CLOSE * 100}%"></span>${x}</p>`).join('')}`).join('')}</div>
 <p class="tipbox">${p.tip}</p>
 <button class="btn main big" data-do="add" data-with="${id}">${c.name} 가격 확인하기</button>
 ${p.ph ? `<h2>실제 사진</h2><div class="shots">${p.ph.map(k => `<figure><button data-shot="${k}" aria-label="사진 크게 보기"><img src="${PHOTO[k][0]}" alt="" width="400" height="300"></button><figcaption>${PHOTO[k][1]}</figcaption></figure>`).join('')}</div>` : ''}
 <div class="rule" style="display:grid;gap:12px"><h2>살 때 확인할 것</h2><div class="switch">${shop.map(([n], i) => `<button data-shop="${i}" aria-pressed="${shop[i] === where}">${n}</button>`).join('')}</div><ul class="todo">${where[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
-<details><summary>자료와 출처</summary><p>비교 그림은 차이가 잘 보이도록 그린 것이라 실제 고기보다 뚜렷합니다. ${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}${p.ph ? '' : '이 부위는 쓸 수 있는 실제 사진을 찾지 못했습니다. '}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${p.ph ? `<p>사진: Unsplash · ${p.ph.map(k => PHOTO[k][2]).join(', ')}</p>` : ''}</details></div>`;
+<details><summary>자료와 출처</summary><p>비교 그림과 한 점 그림은 사진이 아니라 3D로 만든 것입니다. 차이가 잘 보이도록 실제보다 뚜렷하게 만들었습니다. ${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}${p.ph ? '' : '이 부위는 쓸 수 있는 실제 사진을 찾지 못했습니다. '}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${p.ph ? `<p>사진: Unsplash · ${p.ph.map(k => PHOTO[k][2]).join(', ')}</p>` : ''}</details></div>`;
 };
-/* 비교 그림은 한 번 그린 것을 16장까지 기억해 둡니다 */
-const drawn = new Map();
-function paintMeat(root = document) {
-  const id = S.sel[S.theme], p = PICK[S.theme][id];
-  for (const el of $$('canvas[data-meat]', root)) { const bad = +el.dataset.meat, key = S.theme + id + bad; requestAnimationFrame(() => {
-    if (!drawn.has(key)) { if (drawn.size > 15) drawn.clear(); const m = document.createElement('canvas'); meat(m, p.pic, p.rows, bad, 17); drawn.set(key, m); }
-    el.getContext('2d').drawImage(drawn.get(key), 0, 0); }); }
-}
 const showBig = html => { document.body.insertAdjacentHTML('beforeend', `<dialog class="view">${html}<button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return v; };
 /* 맛 지도 */
 function place(ids) {
@@ -107,7 +100,7 @@ function place(ids) {
 PAGES.taste = () => {
   const t = T(), m = t.maps[S.map] || t.maps[0], id = m[1].includes(S.sel[S.theme]) ? S.sel[S.theme] : m[1][0], c = t.cuts[id];
   return head('맛 지도') + `</div><div class="box">${t.maps.length > 1 ? `<div class="switch">${t.maps.map((x, i) => `<button data-map="${i}" aria-pressed="${x === m}">${x[0]}</button>`).join('')}</div>` : ''}
-<div class="map"><span class="t">쫄깃함</span><span class="b">부드러움</span>${place(m[1]).map(p => `<button data-cut="${p.id}" aria-pressed="${p.id === id}" style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px">${slice(S.theme, t.cuts[p.id], 42)}<span>${t.cuts[p.id].name}</span></button>`).join('')}</div><div class="row tiny" style="margin-top:-8px"><span>담백함</span><span>기름짐</span></div>
+<div class="map"><span class="t">쫄깃함</span><span class="b">부드러움</span>${place(m[1]).map(p => `<button data-cut="${p.id}" aria-pressed="${p.id === id}" style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px">${slice(S.theme, p.id, 46)}<span>${t.cuts[p.id].name}</span></button>`).join('')}</div><div class="row tiny" style="margin-top:-8px"><span>담백함</span><span>기름짐</span></div>
 <div class="row"><div><h2 style="font-size:var(--f22)">${c.name}</h2><p class="sub">${esc(c.kind || c.alt)}</p></div><div class="score">${step('score:' + id, scoreOf(S.theme, id).toFixed(1), '맛 점수', 'decimal')}</div></div><p>${c.d}</p><div class="row"><p class="tiny">점수는 처음 값입니다. 드셔 보고 고치시면 됩니다.</p><a class="btn" href="#${S.theme}-c-${id}">자세히</a></div></div>`;
 };
 /* 어종 · 크기 · 등급 */
@@ -122,8 +115,8 @@ PAGES.kind = () => {
   if (S.theme === 'bangeo') return h + `<div class="box"><p>클수록 지방이 많아 맛이 좋습니다. 겨울에 가장 기름집니다.</p><div class="months" role="img" aria-label="제철은 12월과 1월">${[...Array(12)].map((_, i) => `<span class="${[0, 11].includes(i) ? 'on' : ''}"><i></i>${i + 1}</span>`).join('')}</div><p class="tiny">해양수산부 기준 제철은 12월과 1월입니다.</p></div>
 <ul class="list">${kindRow(fish('대방어', 116), '대방어', '8kg 이상', '지방이 많고 부위마다 맛이 뚜렷하게 다릅니다.') + kindRow(fish('중방어', 92), '중방어', '6~8kg', '대방어보다 기름기가 적습니다.') + kindRow(fish('소방어', 68), '소방어', '3~6kg', '지방층이 얇아 부위별 맛 차이가 작습니다.')}</ul>
 <div class="box" style="padding-top:0"><p class="tiny">무게는 식품의약품안전처 기준입니다. 가게에 따라 5kg이나 6kg부터 대방어라고 부르기도 합니다.</p><div class="rule"><h2>방어와 부시리 구별하기</h2></div><table><thead><tr><th></th><th>방어${fish('방어', 96)}</th><th>부시리${fish('부시리', 96)}</th></tr></thead><tbody>${[['위턱 끝', '각이 졌습니다', '둥급니다'], ['몸', '가운데가 굵습니다', '납작하고 길쭉합니다'], ['살 색', '붉은빛이 많습니다', '더 밝습니다'], ['맛', '기름지고 고소합니다', '덜 기름지고 탱탱합니다'], ['제철', '겨울', '늦여름']].map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>${sources()}</div>`;
-  const G = [['1++', '7 · 8 · 9번', '마블링이 가장 많습니다. 팔 때 7, 8, 9번 가운데 하나를 함께 적습니다.', 11], ['1+', '6번', '마블링이 많아 구이로 좋습니다.', 7], ['1', '4 · 5번', '마블링과 살맛이 고르게 있습니다.', 4], ['2', '2 · 3번', '살코기 맛이 앞섭니다. 국과 불고기에 알맞습니다.', 1.4], ['3', '1번', '지방이 거의 없고 담백합니다.', 0]];
-  return h + `<div class="box"><p>등급은 주로 마블링 양으로 나눕니다. 맛의 순서가 아니라서, 담백한 고기가 좋으면 낮은 등급이 맞을 수 있습니다.</p></div><ul class="list">${G.map(([n, no, d, f]) => kindRow(slice('beef', { c: '#C2473F', f }, 104), n + '등급', no, d)).join('')}</ul><div class="box" style="padding-top:0"><p class="sub">1++A처럼 뒤에 붙는 A, B, C는 한 마리에서 나오는 고기 양입니다. 맛과는 관계가 적습니다.</p>${sources()}</div>`;
+  const G = [['1++', '7 · 8 · 9번', '마블링이 가장 많습니다. 팔 때 7, 8, 9번 가운데 하나를 함께 적습니다.'], ['1+', '6번', '마블링이 많아 구이로 좋습니다.'], ['1', '4 · 5번', '마블링과 살맛이 고르게 있습니다.'], ['2', '2 · 3번', '살코기 맛이 앞섭니다. 국과 불고기에 알맞습니다.'], ['3', '1번', '지방이 거의 없고 담백합니다.']];
+  return h + `<div class="box"><p>등급은 주로 마블링 양으로 나눕니다. 맛의 순서가 아니라서, 담백한 고기가 좋으면 낮은 등급이 맞을 수 있습니다.</p></div><ul class="list">${G.map(([n, no, d], i) => kindRow(slice('beef', 'g' + i, 104), n + '등급', no, d)).join('')}</ul><div class="box" style="padding-top:0"><p class="sub">1++A처럼 뒤에 붙는 A, B, C는 한 마리에서 나오는 고기 양입니다. 맛과는 관계가 적습니다.</p>${sources()}</div>`;
 };
 /* 가격 */
 const seg = cur => `<div class="tabs" style="grid-template-columns:1fr 1fr;padding:0 var(--pad)">${[['price', '내 기록'], ['compare', '세트 비교']].map(([p, n]) => `<a href="#${S.theme}-${p}"${p === cur ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</div>`;
@@ -209,7 +202,7 @@ function draw() {
   document.documentElement.dataset.theme = S.theme;
   $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
   const full = S.page === 'add' || S.page === 'c', html = PAGES[S.page]();
-  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics(); if (S.page === 'pick') { paintMeat(); const row = $('.chips.slide'), on = $('.chips.slide [aria-pressed=true]'); row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
+  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics(); if (S.page === 'pick') { const row = $('.chips.slide'), on = $('.chips.slide [aria-pressed=true]'); row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
 }
 async function route() {
   const [t, p, a] = location.hash.slice(1).split('-'), was = S.theme + S.page + S.arg;
@@ -265,7 +258,7 @@ document.addEventListener('click', async e => {
   if (d.unphoto) { S.draft.visit.photos = S.draft.visit.photos.filter(p => p !== d.unphoto); $('#photos').innerHTML = photoBox(); pics(); return keepDraft(); }
   if (d.photo) return pics(showBig(`<img data-img="${d.photo}" alt="등록한 사진">`));
   if (d.shot) return showBig(`<img src="${PHOTO[d.shot][0]}" alt="${esc(PHOTO[d.shot][1])}">`);
-  if (d.zoom) return paintMeat(showBig(`<div class="zoom">${$$('.versus .pic').map(b => `<div class="${b.className}">${b.innerHTML}</div>`).join('')}</div>`));
+  if (d.zoom) return void showBig(`<div class="zoom">${$$('.versus .pic').map(b => `<div class="${b.className}">${b.innerHTML}</div>`).join('')}</div>`);
   if (d.shop) { S.shop = +d.shop; const y = scrollY; draw(); return scrollTo(0, y); }
   if ('shut' in d) return el.closest('dialog').close();
   if (d.goto) { el.closest('dialog').close(); location.hash = '#' + d.goto; return; }

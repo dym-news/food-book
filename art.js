@@ -53,22 +53,8 @@ ART.beef = {
     return `<svg role="img" aria-label="소 옆모습과 대분할 10개 부위 위치" viewBox="0 20 390 200"><path d="M342 66C356 80 356 108 352 136" fill="none" stroke="#6E4A3A" stroke-width="5" stroke-linecap="round"/><path d="M350 130l8 18-12 0z" fill="#6E4A3A"/><path d="M58 50C52 38 44 34 36 36C42 42 46 48 50 54ZM70 50C78 40 90 40 96 46C90 54 80 58 70 58Z" fill="#6E4A3A"/><path d="M150 140L172 144L168 196L150 196ZM272 140L296 146L292 196L274 196Z" fill="#6E4A3A"/><clipPath id="cb"><path d="${COW}"/></clipPath><g clip-path="url(#cb)"><path d="M0 0H390V210H0Z" fill="#8A5F4B"/>${zones(COW, Z, C, sel)}<path d="M100 192H150V206H100ZM296 192H340V206H296Z" fill="${INK}"/></g><path d="M150 189H169L168 196H150ZM274 189H293L292 196H274Z" fill="${INK}"/><circle cx="46" cy="76" r="3.5" fill="${INK}"/><path d="M24 104C30 106 34 106 40 104" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>${THEMES.beef.regions.map(r => lbl(D[r.id][2], D[r.id][3], r.name, D[r.id][4], D[r.id][5] || 12)).join('')}</svg>`;
   }
 };
-/* 회 한 점, 고기 한 조각 */
-function slice(theme, c, w) {
-  const h = Math.round(w * .62), open = `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 96 60">`;
-  if (theme !== 'beef') {
-    let L = ''; for (let i = 0; i < c.f; i++) { const x = 16 + i * 66 / c.f; L += `<path d="M${x | 0} 49C${x + 5 | 0} 38 ${x - 1 | 0} 26 ${x + 9 | 0} 10"/>`; }
-    return open + `<path d="M10 26L14 48Q15 57 25 57L82 51Q92 50 91 41L88 20Z" fill="${c.c}" style="filter:brightness(.82)"/><path d="M15 11L73 5Q84 4 86 13L90 36Q91 45 81 46L24 52Q14 53 12 43L7 21Q6 12 15 11Z" fill="${c.c}"/>${c.edge ? '<path d="M15 11L73 5Q84 4 86 13L87 18L8 26L7 21Q6 12 15 11Z" fill="#8E2F35" opacity=".85"/>' : ''}<g fill="none" stroke="#FFF6F2" stroke-width="${c.f > 6 ? 2.2 : 1.4}" stroke-linecap="round" opacity="${c.f > 3 ? .75 : .32}">${L}</g></svg>`;
-  }
-  const S = 'M14 14C28 4 52 5 70 8C86 11 92 22 89 34C86 47 70 53 50 53C30 53 12 50 8 37C5 27 7 19 14 14Z', id = 's' + (++clipNo); let m = '', r = 7;
-  const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 6; i++) rnd();
-  if (c.st === 'layer') m = '<path d="M0 17C30 12 60 20 96 14M0 29C30 25 60 33 96 27M0 41C30 38 60 45 96 40" stroke-width="5"/>';
-  else if (c.st === 'stripe') m = '<path d="M0 25C24 15 44 35 66 24C78 19 88 24 96 21" stroke-width="13"/><path d="M10 44C30 40 60 46 84 41" stroke-width="2"/>';
-  else if (c.st === 'tendon') m = '<path d="M6 31C30 25 60 35 92 28" stroke-width="3.5"/><path d="M28 29L22 14M44 30L40 12M60 31L62 14M34 31L30 47M52 32L52 48M70 31L74 44" stroke-width="1.3"/>';
-  else if (c.st === 'grain') for (let i = 0; i < 9; i++) m += `<path d="M${6 + i * 10} 58C${12 + i * 10} 40 ${8 + i * 10} 22 ${18 + i * 10} 2" stroke-width="${1 + c.f * .12}" opacity=".6"/>`;
-  if (c.st !== 'stripe' && c.st !== 'layer') for (let i = 0; i < c.f * 5; i++) { const x = 8 + rnd() * 78, y = 8 + rnd() * 44, a = rnd() * 9 - 4, b = 4 + rnd() * 6; m += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${a.toFixed(1)} ${(-b / 2).toFixed(1)} ${b.toFixed(1)} ${(a / 2).toFixed(1)}" stroke-width="${(1 + rnd()).toFixed(1)}"/>`; }
-  return open + `<g transform="translate(0 4)"><path d="${S}" fill="${c.c}" style="filter:brightness(.78)"/></g><clipPath id="${id}"><path d="${S}"/></clipPath><path d="${S}" fill="${c.c}"/><g clip-path="url(#${id})" fill="none" stroke="#FBEDE4" stroke-linecap="round" opacity=".88">${m}</g>${c.st === 'rib' ? '<path d="M10 20C6 28 6 36 11 44L24 42C21 35 21 28 24 21Z" fill="#F3E7D6" stroke="#D8C4AA" stroke-width="1.5"/>' : c.f > 3 && !c.st ? `<path d="M14 14C28 4 52 5 70 8" fill="none" stroke="#F8E9DC" stroke-width="5" stroke-linecap="round"/>` : ''}</svg>`;
-}
+/* 회 한 점, 고기 한 조각. 그림 파일은 m/분야-부위-s.webp */
+const slice = (theme, id, w) => `<img class="slice" src="m/${theme}-${id}-s.webp" alt="" width="${w}" height="${Math.round(w * .62)}" decoding="async">`;
 /* 어종 그림 */
 function fish(kind, w = 124) {
   const h = Math.round(w / 2);

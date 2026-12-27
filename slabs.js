@@ -1,5 +1,7 @@
-/* 덩어리 그림 위 이름표 자리(%). tools/slab/pack.py와 tools/real/pack_real.py가 만듭니다. AIPIC은 정면과 무늬를 실사 그림으로 바꾼 부위 */
+/* 덩어리 그림 위 이름표 자리(%). tools/slab/pack.py와 tools/real/pack_real.py가 만듭니다. AIPIC, AIMART, AISIDE는 정면과 무늬, 마트 포장, 측면을 AI 실사 그림으로 바꾼 부위 */
 const AIPIC = ["beef.anchang", "beef.ansim", "beef.arae", "beef.arong", "beef.buchae", "beef.chadol", "beef.chaekkeut", "beef.galbisal", "beef.kkot", "beef.kkotgalbi", "beef.salchi", "beef.tbone", "beef.toma", "beef.tosi", "beef.wit", "lamb.french", "lamb.shoulder", "pork.ansim", "pork.apdari", "pork.deunggalbi", "pork.deungsim", "pork.dwitdari", "pork.gabeuri", "pork.galbi", "pork.galmaegi", "pork.hangjeong", "pork.moksim", "pork.ogyeop", "pork.samgyeop", "pork.satae"];
+const AIMART = ["beef.anchang", "beef.ansim", "beef.arae", "beef.arong", "beef.buchae", "beef.chadol", "beef.chaekkeut", "beef.galbisal", "beef.kkot", "beef.kkotgalbi", "beef.salchi", "beef.tbone", "beef.toma", "beef.tosi", "beef.wit", "lamb.french", "lamb.shoulder", "pork.ansim", "pork.apdari", "pork.deunggalbi", "pork.deungsim", "pork.dwitdari", "pork.gabeuri", "pork.galbi", "pork.galmaegi", "pork.hangjeong", "pork.moksim", "pork.ogyeop", "pork.samgyeop", "pork.satae"];
+const AISIDE = [];
 const LABEL = {
   tuna: {
     aka: [["고른 붉은 살", 49.9, 41.1]],

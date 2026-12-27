@@ -51,7 +51,7 @@ THEMES.beef = {
   name: '소고기', kindTab: '등급', kindTitle: '소고기 등급', kindLabel: '등급', piece: 15, unit: 'g',
   priceNote: '한우 1등급 이상 판매가',
   kinds: ['한우 1++등급', '한우 1+등급', '한우 1등급', '한우 2·3등급', '수입'],
-  views: [['side', '옆모습'], ['front', '정면'], ['cross', '자른 면']],
+  views: [['side', '옆모습'], ['front', '정면'], ['cross', '자른 면'], ['bone', '뼈 스테이크']],
   regions: [
     { id: 'mok', name: '목심', where: '목', cuts: ['moksim'] },
     { id: 'deung', name: '등심', where: '등 앞쪽', cuts: ['kkot', 'salchi', 'wit', 'arae'] },
@@ -62,7 +62,8 @@ THEMES.beef = {
     { id: 'yang', name: '양지', where: '가슴과 배', cuts: ['chadol', 'eopjin', 'chima', 'yangmeori', 'chimayang', 'eopan', 'apchima'] },
     { id: 'seol', name: '설도', where: '엉덩이 아래쪽', cuts: ['bosup', 'seolgit', 'dogani', 'samgak', 'seolmeori'] },
     { id: 'woo', name: '우둔', where: '엉덩이 안쪽', cuts: ['udun', 'hongdu'] },
-    { id: 'sa', name: '사태', where: '다리', cuts: ['arong', 'mungchi', 'apsa', 'dwitsa', 'sangbak'] }
+    { id: 'sa', name: '사태', where: '다리', cuts: ['arong', 'mungchi', 'apsa', 'dwitsa', 'sangbak'] },
+    { id: 'steak', name: '뼈 스테이크', where: '등뼈와 갈비뼈 둘레', cuts: ['toma', 'lbone', 'tbone', 'porter'] }
   ],
   cuts: {
     moksim: { ...BUL, name: '목심살', use: '국·불고기', d: '젤라틴이 많아 육즙이 풍부한 편입니다. 수육이나 전골에 씁니다.', b: [2, 3, 2, 4], s: 6.5, xy: [2.2, 3.7], c: '#9E3A33', f: 3 },
@@ -72,6 +73,10 @@ THEMES.beef = {
     arae: { ...DS, name: '아래등심살', use: '구이·샤브샤브', d: '채끝에 가까운 등심입니다. 결이 고른 편입니다.', b: [3, 4, 4, 2], s: 8, c: '#BF4840', f: 5 },
     chaekkeut: { name: '채끝살', use: '구이·스테이크', d: '결이 곱고 부드럽습니다. 안심의 부드러움과 등심의 고소함을 함께 갖췄습니다.', b: [3, 4, 4, 2], s: 9, lo: 13000, hi: 13000, xy: [3.2, 1.9], c: '#C75B4C', f: 6 },
     ansim: { name: '안심살', use: '구이·스테이크', d: '가장 부드럽고 지방이 적어 담백합니다. 오래 익히면 퍽퍽해집니다.', b: [1, 3, 5, 1], s: 8.5, lo: 16000, hi: 16170, xy: [1.3, 1.1], c: '#A8302F', f: 2 },
+    toma: { name: '토마호크', use: '스테이크', d: '꽃등심에 갈비뼈를 길게 남긴 스테이크입니다. 맛은 꽃등심과 같고, 두꺼워서 여럿이 나눠 먹기 좋습니다. 긴 뼈가 맛을 더하지는 않습니다.', b: [4, 5, 4, 2], s: 9, lo: 10873, hi: 10873, note: '한우 1등급 값이고 뼈 무게가 들어 있습니다. 육우는 7,655원, 미국산은 5,710원(세 가지 묶음 평균)이었습니다.', c: '#C2473F', f: 7, st: 'rib' },
+    lbone: { name: '엘본', use: '스테이크', d: '허리 앞쪽을 뼈째 자른 스테이크입니다. ㄴ자 뼈에 채끝이 붙어 있고 안심은 없거나 아주 작습니다.', b: [3, 4, 4, 2], s: 8.5, note: '한우 값은 찾지 못했습니다. 미국산 토마호크·엘본·티본 묶음은 100g에 5,710원이었습니다. 뼈 무게가 들어 있습니다.', c: '#C75B4C', f: 6, st: 'rib' },
+    tbone: { name: '티본', use: '스테이크', d: '허리 가운데를 뼈째 자른 스테이크입니다. T자 뼈 한쪽은 채끝, 다른 쪽은 작은 안심이라 두 가지 맛을 함께 봅니다.', b: [3, 4, 4, 2], s: 9, lo: 15571, hi: 15571, note: '한우 1+등급 값이고 뼈 무게가 들어 있습니다. 미국산은 5,710원(세 가지 묶음 평균)이었습니다.', c: '#C2473F', f: 6, st: 'rib' },
+    porter: { name: '포터하우스', use: '스테이크', d: '허리 뒤쪽을 뼈째 자른 스테이크입니다. 티본과 뼈 모양이 같지만 안심이 훨씬 크고, 넷 가운데 가장 큰 편입니다.', b: [3, 4, 5, 2], s: 9, c: '#B8403A', f: 5, st: 'rib' },
     kkotgalbi: { name: '꽃갈비', use: '구이', d: '마블링이 좋고 살이 두툼합니다. 부드러우면서 쫄깃합니다.', b: [5, 5, 4, 3], s: 9.5, xy: [4.8, 2.7], c: '#CE5B52', f: 9 },
     galbisal: { name: '갈비살', use: '구이', d: '갈비뼈 사이 살을 발라낸 것입니다. 고소하고 씹는 맛이 있습니다.', b: [4, 5, 3, 4], s: 8.5, lo: 16000, hi: 16000, xy: [4, 3.6], c: '#C65049', f: 6 },
     anchang: { name: '안창살', use: '구이', d: '굵은 결이 쫄깃하고 육즙이 고소합니다. 내장 옆이라 향이 진합니다.', b: [3, 5, 3, 4], s: 9, lo: 21000, hi: 21000, xy: [3.1, 3.9], c: '#8F2A2C', f: 4, st: 'grain' },
@@ -107,7 +112,7 @@ THEMES.beef = {
   },
   maps: [['구이', ['ansim', 'kkot', 'salchi', 'chaekkeut', 'kkotgalbi', 'galbisal', 'anchang', 'tosi', 'jebi', 'buchae', 'chadol', 'eopjin', 'chima']],
     ['국·찜·육회', ['moksim', 'yangmeori', 'chimayang', 'arong', 'mungchi', 'udun', 'hongdu', 'kkuri', 'apdari', 'bosup', 'seolgit', 'dogani']]],
-  src: [['부위 분류와 쓰임', 'https://www.yugacrew.com/crewletter/beef-cuts-chart'], ['특수부위', 'https://www.yugacrew.com/crewletter/beef-special-cuts'], ['부위별 맛 · 아손', 'https://www.asonmall.com/MAGAZINE/?bmode=view&idx=169599703'], ['부위별 맛 · 명성축산', 'https://www.msmeat.kr/bbs/content.php?co_id=tabs'], ['등급 표시 · 농림축산식품부', 'https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do'], ['등급 번호', 'https://wikidocs.net/blog/@ranking/30223/'], ['시세 · 낙동강한우촌', 'https://ndhanwoo.co.kr/?act=shop.goods_list&GC=GD01'], ['시세 · 서울경제', 'https://www.sedaily.com/article/20129669'], ['시세 · 이마트몰', 'https://www.ssg.com/item/itemView.ssg?itemId=0000008290820'], ['시세 · 설로인', 'https://www.sirloin.co.kr/products/1100000228']]
+  src: [['뼈 스테이크 이름과 자리 · 엄마네한우', 'https://momshanwoo.co.kr/article/%EB%A7%A4%EA%B1%B0%EC%A7%84/2/34719/'], ['토마호크 · 차우하운드', 'https://www.chowhound.com/2271843/ribeye-vs-tomahawk-steak-difference/'], ['토마호크 시세 · 이마트몰', 'https://emart.ssg.com/item/itemView.ssg?itemId=2097001393086&siteNo=7009&salestrNo=2506'], ['육우 토마호크 시세 · 컬리', 'https://www.kurly.com/goods/5089899'], ['티본 시세 · 컬리', 'https://www.kurly.com/goods/5030798'], ['미국산 묶음 시세 · 코스트코', 'https://www.costco.co.kr/p/639031'], ['부위 분류와 쓰임', 'https://www.yugacrew.com/crewletter/beef-cuts-chart'], ['특수부위', 'https://www.yugacrew.com/crewletter/beef-special-cuts'], ['부위별 맛 · 아손', 'https://www.asonmall.com/MAGAZINE/?bmode=view&idx=169599703'], ['부위별 맛 · 명성축산', 'https://www.msmeat.kr/bbs/content.php?co_id=tabs'], ['등급 표시 · 농림축산식품부', 'https://www.mafra.go.kr/bbs/mafra/69/322199/artclView.do'], ['등급 번호', 'https://wikidocs.net/blog/@ranking/30223/'], ['시세 · 낙동강한우촌', 'https://ndhanwoo.co.kr/?act=shop.goods_list&GC=GD01'], ['시세 · 서울경제', 'https://www.sedaily.com/article/20129669'], ['시세 · 이마트몰', 'https://www.ssg.com/item/itemView.ssg?itemId=0000008290820'], ['시세 · 설로인', 'https://www.sirloin.co.kr/products/1100000228']]
 };
 /* 돼지고기: 시세는 농산물유통정보 소매가와 온라인 판매가. 부위 묶음은 소·돼지 식육의 표시방법 및 부위 구분기준을 따릅니다 */
 THEMES.pork = {

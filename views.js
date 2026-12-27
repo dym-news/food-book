@@ -28,6 +28,10 @@ const SIDETEXT = {
     salchi: '얇고 네모난 판 모양입니다. 옆면에도 흰 줄이 촘촘합니다.',
     wit: '네모난 덩어리입니다. 아래쪽 살치살 층이 옆에서도 보입니다.',
     arae: '한쪽이 흰 지방으로 덮인 둥근 덩어리입니다. 뒤로 갈수록 채끝과 이어집니다.',
+    toma: '등심 덩어리에 긴 갈비뼈가 나란히 나와 있습니다. 뼈와 뼈 사이를 자르면 토마호크가 한 장씩 나옵니다.',
+    lbone: '허리 앞쪽 덩어리입니다. 뼈가 뒤로 길게 이어지고 겉은 지방으로 덮여 있습니다.',
+    tbone: '허리 가운데 덩어리입니다. 뼈가 뒤로 이어지고, 안심은 엉덩이 쪽으로 갈수록 커집니다.',
+    porter: '허리 뒤쪽 덩어리입니다. 안심이 두꺼워지는 자리라 양쪽 살이 모두 큽니다.',
     chaekkeut: '지방 띠가 덩어리 윗면을 길게 덮습니다. 옆면 띠 두께를 보고 고르세요.',
     ansim: '길고 둥근 막대 모양입니다. 겉에 지방이 거의 없습니다.',
     kkotgalbi: '뼈가 뒤로 길게 이어지고 그 위로 살이 두툼하게 덮여 있습니다.',
@@ -102,6 +106,7 @@ const FORM = {
   chunk: ['통덩어리', '자른 면과 옆면을 모두 볼 수 있습니다. 포장 바닥에 붉은 물이 많이 고였는지 확인하세요.'],
   ribs: ['뼈 토막', '뼈째 자른 토막입니다. 뼈보다 살이 두꺼운 토막이 많은 팩을 고르세요.'],
   la: ['뼈째 얇게 썬 장', '뼈를 가로질러 썰어 한 장에 뼈가 서너 개 보입니다. 뼈 크기가 작고 살이 넓은 장을 고르세요.'],
+  bone: ['뼈째 자른 한 장', '한 장이 크고 두꺼워 보통 한 팩에 한 장씩 담습니다. 뼈 무게가 값에 들어가니 살이 차지하는 크기를 보세요.'],
   chop: ['뼈 붙은 장', '한 대씩 잘라 담습니다. 살이 크고 지방 띠가 얇은 것을 고르세요.'],
   saku: ['횟감 덩어리', '썰지 않은 덩어리라 색이 늦게 변합니다. 흰 줄이 나란한 것을 고르세요.'],
   sashimi: ['썬 회', '썬 두께 예로 온라인에서 파는 눈다랑어 뱃살은 0.5cm입니다. 조각 가장자리가 마르거나 갈색인지 보세요.']
@@ -110,6 +115,7 @@ const MART = {
   tuna: { aka: ['saku', '횟감'], akami: ['saku', '횟감'], chu: ['sashimi', '횟감'], oto: ['sashimi', '횟감'], bok: ['sashimi', '횟감'], bae: ['sashimi', '횟감'], kama: ['chunk', '구이용'], tail: ['steak', '구이용'], mek: ['steak', '스테이크용'] },
   bangeo: { deung: ['sashimi', '횟감'], jung: ['sashimi', '횟감'], bae: ['sashimi', '횟감'], baekkop: ['sashimi', '횟감'], gama: ['chunk', '구이용'], kkori: ['steak', '구이·매운탕용'], bol: ['chunk', '횟감·구이용'], sai: ['sashimi', '횟감'] },
   beef: {
+    toma: ['bone', '스테이크용'], lbone: ['bone', '스테이크용'], tbone: ['bone', '스테이크용'], porter: ['bone', '스테이크용'],
     kkot: ['steak', '구이용'], wit: ['gui', '구이용'], arae: ['steak', '스테이크용'], chaekkeut: ['steak', '스테이크용'], ansim: ['steak', '스테이크용'], salchi: ['gui', '구이용'], moksim: ['thin', '불고기용'], kkotgalbi: ['la', 'LA갈비'], galbisal: ['strips', '구이용'], anchang: ['strips', '구이용'], tosi: ['gui', '구이용'], jebi: ['strips', '구이용'],
     bon: ['ribs', '찜용'], cham: ['ribs', '찜·탕용'], maguri: ['ribs', '탕용'], buchae: ['gui', '구이용'], kkuri: ['chunk', '육회·국거리용'], apdari: ['thin', '불고기용'], deot: ['gui', '구이용'], deopgae: ['thin', '불고기용'], chadol: ['thin', '구이용'], eopjin: ['gui', '구이용'], chima: ['gui', '구이용'], yangmeori: ['cubes', '국거리용'], chimayang: ['cubes', '국거리·장조림용'], eopan: ['gui', '구이용'], apchima: ['gui', '구이용'],
     bosup: ['steak', '스테이크용'], seolgit: ['thin', '불고기용'], dogani: ['thin', '불고기용'], samgak: ['gui', '구이용'], seolmeori: ['cubes', '국거리용'], udun: ['chunk', '육회·장조림용'], hongdu: ['chunk', '장조림용'], arong: ['chunk', '수육·장조림용'], mungchi: ['cubes', '찜·국거리용'], apsa: ['cubes', '국거리용'], dwitsa: ['chunk', '수육용'], sangbak: ['cubes', '국거리용']

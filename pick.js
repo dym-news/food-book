@@ -107,7 +107,7 @@ const TONE = {
   lamb: ['살 색', ['밝은 붉은 분홍색', 'best', '밝고 촉촉하면 어린 양일 가능성이 높습니다.'], ['검붉은색', 'chk', '나이 든 양일수록 진합니다. 램인지 머튼인지 확인하세요. 진공 포장이라면 정상일 수 있습니다.'], ['갈색', 'no', '오래된 것일 수 있습니다. 다른 것을 고르세요.']]
 };
 /* 살 색 사진을 찍은 사람 */
-const TONE_BY = { tuna: ['Matteo Vistocco'], bangeo: ['Jongsun Lee'], beef: ['Madie Hamilton'], pork: ['KWON JUNHO'], lamb: [] };
+const TONE_BY = { tuna: ['Matteo Vistocco'], bangeo: ['Jongsun Lee'], beef: ['Madie Hamilton'], pork: [], lamb: [] };
 const DARK = ['검붉은색', 'ok', '원래 색이 진한 부위입니다. 윤기가 있으면 괜찮습니다.'], FAT = [['뽀얀 흰색', 'best', '지방이 희고 단단하면 좋습니다.'], ['누런색', 'chk', '풀을 먹인 소는 노란빛이 정상일 수 있습니다. 끈적이거나 냄새가 나면 피하세요.']], FAT_PORK = [FAT[0], ['누런색', 'no', '돼지 지방은 희고 탄력이 있어야 합니다. 누런 것은 피하세요.']];
 /* 눈으로 고른 뒤 함께 볼 것 */
 const MORE = { tuna: ['물기', '바닥이 깨끗함', '붉은 물이 고여 있음'], bangeo: ['탄력', '모서리가 서 있음', '물렁하고 흐물거림'], beef: ['물기', '바닥이 깨끗함', '붉은 물이 흥건함'], pork: ['탄력', '단단하고 물기가 적음', '물렁하고 물이 고임'], lamb: ['지방', '희고 단단하게 부서짐', '누렇고 끈적임'] };
@@ -141,6 +141,10 @@ const PICK = {
     salchi: { fam: 'marb', own: 1, tip: '2cm 안팎 두께가 좋습니다. 너무 얇으면 굽는 동안 기름이 빠져 퍽퍽해집니다.', ph: ['marb'] },
     wit: { fam: 'marb', own: 1, tip: '가운데 노란 떡심은 이 부위에 원래 있는 힘줄이라 상한 것이 아닙니다. 질기니 떼고 드셔도 됩니다.', ph: ['lump', 'kkot'] },
     arae: { fam: 'marb', own: 1, tip: '갈라지는 부분이 없어 썬 모양이 일정한 부위입니다. 두툼한 스테이크로 좋습니다.', ph: ['kkot'] },
+    toma: { fam: 'marb', own: 1, tip: '뼈 무게까지 값에 들어갑니다. 먹지 못하는 긴 뼈보다 둥근 살이 큰 것을 고르세요. 보통 5cm 안팎으로 두꺼워 속까지 익는 데 오래 걸립니다.', ph: ['kkot', 'marb'] },
+    lbone: { fam: 'marb', own: 1, tip: '채끝 살이 크고 바깥 지방 띠가 얇은 것을 고르세요. 안심까지 드시려면 티본이나 포터하우스를 고르세요.', ph: ['chae', 'marb'] },
+    tbone: { fam: 'marb', own: 1, tip: '작은 쪽 살이 안심입니다. 미국 기준으로 안심 폭이 가장 넓은 곳에서 1.3cm 이상이면 티본, 3.2cm 이상이면 포터하우스입니다. 두 살의 두께가 고른 것을 고르세요.', ph: ['chae', 'ansim'] },
+    porter: { fam: 'marb', own: 1, tip: '안심 폭이 3.2cm 이상이어야 포터하우스입니다. 이름만 보지 말고 안심 크기를 직접 보세요. 티본인데 안심이 큰 조각이 있으면 그쪽이 더 나을 수 있습니다.', ph: ['ansim', 'chae'] },
     chaekkeut: { fam: 'marb', own: 1, tip: '한쪽 가장자리의 지방 띠까지 무게에 들어갑니다. 띠가 너무 두꺼운 것은 피하세요.', ph: ['chae', 'marb'] },
     ansim: { fam: 'ansim', own: 1, tip: '원래 지방이 적은 부위입니다. 마블링이 적다고 나쁜 안심은 아니니 색과 물기를 먼저 보세요.', ph: ['ansim'] },
     kkotgalbi: { fam: 'galbi', own: 1, tip: '구이용은 막이 적은 것을 고르세요. 뼈 무게가 들어 있는지도 확인하세요.', ph: ['marb'] },
@@ -192,7 +196,7 @@ const PICK = {
     satae: { fam: 'pshank', tip: '원래 색이 진하고 힘줄이 많은 부위입니다. 구이보다 삶는 요리에 쓰세요.' }
   },
   lamb: {
-    french: { fam: 'lchop', own: 1, tip: '자른 뼈의 단면이 분홍빛이면 어린 양입니다. 나이가 들수록 뼈가 하얘집니다.', ph: ['lrack'] },
+    french: { fam: 'lchop', own: 1, tip: '자른 뼈의 단면이 분홍빛이면 어린 양입니다. 나이가 들수록 뼈가 하얘집니다. 그림의 뼈 색은 지방과 나눠 보이도록 칠한 것이라 이 판단에는 쓰지 마세요.', ph: ['lrack'] },
     shoulder: { fam: 'lchop', own: 1, tip: '동그란 살 하나면 프렌치랙, 여러 살이 모여 있으면 숄더랙입니다. 이름과 값이 맞는지 보세요.' },
     tbone: { fam: 'lchop', tip: '작은 살이 안심, 큰 살이 등심입니다. 안심이 큰 조각을 고르세요.' },
     deungsim: { fam: 'llean', tip: '뼈를 뺀 살이라 값이 비쌉니다. 겉 지방을 떼어 낸 무게인지 보세요.' },
@@ -231,7 +235,7 @@ const PHOTO = {
 const PICK_SRC = {
   tuna: [['힘줄 무늬 보는 법 · 마루코수산', 'https://www.maruko-fish.co.jp/tuna-saku.html'], ['부위별 덩어리 고르기 · 사라이', 'https://serai.jp/gourmet/347220/2'], ['색과 물기 · 후루나비', 'https://furunavi.jp/discovery/?p=6353'], ['마트 참치회 · 위키트리', 'https://www.wikitree.co.kr/articles/1147978'], ['녹이기와 표시 · 토리세쓰', 'https://torisetsu.jp/manual/tuna-guide/']],
   bangeo: [['살 색과 지방 · 다나와', 'https://plan.danawa.com/info/?nPlanSeq=13429'], ['붉은 띠와 투명감 · 요무노', 'https://yomuno.jp/posts/121562'], ['등살·뱃살 구별과 피할 부위 · 위키트리', 'https://www.wikitree.co.kr/articles/1173753'], ['무게와 덩어리 · 위키트리', 'https://www.wikitree.co.kr/articles/1178430'], ['방어사상충 · 코메디닷컴', 'https://kormedi.com/1645938/'], ['횟감 고르기 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/61177']],
-  beef: [['마블링 무늬와 쓰임 · VnExpress', 'https://e.vnexpress.net/news/life/wellness/what-beef-marbling-reveals-about-steak-quality-5120946.html'], ['색, 지방, 막 · 위키트리', 'https://www.wikitree.co.kr/articles/1021711'], ['부위별 고르기 · 농촌진흥청', 'https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=691'], ['부위별 고르기 · 뉴시스', 'https://www.newsis.com/view/NISX20210914_0001582973'], ['색, 지방, 진공 포장 · 브런치', 'https://brunch.co.kr/@bonastory/404'], ['등심 나누기 · 뉴시스', 'https://www.newsis.com/view/NISX20240507_0002725639'], ['살치살 · 스테이크모심', 'https://steakmosim.com/how-to-choose-salchisal/'], ['차돌박이 · 위키트리', 'https://www.wikitree.co.kr/articles/1079037'], ['부채살 · 나무위키', 'https://namu.wiki/w/%EB%B6%80%EC%B1%97%EC%82%B4'], ['토시살·아롱사태 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72703'], ['이력번호 조회 · 축산물이력제', 'https://mtrace.go.kr']],
+  beef: [['티본·포터하우스 크기 기준 · 매시드', 'https://www.mashed.com/1155520/the-size-requirements-that-separate-porterhouse-and-t-bone-steaks'], ['티본·포터하우스 자리와 크기 · 바비큐바이블', 'https://barbecuebible.com/2015/07/10/t-bone-porterhouse-steaks-difference/'], ['토마호크 두께와 뼈 · 차우하운드', 'https://www.chowhound.com/2271843/ribeye-vs-tomahawk-steak-difference/'], ['마블링 무늬와 쓰임 · VnExpress', 'https://e.vnexpress.net/news/life/wellness/what-beef-marbling-reveals-about-steak-quality-5120946.html'], ['색, 지방, 막 · 위키트리', 'https://www.wikitree.co.kr/articles/1021711'], ['부위별 고르기 · 농촌진흥청', 'https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=691'], ['부위별 고르기 · 뉴시스', 'https://www.newsis.com/view/NISX20210914_0001582973'], ['색, 지방, 진공 포장 · 브런치', 'https://brunch.co.kr/@bonastory/404'], ['등심 나누기 · 뉴시스', 'https://www.newsis.com/view/NISX20240507_0002725639'], ['살치살 · 스테이크모심', 'https://steakmosim.com/how-to-choose-salchisal/'], ['차돌박이 · 위키트리', 'https://www.wikitree.co.kr/articles/1079037'], ['부채살 · 나무위키', 'https://namu.wiki/w/%EB%B6%80%EC%B1%97%EC%82%B4'], ['토시살·아롱사태 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72703'], ['이력번호 조회 · 축산물이력제', 'https://mtrace.go.kr']],
   pork: [['살 색과 지방 · 정책브리핑', 'https://www.korea.kr/news/policyNewsView.do?newsId=148677337'], ['삼겹살 고르기 · 위키트리', 'https://www.wikitree.co.kr/articles/1078843'], ['앞쪽·뒤쪽 삼겹살 · 위키트리', 'https://www.wikitree.co.kr/articles/1138850'], ['오돌뼈 자리와 모양 · 미트러버뉴스', 'https://www.meatlovernews.co.kr/news/articleView.html?idxno=199'], ['오돌뼈 자리와 쓰임 · 오토트리뷴', 'https://www.autotribune.co.kr/news/articleView.html?idxno=38606'], ['지방 두께 기준 · SBS Biz', 'https://biz.sbs.co.kr/amp/article/20000152022'], ['창백한 고기와 검붉은 고기 · 한국식품과학회', 'https://www.koreascience.or.kr/article/JAKO199703042063611.page'], ['특수부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/72285']],
   lamb: [['살 색, 지방, 뼈 색 · 딜리셔스 매거진', 'https://www.deliciousmagazine.co.uk/?p=25653'], ['겉 지방과 마블링 · 테이스팅테이블', 'https://www.tastingtable.com/1756813/right-amount-fat-buying-lamb-expert'], ['나이, 냄새, 부위 · 브라보 마이 라이프', 'https://bravo.etoday.co.kr/view/atc_view/8386']]
 };

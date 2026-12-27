@@ -27,6 +27,10 @@ const SHAPE = {
     kkot: ['떡심 하나, 살 셋', '새우살은 떡심 옆이 두껍고, 알등심을 감싸며 휘어 끝이 가늘어집니다. 휜 모양이 새우를 닮았습니다. 아래쪽에는 덧살이 붙습니다.'],
     arae: ['떡심 없음, 살이 하나', '떡심이 없고, 큰 알등심 하나를 새우살이 얇은 초승달처럼 감쌉니다. 채끝에 가까운 모양입니다.'],
     salchi: ['비스듬한 줄무늬', '윗등심에서 떼어 낸 네모난 살입니다. 지방이 한쪽으로 비스듬히 줄을 이룹니다.'],
+    toma: ['긴 갈비뼈 하나', '꽃등심에 갈비뼈를 길게 남겨 손도끼처럼 보입니다. 둥근 알등심을 새우살이 감싸고 있습니다.'],
+    lbone: ['ㄴ자 뼈, 살 하나', 'ㄴ자 뼈 한쪽에 큰 채끝만 붙어 있습니다. 반대쪽에는 지방만 있고 안심이 보이지 않습니다.'],
+    tbone: ['T자 뼈, 작은 안심', '뒤집힌 T자 뼈를 사이에 두고 왼쪽은 큰 채끝, 오른쪽은 작은 안심입니다.'],
+    porter: ['T자 뼈, 큰 안심', '티본과 뼈 모양이 같습니다. 오른쪽 안심이 채끝만큼 큰 것이 다릅니다.'],
     chaekkeut: ['지방 띠가 한쪽에', '살이 한 덩어리이고 한쪽 가장자리에 흰 지방 띠가 붙어 있습니다.'],
     ansim: ['둥글고 도톰함', '둥글고 도톰한 살 옆에 작은 곁살이 붙어 있습니다. 지방이 가장 적습니다.'],
     kkotgalbi: ['뼈 위에 두툼한 살', '납작한 갈비뼈 위에 마블링 많은 살이 두툼하게 붙어 있습니다.'],
@@ -94,7 +98,7 @@ const SHAPE = {
 const TWIN = {
   tuna: [['색으로 구별하기', ['aka', 'chu', 'oto', 'bok']]],
   bangeo: [['등에서 배로', ['deung', 'jung', 'bae', 'baekkop']]],
-  beef: [['등심 네 부위 구별하기', ['wit', 'kkot', 'arae', 'salchi']], ['스테이크 부위 구별하기', ['chaekkeut', 'ansim']], ['진한 색 특수부위 구별하기', ['anchang', 'tosi', 'jebi', 'chima']], ['겹이 있는 부위 구별하기', ['chadol', 'eopjin', 'eopan', 'yangmeori']], ['갈비 구별하기', ['kkotgalbi', 'bon', 'cham', 'galbisal']], ['사태 구별하기', ['arong', 'mungchi', 'apsa', 'dwitsa']], ['살코기 부위 구별하기', ['udun', 'hongdu', 'bosup', 'dogani']]],
+  beef: [['등심 네 부위 구별하기', ['wit', 'kkot', 'arae', 'salchi']], ['뼈 스테이크 구별하기', ['toma', 'lbone', 'tbone', 'porter']], ['스테이크 부위 구별하기', ['chaekkeut', 'ansim']], ['진한 색 특수부위 구별하기', ['anchang', 'tosi', 'jebi', 'chima']], ['겹이 있는 부위 구별하기', ['chadol', 'eopjin', 'eopan', 'yangmeori']], ['갈비 구별하기', ['kkotgalbi', 'bon', 'cham', 'galbisal']], ['사태 구별하기', ['arong', 'mungchi', 'apsa', 'dwitsa']], ['살코기 부위 구별하기', ['udun', 'hongdu', 'bosup', 'dogani']]],
   pork: [['특수부위 구별하기', ['hangjeong', 'gabeuri', 'galmaegi', 'moksim']], ['껍질이 있나 없나', ['samgyeop', 'ogyeop']], ['갈비 구별하기', ['deunggalbi', 'galbi']], ['살코기 부위 구별하기', ['deungsim', 'ansim', 'dwitdari', 'apdari']]],
   lamb: [['뼈 있는 부위 구별하기', ['french', 'shoulder', 'tbone', 'dari']], ['뼈 없는 부위 구별하기', ['deungsim', 'ansim', 'galbisal', 'moksim']]]
 };

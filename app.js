@@ -30,7 +30,7 @@ PAGES.cut = () => {
   const cols = t.regions.length > 8 ? 5 : t.regions.length > 6 ? 4 : t.regions.length;
   const pic = v => ART[S.theme][v](r.id), here = pic(view), seen = here.includes(`data-r="${r.id}"`) ? 0 : t.views.find(v => pic(v[0]).includes(`data-r="${r.id}"`));
   return head('음식') + `<div class="art">${here}${seen ? `<p class="tiny">${r.name}${josa(r.name, '은', '는')} ${seen[1]} 그림에 나옵니다.</p>` : ''}</div><div class="turn">${t.views.map(v => `<button data-view="${v[0]}" aria-pressed="${v[0] === view}">${v[1]}</button>`).join('')}</div></div>
-<div class="tabs" style="grid-template-columns:repeat(${cols},1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x.id === r.id}">${x.name}</button>`).join('')}</div>
+<div class="tabs" style="grid-template-columns:repeat(${cols},1fr)">${t.regions.map(x => `<button data-r="${x.id}"${x.id === 'steak' ? ' class="all"' : ''} aria-pressed="${x.id === r.id}">${x.name}</button>`).join('')}</div>
 <div class="box">${r.cuts.length > 1 ? `<div class="chips slide">${r.cuts.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>` : ''}
 <div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${meat() ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div></div>
 ${faces(S.theme, id)}<p>${c.d}</p>${bars(c)}
@@ -65,7 +65,7 @@ ${ruler(S.theme, id)}<div class="row"><span>내 단품 기록</span><strong>${mi
 <div class="save" style="margin-top:auto"><button class="btn main big" data-do="add" data-with="${id}">이 부위 가격 넣기</button></div>`;
 };
 /* 부위 찾기: 모든 분야를 한꺼번에 찾습니다. 다르게 부르는 이름도 찾습니다 */
-const ALSO = { aka: '아카미', chu: '츄도로 추도로', oto: '오토로', akami: '아카미', mek: '메카', kama: '가마토로', kkot: '새우살 알등심', buchae: '낙엽살', eopjin: '우삼겹', chadol: '차돌', kkotgalbi: '꽃갈비살', yangmeori: '양지 국거리', arong: '아롱', gama: '목살', gabeuri: '등심덧살', galmaegi: '횡격막', deunggalbi: '쪽갈비 백립', french: '양갈비 프렌치렉 램랙', shoulder: '양갈비 숄더렉 램찹', moksim: '알등심 목등심', tbone: '램찹 로인', satae: '램생크 생크' };
+const ALSO = { aka: '아카미', chu: '츄도로 추도로', oto: '오토로', akami: '아카미', mek: '메카', kama: '가마토로', toma: '뼈등심 토마호크', lbone: 'L본 엘본 스트립', porter: '포터 하우스', kkot: '새우살 알등심 립아이', chaekkeut: '뉴욕 스트립', ansim: '필레 텐더로인', buchae: '낙엽살', eopjin: '우삼겹', chadol: '차돌', kkotgalbi: '꽃갈비살', yangmeori: '양지 국거리', arong: '아롱', gama: '목살', gabeuri: '등심덧살', galmaegi: '횡격막', deunggalbi: '쪽갈비 백립', french: '양갈비 프렌치렉 램랙', shoulder: '양갈비 숄더렉 램찹', moksim: '알등심 목등심', tbone: 'T본 티본 램찹 로인', satae: '램생크 생크' };
 function found(q) {
   const rows = Object.values(THEMES).map(t => [t, Object.entries(t.cuts).filter(([k, c]) => !q || [c.name, c.alt, c.where, c.use, ALSO[k]].join(' ').includes(q))]).filter(x => x[1].length);
   return rows.map(([t, cs]) => `<h2>${t.name}</h2>${cs.map(([k, c]) => `<button class="near" data-goto="${t.id}-c-${k}">${slice(t.id, k, 56)}<span><b>${c.name}</b><span class="sub">${c.alt}</span></span>${ic(I.right, 18, 2)}</button>`).join('')}`).join('') || `<p class="none">'${esc(q)}' 부위를 찾지 못했습니다.</p>`;
@@ -73,11 +73,13 @@ function found(q) {
 /* 부위 한 덩이를 세 방향으로: 정면(자른 면), 측면, 마트에서 파는 모습. S.face에 마지막으로 고른 것을 기억합니다 */
 const FACES = { front: '정면', side: '측면', mart: '마트 포장' };
 const faceSrc = (t, id, f) => f === 'front' ? slabSrc(t, id) : `v/${t}-${id}-${f}.webp`;
+/* 뼈가 보이는 부위: 그림 아래에 색 설명을 붙입니다 */
+const BONED = { tuna: ['kama', 'tail', 'mek'], bangeo: ['gama', 'kkori'], beef: ['toma', 'lbone', 'tbone', 'porter', 'kkotgalbi', 'bon', 'cham', 'maguri', 'apsa'], pork: ['galbi', 'deunggalbi'], lamb: ['french', 'shoulder', 'tbone', 'dari', 'satae'] };
 function faces(t, id) {
   const c = THEMES[t].cuts[id], f = S.face, m = MART[t][id], tags = f === 'front' ? LABEL[t][id] : f === 'side' ? SIDEAT[t][id] : [];
   const text = f === 'front' ? SHAPE[t][id][1] : f === 'side' ? SIDETEXT[t][id] : `<b>${FORM[m[0]][0]}, ${m[1]}</b> ${FORM[m[0]][1]}`;
   return `<figure class="whole" data-faces="${id}"><div><img src="${faceSrc(t, id, f)}" alt="${c.name} ${FACES[f]}" width="720" height="510">${tags.map(([n, x, y]) => `<span style="left:${x}%;top:${y}%">${n}</span>`).join('')}</div>
-<div class="faces">${Object.entries(FACES).map(([k, n]) => `<button data-face="${k}" aria-pressed="${k === f}"><img src="${faceSrc(t, id, k)}" alt="" width="108" height="76" decoding="async">${n}</button>`).join('')}</div><figcaption>${text}</figcaption></figure>`;
+<div class="faces">${Object.entries(FACES).map(([k, n]) => `<button data-face="${k}" aria-pressed="${k === f}"><img src="${faceSrc(t, id, k)}" alt="" width="108" height="76" decoding="async">${n}</button>`).join('')}</div>${BONED[t]?.includes(id) ? '<p class="key"><i class="lean">살</i><i class="fat">지방</i><i class="bone">뼈</i></p>' : ''}<figcaption>${text}</figcaption></figure>`;
 }
 /* 고르는 법: 비슷한 무늬와 색을 누르면 아래 막대에 판단이 나옵니다. S.look = { id, p 무늬, c 살 색, f 지방 색, last 마지막에 누른 것 } */
 const SAY = { best: ['먼저 집기', '먼저 집으세요'], ok: ['괜찮음', '사도 괜찮습니다'], use: ['다른 용도로', '다른 용도로 쓰세요'], chk: ['한 번 더 확인', '한 번 더 확인하세요'], no: ['피하기', '다른 것을 고르세요'] }, RANK = Object.keys(SAY);
@@ -102,7 +104,7 @@ PAGES.pick = () => {
   if (S.look.id !== S.theme + id) S.look = { id: S.theme + id };
   const many = t.regions.length > 9, names = many ? r.cuts : Object.keys(t.cuts), L = looks(), twin = TWIN[S.theme].find(x => x[1].includes(id));
   const by = [...new Set(L.p[1].map(x => x[0]).filter(REAL).map(k => TILE[k][2]).concat(L.c ? TONE_BY[S.theme] : [], L.f ? L.f[1].map(x => TILE[x[0]]?.[2]) : [], (p.ph || []).map(k => PHOTO[k][2])).filter(Boolean))], small = ([n, a], g) => `<div><h2>${n}</h2><div class="tiles" style="grid-template-columns:repeat(${a.length},1fr)">${a.map((x, i) => tile(g, i, x)).join('')}</div></div>`;
-  return head('고르는 법') + `</div>${many ? `<div class="tabs" style="grid-template-columns:repeat(5,1fr)">${t.regions.map(x => `<button data-r="${x.id}" aria-pressed="${x === r}">${x.name}</button>`).join('')}</div>` : ''}
+  return head('고르는 법') + `</div>${many ? `<div class="tabs" style="grid-template-columns:repeat(5,1fr)">${t.regions.map(x => `<button data-r="${x.id}"${x.id === 'steak' ? ' class="all"' : ''} aria-pressed="${x === r}">${x.name}</button>`).join('')}</div>` : ''}
 <div class="box"><div class="cuts slide">${names.map(k => `<button data-cut="${k}" aria-pressed="${k === id}"><img src="${slabSrc(S.theme, k)}" alt="" width="84" height="60" loading="lazy" decoding="async">${t.cuts[k].name}</button>`).join('')}</div>
 <div class="row"><h2 class="name">${c.name}</h2><a class="btn" href="#${S.theme}-c-${id}" style="padding-right:10px">맛과 가격${ic(I.right, 18, 2)}</a></div>
 ${faces(S.theme, id)}
@@ -114,7 +116,7 @@ ${L.c ? small(L.c, 'c') : ''}${L.f ? small(L.f, 'f') : ''}
 <button class="btn main big" data-do="add" data-with="${id}">${c.name} 가격 확인하기</button>
 ${p.ph ? `<h2>실제 사진</h2><div class="shots">${p.ph.map(k => `<figure><button data-shot="${k}" aria-label="사진 크게 보기"><img src="${PHOTO[k][0]}" alt="" width="400" height="300"></button><figcaption>${PHOTO[k][1]}</figcaption></figure>`).join('')}</div>` : ''}
 <div class="rule" style="display:grid;gap:12px"><h2>살 때 확인할 것</h2><div class="switch">${shop.map(([n], i) => `<button data-shop="${i}" aria-pressed="${shop[i] === where}">${n}</button>`).join('')}</div><ul class="todo">${where[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
-<details><summary>자료와 출처</summary><p>정면, 측면, 마트 포장 그림은 부위의 대표적인 생김새에 맞춰 만든 그림입니다. ${meat() ? '살결과 마블링은 실제 고기 사진에서 가져왔습니다. ' : ''}써는 방향과 두께, 가게마다 모양이 다를 수 있습니다. ${L.c ? (S.theme === 'lamb' ? '색 비교는 만든 그림의 살 색만 바꾼 것입니다. ' : '색 비교는 실제 사진의 살 색만 바꾼 것입니다. ') : ''}${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].concat(VIEW_SRC).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${by.length ? `<p>사진: Unsplash · ${by.join(', ')}</p>` : ''}</details></div><div id="answer">${lookBar()}</div>`;
+<details><summary>자료와 출처</summary><p>정면, 측면, 마트 포장 그림은 부위의 대표적인 생김새에 맞춰 만든 그림입니다. ${meat() ? '살결과 마블링은 실제 고기 사진에서 가져왔습니다. ' : ''}써는 방향과 두께, 가게마다 모양이 다를 수 있습니다. ${BONED[S.theme]?.includes(id) ? '뼈는 지방과 구별되도록 실제보다 누렇게 칠했습니다. ' : ''}${L.c ? (meat() && S.theme !== 'beef' ? '색 비교는 만든 그림의 살 색만 바꾼 것입니다. ' : '색 비교는 실제 사진의 살 색만 바꾼 것입니다. ') : ''}${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].concat(VIEW_SRC).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${by.length ? `<p>사진: Unsplash · ${by.join(', ')}</p>` : ''}</details></div><div id="answer">${lookBar()}</div>`;
 };
 const josa = (w, a = '과', b = '와') => { const c = w.charCodeAt(w.length - 1); return c >= 44032 && c <= 55203 && (c - 44032) % 28 ? a : b; };
 const showBig = html => { document.body.insertAdjacentHTML('beforeend', `<dialog class="view">${html}<button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return v; };
@@ -279,11 +281,17 @@ const DO = {
   async delvisit() { const v = S.visits.find(x => x.id === S.draft.visit.id); if (!await ask(`${dayText(v.date)} 기록과 사진을 모두 지울까요? 되돌릴 수 없습니다.`, '지우기')) return; await removeVisit(v); await dropDraft(); await load(); leave(); draw(); toast('지웠습니다.'); },
   async backup() { try { const a = document.createElement('a'); a.href = URL.createObjectURL(await makeBackup()); a.download = `food-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); S.backup = { at: Date.now(), day: today() }; await store.put('kv', S.backup, 'backup'); if (S.page === 'price') { const y = scrollY; draw(); scrollTo(0, y); } toast('백업 파일을 내려받습니다.'); } catch (e) { toast('백업 파일을 만들지 못했습니다.'); } }
 };
+/* 부위를 바꿔 다시 그려도 누른 줄이 화면에서 움직이지 않게 합니다. 옆으로 민 자리도 그대로 둡니다 */
+function stay(el, row) {
+  const old = el.closest(row) || $(row), y = old?.getBoundingClientRect().top, x = old?.scrollLeft; draw();
+  const now = $(row); if (!now || y === undefined) return;
+  if (row !== '.cuts') now.scrollLeft = x; scrollBy(0, now.getBoundingClientRect().top - y);
+}
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
   if (d.do) return DO[d.do](el, e);
-  if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; return draw(); }
-  if (d.cut) { S.sel[S.theme] = d.cut; const x = $('.chips.slide')?.scrollLeft; draw(); if (x && $('.chips.slide')) $('.chips.slide').scrollLeft = x; if (el.closest('.twins')) scrollTo(0, 0); return; }
+  if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; if (d.r === 'steak' && el.closest('.tabs') && S.page === 'cut') S.view = 'bone'; return stay(el, '.tabs'); }
+  if (d.cut) { S.sel[S.theme] = d.cut; return stay(el, el.closest('.twins') ? '.twins' : el.closest('.cuts') ? '.cuts' : el.closest('.chips') ? '.chips' : '.art'); }
   if (d.face) { S.face = d.face; const w = el.closest('[data-faces]'), id = w.dataset.faces; w.outerHTML = faces(S.theme, id); return $(`[data-face=${d.face}]`).focus({ preventScroll: true }); }
   if (d.view) { S.view = d.view; return draw(); } if (d.map) { S.map = +d.map; return draw(); }
   if (d.step) { const by = d.step.startsWith('score') ? .5 : d.step === 'amount' ? STEP.amount[S.draft.item.unit] : STEP[d.step]; $('input', el.parentNode).value = setNum(d.step, Math.max(0, curNum(d.step) + by * d.dir)); return; }

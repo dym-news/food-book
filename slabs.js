@@ -1,28 +1,25 @@
-/* 덩어리 그림 위 이름표 자리(%). tools/slab/pack.py와 tools/real/pack_real.py가 만듭니다. AIPIC, AIMART, AISIDE는 정면과 무늬, 마트 포장, 측면을 AI 실사 그림으로 바꾼 부위 */
-const AIPIC = ["beef.anchang", "beef.ansim", "beef.apchima", "beef.apdari", "beef.apsa", "beef.arae", "beef.arong", "beef.bon", "beef.bosup", "beef.buchae", "beef.chadol", "beef.chaekkeut", "beef.cham", "beef.chima", "beef.chimayang", "beef.deopgae", "beef.deot", "beef.dogani", "beef.dwitsa", "beef.eopan", "beef.eopjin", "beef.galbisal", "beef.hongdu", "beef.jebi", "beef.kkot", "beef.kkotgalbi", "beef.kkuri", "beef.lbone", "beef.maguri", "beef.moksim", "beef.mungchi", "beef.porter", "beef.salchi", "beef.samgak", "beef.sangbak", "beef.seolgit", "beef.seolmeori", "beef.tbone", "beef.toma", "beef.tosi", "beef.udun", "beef.wit", "beef.yangmeori", "lamb.ansim", "lamb.dari", "lamb.deungsim", "lamb.eokkae", "lamb.french", "lamb.galbisal", "lamb.moksim", "lamb.satae", "lamb.shoulder", "lamb.tbone", "pork.ansim", "pork.apdari", "pork.deunggalbi", "pork.deungsim", "pork.dwitdari", "pork.gabeuri", "pork.galbi", "pork.galmaegi", "pork.hangjeong", "pork.moksim", "pork.ogyeop", "pork.samgyeop", "pork.satae"];
-const AIMART = ["bangeo.bae", "bangeo.baekkop", "bangeo.bol", "bangeo.deung", "bangeo.gama", "bangeo.jung", "bangeo.kkori", "bangeo.sai", "beef.anchang", "beef.ansim", "beef.apchima", "beef.apdari", "beef.apsa", "beef.arae", "beef.arong", "beef.bon", "beef.bosup", "beef.buchae", "beef.chadol", "beef.chaekkeut", "beef.cham", "beef.chima", "beef.chimayang", "beef.deopgae", "beef.deot", "beef.dogani", "beef.dwitsa", "beef.eopan", "beef.eopjin", "beef.galbisal", "beef.hongdu", "beef.jebi", "beef.kkot", "beef.kkotgalbi", "beef.kkuri", "beef.lbone", "beef.maguri", "beef.moksim", "beef.mungchi", "beef.porter", "beef.salchi", "beef.samgak", "beef.sangbak", "beef.seolgit", "beef.seolmeori", "beef.tbone", "beef.toma", "beef.tosi", "beef.udun", "beef.wit", "beef.yangmeori", "lamb.ansim", "lamb.dari", "lamb.deungsim", "lamb.eokkae", "lamb.french", "lamb.galbisal", "lamb.moksim", "lamb.satae", "lamb.shoulder", "lamb.tbone", "pork.ansim", "pork.apdari", "pork.deunggalbi", "pork.deungsim", "pork.dwitdari", "pork.gabeuri", "pork.galbi", "pork.galmaegi", "pork.hangjeong", "pork.moksim", "pork.ogyeop", "pork.samgyeop", "pork.satae", "tuna.aka", "tuna.akami", "tuna.bae", "tuna.bok", "tuna.chu", "tuna.kama", "tuna.mek", "tuna.oto", "tuna.tail"];
-const AISIDE = ["beef.anchang", "beef.ansim", "beef.apchima", "beef.apdari", "beef.apsa", "beef.arae", "beef.arong", "beef.bon", "beef.bosup", "beef.buchae", "beef.chadol", "beef.chaekkeut", "beef.cham", "beef.chima", "beef.chimayang", "beef.deopgae", "beef.deot", "beef.dogani", "beef.dwitsa", "beef.eopan", "beef.eopjin", "beef.galbisal", "beef.hongdu", "beef.jebi", "beef.kkot", "beef.kkotgalbi", "beef.kkuri", "beef.lbone", "beef.maguri", "beef.moksim", "beef.mungchi", "beef.porter", "beef.salchi", "beef.samgak", "beef.sangbak", "beef.seolgit", "beef.seolmeori", "beef.tbone", "beef.toma", "beef.tosi", "beef.udun", "beef.wit", "beef.yangmeori", "lamb.ansim", "lamb.dari", "lamb.deungsim", "lamb.eokkae", "lamb.french", "lamb.galbisal", "lamb.moksim", "lamb.satae", "lamb.shoulder", "lamb.tbone", "pork.ansim", "pork.apdari", "pork.deunggalbi", "pork.deungsim", "pork.dwitdari", "pork.gabeuri", "pork.galbi", "pork.galmaegi", "pork.hangjeong", "pork.moksim", "pork.ogyeop", "pork.samgyeop", "pork.satae"];
+/* 정면 그림 위 이름표 자리(%). tools/real/pack_real.py가 만듭니다 */
 const LABEL = {
   tuna: {
-    aka: [["고른 붉은 살", 49.9, 41.1]],
-    chu: [["붉은 살", 49.6, 25.0], ["분홍 뱃살 쪽", 49.6, 63.9]],
-    oto: [["옅은 분홍 살", 50.1, 43.1]],
-    kama: [["껍질 쪽", 52.1, 10.2], ["기름진 살", 41.9, 31.0], ["뼈", 81.1, 40.0]],
-    bae: [["살과 지방 겹", 49.6, 44.6]],
-    tail: [["가운데 뼈", 49.6, 42.1], ["힘줄이 모인 살", 31.5, 23.6]],
-    mek: [["우윳빛 살", 31.1, 23.7], ["붉은 부분", 77.8, 43.9]],
-    akami: [["작은 붉은 살 덩어리", 49.8, 41.7]],
-    bok: [["붉은 기가 도는 뱃살", 50.0, 42.8]]
+    aka: [["고른 붉은 살", 50.6, 48.1]],
+    chu: [["붉은 살", 37.7, 26.5], ["분홍 뱃살 쪽", 45.3, 67.6]],
+    oto: [["옅은 분홍 살", 49.6, 48.8]],
+    kama: [["껍질 쪽", 49.4, 10.3], ["기름진 살", 29.2, 44.0], ["뼈", 83.4, 35.0]],
+    bae: [["살과 지방 겹", 50.8, 49.2]],
+    tail: [["가운데 뼈", 50.0, 56.0], ["힘줄이 모인 살", 66.6, 74.6]],
+    mek: [["우윳빛 살", 50.3, 19.9], ["붉은 부분", 26.2, 46.5]],
+    akami: [["작은 붉은 살 덩어리", 50.5, 47.5]],
+    bok: [["붉은 기가 도는 뱃살", 48.6, 50.4]]
   },
   bangeo: {
-    deung: [["붉은 띠", 49.9, 27.8], ["맑은 살", 49.9, 53.8]],
-    jung: [["붉은 띠", 50.1, 21.6], ["등살과 뱃살 사이", 50.1, 52.1]],
-    bae: [["흰 결이 많은 뱃살", 50.3, 44.7]],
-    baekkop: [["얇고 긴 겹", 49.9, 45.1]],
-    gama: [["껍질 쪽", 52.1, 10.6], ["기름진 살", 41.9, 31.3], ["뼈", 81.0, 40.4]],
-    kkori: [["가운데 뼈", 50.4, 41.8], ["붉은 띠", 78.2, 42.3]],
-    bol: [["동그랗고 작은 살", 51.5, 40.8]],
-    sai: [["길고 진한 붉은 살", 49.8, 45.4]]
+    deung: [["붉은 띠", 50.1, 27.4], ["맑은 살", 50.1, 54.4]],
+    jung: [["붉은 띠", 50.2, 20.0], ["등살과 뱃살 사이", 50.2, 52.6]],
+    bae: [["흰 결이 많은 뱃살", 51.3, 47.8]],
+    baekkop: [["얇고 긴 겹", 50.4, 50.7]],
+    gama: [["껍질 쪽", 46.4, 11.1], ["기름진 살", 29.8, 41.8]],
+    kkori: [["가운데 뼈", 49.7, 55.9], ["붉은 띠", 25.8, 41.6]],
+    bol: [["동그랗고 작은 살", 50.9, 46.0]],
+    sai: [["길고 진한 붉은 살", 48.6, 48.6]]
   },
   pork: {
     samgyeop: [["겉 지방", 45.2, 22.2], ["살과 지방 겹", 55.7, 49.0], ["오돌뼈", 35.7, 75.7]],

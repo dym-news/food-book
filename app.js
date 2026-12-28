@@ -103,8 +103,6 @@ function lookBar() {
   return `<div class="answer ${worst.x[2]}" role="status"><b>${SAY[worst.x[2]][1]}</b>${[...new Set([worst, last])].map(o => `<p><strong>${o.x[1]}</strong> ${o.x[3]}</p>`).join('')}${next ? `<p class="sub">${next}</p>` : ''}</div>`;
 }
 /* 실제 사진이 있는 무늬는 크게 볼 때 가까이서 찍은 사진도 함께 보여 줍니다 */
-/* 어떤 그림이 AI 실사이고 어떤 그림이 모형인지 */
-const madeBy = k => { const v = [['정면과 무늬', AIPIC], ['측면', AISIDE], ['마트 포장', AIMART]], n = on => v.filter(([, l]) => l.includes(k) === on).map(x => x[0]).join(', '), a = n(true), m = n(false); return (a ? `${a} 그림은 AI로 만든 것이며 실제로 찍은 사진이 아닙니다. ` : '') + (m ? `${m} 그림은 부위의 생김새에 맞춰 만든 모형입니다. ` : ''); };
 const REAL = k => TILE[k] && TILE[k][2] && (S.theme === 'beef' || !['snow', 'net', 'fine', 'none', 'lump', 'grain', 'seam', 'film', 'shank', 'cube', 'bits'].includes(k));
 PAGES.pick = () => {
   const t = T(), id = S.sel[S.theme], c = t.cuts[id], p = PICK[S.theme][id], r = t.regions.find(r => r.cuts.includes(id)), shop = SHOP[S.theme], where = shop[S.shop] || shop[0];
@@ -123,7 +121,7 @@ ${L.c ? small(L.c, 'c') : ''}${L.f ? small(L.f, 'f') : ''}
 <button class="btn main big" data-do="add" data-with="${id}">${c.name} 가격 확인하기</button>
 ${p.ph ? `<h2>실제 사진</h2><div class="shots">${p.ph.map(k => `<figure><button data-shot="${k}" aria-label="사진 크게 보기"><img src="${PHOTO[k][0]}" alt="" width="400" height="300"></button><figcaption>${PHOTO[k][1]}</figcaption></figure>`).join('')}</div>` : ''}
 <div class="rule" style="display:grid;gap:12px"><h2>살 때 확인할 것</h2><div class="switch">${shop.map(([n], i) => `<button data-shop="${i}" aria-pressed="${shop[i] === where}">${n}</button>`).join('')}</div><ul class="todo">${where[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
-<details><summary>자료와 출처</summary><p>${madeBy(S.theme + '.' + id)}써는 방향과 두께, 가게마다 모양이 다를 수 있습니다. ${BONED[S.theme]?.includes(id) && !AIPIC.includes(S.theme + '.' + id) ? '모형 그림의 뼈는 지방과 구별되도록 실제보다 누렇게 칠했습니다. ' : ''}피할 포장${L.c ? '과 색 비교는' : '은'} 이 부위 그림의 색을 바꾸고 물기를 그려 넣은 것입니다. ${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].concat(VIEW_SRC).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${by.length ? `<p>사진: Unsplash · ${by.join(', ')}</p>` : ''}</details></div><div id="answer">${lookBar()}</div>`;
+<details><summary>자료와 출처</summary><p>정면과 측면, 마트 포장, 무늬 그림은 AI로 만든 것이며 실제로 찍은 사진이 아닙니다. 써는 방향과 두께, 가게마다 모양이 다를 수 있습니다. 피할 포장${L.c ? '과 색 비교는' : '은'} 이 부위 그림의 색을 바꾸고 물기를 그려 넣은 것입니다. ${p.own ? '' : `이 부위만 따로 다룬 자료를 찾지 못해 ${t.name} 공통 기준을 맞춰 적었습니다. `}겉모습만으로 신선도를 모두 알 수는 없으니 냄새와 날짜도 함께 확인하세요.</p><ul>${PICK_SRC[S.theme].concat(VIEW_SRC).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>${by.length ? `<p>사진: Unsplash · ${by.join(', ')}</p>` : ''}</details></div><div id="answer">${lookBar()}</div>`;
 };
 const josa = (w, a = '과', b = '와') => { const c = w.charCodeAt(w.length - 1); return c >= 44032 && c <= 55203 && (c - 44032) % 28 ? a : b; };
 const showBig = html => { document.body.insertAdjacentHTML('beforeend', `<dialog class="view">${html}<button class="icon" data-shut aria-label="닫기">${ic(I.close)}</button></dialog>`); const v = $('dialog.view'); v.addEventListener('close', () => v.remove()); v.showModal(); return v; };

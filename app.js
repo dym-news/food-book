@@ -90,9 +90,12 @@ function looks() {
   return { p: [f.t, f.p.map(([k, v, why]) => [k, TILE[k][0], v, why, TILE[k][1]])], c: f.tone === 0 ? null : [toneName, tone.map((x, i) => [i, ...x])], f: f.fat ? ['지방 색', (th === 'pork' ? FAT_PORK : FAT).map((x, i) => [i * 3, ...x])] : null };
 }
 const tileSrc = k => `w/${k}.webp`, slabSrc = (t, id) => `d/${t}-${id}.webp`;
-/* 덩어리 그림: 무늬별 그림(p)이나 색을 바꾼 그림(c: 좋은 색, 다른 살 색 둘, 누런 지방)이 가로로 이어진 파일에서 i번째만 보여 줍니다 */
-const slab = (t, id, i, c) => { const n = c ? 4 : FAM[PICK[t][id].fam].p.length; return `<span class="slab" style="background-image:url(d/${t}-${id}-${c ? 'c' : 'p'}.webp);background-size:${n * 100}% 100%;background-position:${n > 1 ? (100 * i / (n - 1)).toFixed(2) : 0}% 0"></span>`; };
-const tile = (g, i, [k, name, v, , look]) => `<div class="tile" data-v="${v}"><button data-look="${g}${i}" aria-pressed="${S.look[g] === i}">${slab(S.theme, S.sel[S.theme], g === 'p' ? i : k, g !== 'p')}<b>${name}</b>${g === 'p' ? `<span class="how">${look}</span>` : ''}<span class="say ${v}">${SAY[v][0]}</span></button>${g === 'p' ? `<button class="icon" data-big="${i}" aria-label="${name} 크게 보기">${ic(I.search, 20, 2.2)}</button>` : ''}</div>`;
+/* 덩어리 그림: 무늬별 그림이 가로로 이어진 파일에서 i번째만 보여 줍니다 */
+const cell = (f, x, nx, y = 0, ny = 1) => `<span class="slab" style="background-image:url(d/${f}.webp);background-size:${nx * 100}% ${ny * 100}%;background-position:${nx > 1 ? (100 * x / (nx - 1)).toFixed(2) : 0}% ${ny > 1 ? (100 * y / (ny - 1)).toFixed(2) : 0}%"></span>`;
+const slab = (t, id, i) => cell(`${t}-${id}-p`, i, FAM[PICK[t][id].fam].p.length);
+/* 색 비교: 이름순으로 11부위씩 한 장. 가로는 좋은 색, 다른 살 색 둘, 누런 지방 */
+const hue = (t, id, i) => { const k = Object.keys(THEMES[t].cuts).sort(), n = k.indexOf(id), f = Math.floor(n / 11); return cell(`c-${t}${f}`, i, 4, n % 11, Math.min(11, k.length - f * 11)); };
+const tile = (g, i, [k, name, v, , look]) => `<div class="tile" data-v="${v}"><button data-look="${g}${i}" aria-pressed="${S.look[g] === i}">${g === 'p' ? slab(S.theme, S.sel[S.theme], i) : hue(S.theme, S.sel[S.theme], k)}<b>${name}</b>${g === 'p' ? `<span class="how">${look}</span>` : ''}<span class="say ${v}">${SAY[v][0]}</span></button>${g === 'p' ? `<button class="icon" data-big="${i}" aria-label="${name} 크게 보기">${ic(I.search, 20, 2.2)}</button>` : ''}</div>`;
 function lookBar() {
   const L = looks(), on = ['p', 'c', 'f'].filter(g => L[g] && S.look[g] != null).map(g => ({ g, t: L[g][0], x: L[g][1][S.look[g]] })); if (!on.length) return '';
   const worst = on.reduce((a, b) => RANK.indexOf(b.x[2]) > RANK.indexOf(a.x[2]) ? b : a), last = on.find(o => o.g === S.look.last) || worst, good = RANK.indexOf(worst.x[2]) < 2;

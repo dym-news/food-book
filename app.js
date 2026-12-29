@@ -21,7 +21,7 @@ const head = title => `<div class="band"><div class="top"><h1>${title}</h1><butt
 const nav = () => `<nav aria-label="${T().name} 메뉴">${[['cut', '부위', meat() ? I.meat : I.cut], ['taste', '맛', I.taste], ['pick', '고르기', I.check], ['kind', T().kindTab, meat() ? I.kind : I.fish], ['price', '가격', I.price]].map(([p, n, d]) => { const on = p === S.page || p === 'price' && S.page === 'compare'; return `<a href="#${S.theme}-${p}"${on ? ' aria-current="page"' : ''}>${ic(d)}<span>${n}</span></a>`; }).join('')}</nav>`;
 const bars = (c, one) => `<div class="bars${one ? ' one' : ''}">${AXES.map((a, i) => `<div class="bar">${a}<span role="img" aria-label="5점 중 ${c.b[i]}점">${[1, 2, 3, 4, 5].map(v => `<i${v <= c.b[i] ? ' class="on"' : ''}></i>`).join('')}</span></div>`).join('')}</div>`;
 const step = (name, value, label, mode = 'numeric') => `<div class="step"><button type="button" data-step="${name}" data-dir="-1" aria-label="${label} 줄이기">${ic(I.minus, 20, 2)}</button><input data-num="${name}" inputmode="${mode}" autocomplete="off" aria-label="${label}" value="${value}" placeholder="0"><button type="button" data-step="${name}" data-dir="1" aria-label="${label} 늘리기">${ic(I.plus, 20, 2)}</button></div>`;
-const sources = () => `<details><summary>자료와 출처</summary><p>맛 막대와 처음 점수는 참고용 초안입니다. 드셔 보고 점수를 고치시면 세트 비교에 반영됩니다. 부위 경계와 이름은 가게마다 다를 수 있습니다.</p><p>시세는 ${PRICE_DAY}에 확인한 ${T().priceNote}입니다.</p><ul>${T().src.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></details>`;
+const sources = (more = '', src = []) => `<details><summary>자료와 출처</summary>${more ? `<p>${more}</p>` : ''}<p>맛 막대와 처음 점수는 참고용 초안입니다. 드셔 보고 점수를 고치시면 세트 비교에 반영됩니다. 부위 경계와 이름은 가게마다 다를 수 있습니다.</p><p>시세는 ${PRICE_DAY}에 확인한 ${T().priceNote}입니다.</p><ul>${T().src.concat(src).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></details>`;
 
 const PAGES = {};
 /* 부위: 그림에서 고르기 */
@@ -34,7 +34,7 @@ PAGES.cut = () => {
 <div class="box">${r.cuts.length > 1 ? `<div class="chips slide">${r.cuts.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>` : ''}
 <div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${meat() ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div></div>
 ${faces(S.theme, id)}<p>${c.d}</p>${bars(c)}
-<div class="two even"><a class="btn" href="#${S.theme}-pick-${id}">고르는 법${ic(I.right, 18, 2)}</a><a class="btn" href="#${S.theme}-c-${id}">자세히${ic(I.right, 18, 2)}</a></div></div>`;
+<div class="two even"><a class="btn" href="#${S.theme}-pick-${id}">고르는 법${ic(I.right, 18, 2)}</a><a class="btn" href="#${S.theme}-c-${id}">자세히${ic(I.right, 18, 2)}</a></div>${S.theme === 'tuna' ? hues(id) : ''}</div>`;
 };
 /* 한 줄 가격 그림: 온라인 시세 띠 위에 내 단품 기록을 점으로 찍습니다 */
 const singles = (t, id) => S.visits.filter(v => v.theme === t).flatMap(v => v.items.filter(i => i.cuts.length === 1 && i.cuts[0] === id && i.price && grams(i)).map(i => ({ v, i, p: i.price / grams(i) * 100 })));
@@ -57,11 +57,11 @@ PAGES.c = () => {
   const mine = S.visits.filter(v => v.theme === S.theme).flatMap(v => v.items.filter(i => i.cuts.length === 1 && i.cuts[0] === id).map(i => ({ v, i }))).sort((a, b) => b.v.date.localeCompare(a.v.date));
   const all1 = singles(S.theme, id), cheap = all1.length > 1 && all1.reduce((a, b) => b.p < a.p ? b : a);
   return `<div class="band hero"><a class="icon" style="margin-left:-10px" href="#${S.theme}-cut" data-do="back" aria-label="뒤로">${ic(I.back)}</a><div class="row"><div><p class="where">${esc(c.kind || t.name)} · ${c.where}</p><h1>${c.name}</h1><p class="sub">${c.alt}</p></div>${slice(S.theme, id, 112)}</div><p style="margin-top:14px">${c.d}</p></div>
-<div class="box">${faces(S.theme, id)}<div class="rule" style="display:grid;gap:14px"><h2>맛 특징</h2>${bars(c, 1)}</div><div class="row rule"><div><h2>내 맛 점수</h2><p class="tiny">세트 비교에 이 점수를 씁니다</p></div><div class="score">${step('score:' + id, scoreOf(S.theme, id).toFixed(1), '맛 점수', 'decimal')}</div></div>
+<div class="box">${faces(S.theme, id)}${S.theme === 'tuna' ? hues(id) : ''}<div class="rule" style="display:grid;gap:14px"><h2>맛 특징</h2>${bars(c, 1)}</div><div class="row rule"><div><h2>내 맛 점수</h2><p class="tiny">세트 비교에 이 점수를 씁니다</p></div><div class="score">${step('score:' + id, scoreOf(S.theme, id).toFixed(1), '맛 점수', 'decimal')}</div></div>
 <a class="btn" href="#${S.theme}-pick-${id}">${c.name} 고르는 법${ic(I.right, 18, 2)}</a>
 <div class="rule" style="display:grid;gap:10px"><h2>가격</h2><div class="row"><span>온라인 시세 100g</span><strong class="num">${marketText(c)}</strong></div>${c.lo ? `<p class="tiny">${c.note || t.priceNote + '입니다.'}</p>` : c.note ? `<p class="tiny">${c.note}</p>` : ''}
 ${ruler(S.theme, id)}<div class="row"><span>내 단품 기록</span><strong>${mine.length}건</strong></div>${cheap ? `<p class="tipbox">가장 싸게 산 기록은 ${dayText(cheap.v.date)}${cheap.v.shop ? ' ' + esc(cheap.v.shop) : ' ' + PLACE[cheap.v.place]}${cheap.i.kind ? '의 ' + esc(cheap.i.kind) : ''}, 100g에 ${won(cheap.p)}입니다.</p>` : ''}${mine.slice(0, 5).map(({ v, i }) => itemRow(v, i, dayText(v.date) + (v.shop ? ' · ' + v.shop : ''))).join('')}${mine.length < 3 ? '<p class="tiny">단품 기록이 3건 모이면 싼 편인지 알려 드립니다.</p>' : ''}</div>
-<div class="rule"><h2>맛이 비슷한 부위</h2><p class="tiny" style="margin:2px 0 6px">맛 막대가 가까운 순서입니다. 오른쪽은 온라인 시세 차이입니다.</p>${alike(S.theme, id).map(k => alikeRow(S.theme, id, k)).join('')}</div>${sources()}</div>
+<div class="rule"><h2>맛이 비슷한 부위</h2><p class="tiny" style="margin:2px 0 6px">맛 막대가 가까운 순서입니다. 오른쪽은 온라인 시세 차이입니다.</p>${alike(S.theme, id).map(k => alikeRow(S.theme, id, k)).join('')}</div>${S.theme === 'tuna' ? sources(hueNote, HUE_SRC) : sources()}</div>
 <div class="save" style="margin-top:auto"><button class="btn main big" data-do="add" data-with="${id}">이 부위 가격 넣기</button></div>`;
 };
 /* 부위 찾기: 모든 분야를 한꺼번에 찾습니다. 다르게 부르는 이름도 찾습니다 */
@@ -148,7 +148,7 @@ PAGES.kind = () => {
   if (S.theme === 'tuna') {
     const eaten = new Set(S.visits.filter(v => v.theme === 'tuna').flatMap(v => v.items.flatMap(i => i.cuts)));
     const my = k => { const n = Object.entries(T().cuts).filter(([id, c]) => eaten.has(id) && c.kind === k).map(([, c]) => c.name); return n.length ? '내 기록: ' + n.join(' · ') + (k === '눈다랑어' ? ' (추정)' : '') : '내 기록 없음'; };
-    return h + `<div class="box"><p class="sub">위에서부터 횟감 등급이 높은 순서입니다. 황새치는 다른 종류라 따로 봅니다.</p></div><ul class="list">${[['참다랑어', '혼마구로', '횟감 최상급입니다. 풍미가 진하고 뱃살이 고소합니다.'], ['눈다랑어', '메바치', '눈이 큽니다. 참치집과 마트에서 흔한 대중적인 참치회입니다.'], ['황다랑어', '키하다', '지느러미가 노랗습니다. 무한리필과 뷔페에 많이 쓰입니다.'], ['황새치', '메까', '다랑어가 아니라 새치입니다. 살이 우윳빛이고 뱃살이 가장 맛있습니다.']].map(([k, a, d]) => kindRow(fish(k), k, a, d, my(k))).join('')}</ul><div class="box" style="padding-top:0">${sources()}</div>`;
+    return h + `<div class="box"><p class="sub">위에서부터 횟감 등급이 높은 순서입니다. 황새치는 다른 종류라 따로 봅니다. 부위 그림을 누르면 크게 보입니다.</p></div><ul class="list">${Object.entries(SPECIES).map(([s, o]) => kindRow(fish(o.name), o.name, o.alt, o.d, my(o.name)).replace('</li>', `<p class="look">${o.look}</p>${hueRow(s)}</li>`)).join('')}</ul><div class="box" style="padding-top:0">${sources(hueNote, HUE_SRC)}</div>`;
   }
   if (S.theme === 'bangeo') return h + `<div class="box"><p>클수록 지방이 많아 맛이 좋습니다. 겨울에 가장 기름집니다.</p><div class="months" role="img" aria-label="제철은 12월과 1월">${[...Array(12)].map((_, i) => `<span class="${[0, 11].includes(i) ? 'on' : ''}"><i></i>${i + 1}</span>`).join('')}</div><p class="tiny">해양수산부 기준 제철은 12월과 1월입니다.</p></div>
 <ul class="list">${kindRow(fish('대방어', 116), '대방어', '8kg 이상', '지방이 많고 부위마다 맛이 뚜렷하게 다릅니다.') + kindRow(fish('중방어', 92), '중방어', '6~8kg', '대방어보다 기름기가 적습니다.') + kindRow(fish('소방어', 68), '소방어', '3~6kg', '지방층이 얇아 부위별 맛 차이가 작습니다.')}</ul>
@@ -293,7 +293,7 @@ function stay(el, row) {
   if (row !== '.cuts') now.scrollLeft = x; scrollBy(0, now.getBoundingClientRect().top - y);
 }
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
+  const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
   if (d.do) return DO[d.do](el, e);
   if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; if (d.r === 'steak' && el.closest('.tabs') && S.page === 'cut') S.view = 'bone'; return stay(el, '.tabs'); }
   if (d.cut) { S.sel[S.theme] = d.cut; return stay(el, el.closest('.twins') ? '.twins' : el.closest('.cuts') ? '.cuts' : el.closest('.chips') ? '.chips' : '.art'); }
@@ -308,6 +308,7 @@ document.addEventListener('click', async e => {
   if (d.photo) return pics(showBig(`<img data-img="${d.photo}" alt="등록한 사진">`));
   if (d.shot) return showBig(`<img src="${PHOTO[d.shot][0]}" alt="${esc(PHOTO[d.shot][1])}">`);
   if ('pair' in d) return void showBig(`<div class="zoom">${['mart', 'bad'].map((f, i) => `<img src="${faceSrc(S.theme, S.sel[S.theme], f)}" alt="" width="640" height="453"><h2>${['먼저 집기', '피하기'][i]}</h2><p>${PAIR[S.theme][i].join('. ')}.</p>`).join('')}</div>`);
+  if (d.hue) return void showBig(bigHue(d.hue));
   if (d.big) { const id = S.sel[S.theme], [k, name, , , look] = looks().p[1][d.big]; return void showBig(`<div class="zoom">${slab(S.theme, id, +d.big)}<h2>${T().cuts[id].name} · ${name}</h2><p>${look}</p>${REAL(k) ? `<img src="${tileSrc(k)}" alt="" width="480" height="360"><p>이런 무늬를 가까이에서 찍은 실제 사진입니다. 어두운 그늘은 밝게 고쳤고, 부위는 다를 수 있습니다.</p>` : ''}</div>`); }
   if (d.look) { const g = d.look[0], i = +d.look.slice(1); S.look[g] = S.look[g] === i ? null : i; S.look.last = g; $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', S.look[b.dataset.look[0]] === +b.dataset.look.slice(1))); return void ($('#answer').innerHTML = lookBar()); }
   if (d.shop) { S.shop = +d.shop; const y = scrollY; draw(); return scrollTo(0, y); }

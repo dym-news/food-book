@@ -7,7 +7,7 @@ const THEMES = {};
 THEMES.tuna = {
   name: '참치', kindTab: '어종', kindTitle: '어종 소개', kindLabel: '어종', piece: 10, unit: 'p',
   priceNote: '온라인 판매가를 모은 값',
-  kinds: ['참다랑어', '눈다랑어', '황다랑어', '남방참다랑어', '황새치'],
+  kinds: ['참다랑어', '남방참다랑어', '눈다랑어', '황다랑어', '황새치'],
   views: [['side', '옆모습'], ['cross', '자른 면']],
   regions: ['aka', 'chu', 'oto', 'kama', 'bae', 'tail'].map(id => ({ id, cuts: [id] })),
   cuts: {
@@ -16,10 +16,10 @@ THEMES.tuna = {
     oto: { name: '오도로', alt: '대뱃살', where: '배 앞쪽', kind: '참다랑어', d: '가장 기름지고 입에서 녹는 살입니다.', b: [5, 5, 5, 1], s: 9.5, lo: 13520, hi: 13520, xy: [4.9, 1.1], c: '#F0A8A6', f: 9 },
     kama: { name: '가마', alt: '아가미 옆 살', where: '가슴지느러미 자리', kind: '참다랑어', d: '겉은 녹고 속은 쫄깃합니다. 한 마리에서 몇 점만 나옵니다.', b: [5, 5, 4, 3], s: 9.5, lo: 9000, hi: 9000, xy: [4.8, 3.6], c: '#E58A88', f: 8, note: '가마 시세는 뼈가 붙은 덩어리 값일 수 있습니다.' },
     bae: { name: '배꼽', alt: '뱃살 맨 앞 끝', where: '배 앞쪽 아래', kind: '참다랑어', d: '기름지면서 꼬들꼬들하게 씹힙니다.', b: [4, 4, 2, 5], s: 9, lo: 10400, hi: 14640, xy: [4.3, 4.6], c: '#F5C4BC', f: 7 },
-    tail: { name: '꼬리', alt: '꼬리 앞 살', where: '꼬리 쪽', kind: '', d: '지방이 적고 쫄깃한 살입니다.', b: [1, 2, 2, 4], s: 6.5, xy: [1.4, 4.5], c: '#B5434A', f: 3 },
+    tail: { name: '꼬리', alt: '꼬리 앞 살', where: '꼬리 쪽', kind: '', d: '지방이 적고 쫄깃한 살입니다.', b: [1, 2, 2, 4], s: 6.5, xy: [1.4, 4.5], c: '#9C2830', f: 3 },
     mek: { name: '메까', alt: '황새치 살', where: '몸통', kind: '황새치', d: '담백하고 부드럽습니다. 다랑어가 아니라 새치입니다.', b: [2, 3, 4, 2], s: 6, lo: 3600, hi: 3600, xy: [2.4, 2.3], c: '#F3D9C6', f: 3 },
-    akami: { name: '아까미', alt: '눈다랑어 붉은 살', where: '등 쪽', kind: '눈다랑어', d: '담백하고 가벼운 붉은 살입니다.', b: [1, 1, 3, 3], s: 6, lo: 5440, hi: 5440, xy: [1, 3.4], c: '#BC3B3F', f: 1, note: '메뉴의 아까미를 눈다랑어로 본 것은 추정입니다.' },
-    bok: { name: '복육', alt: '눈다랑어 뱃살', where: '배 쪽', kind: '눈다랑어', d: '적당히 고소한 뱃살입니다.', b: [3, 3, 3, 3], s: 7, xy: [3.2, 3.4], c: '#DE8C86', f: 4, note: '메뉴의 복육을 눈다랑어로 본 것은 추정입니다.' }
+    akami: { name: '아까미', alt: '눈다랑어 붉은 살', where: '등 쪽', kind: '눈다랑어', d: '담백하고 가벼운 붉은 살입니다.', b: [1, 1, 3, 3], s: 6, lo: 5440, hi: 5440, xy: [1, 3.4], c: '#C0282F', f: 1, note: '메뉴의 아까미를 눈다랑어로 본 것은 추정입니다.' },
+    bok: { name: '복육', alt: '눈다랑어 뱃살', where: '배 쪽', kind: '눈다랑어', d: '적당히 고소한 뱃살입니다.', b: [3, 3, 3, 3], s: 7, xy: [3.2, 3.4], c: '#DA5E5C', f: 4, note: '메뉴의 복육을 눈다랑어로 본 것은 추정입니다.' }
   },
   maps: [['', ['aka', 'chu', 'oto', 'kama', 'bae', 'tail', 'mek', 'akami', 'bok']]],
   src: [['부위 · YTN', 'https://www.ytn.co.kr/_ln/0120_201501141006418009'], ['부위 설명', 'https://merriman-and-co.tistory.com/728'], ['어종 · YTN', 'https://www.ytn.co.kr/_ln/0120_201501131027587283'], ['시세 · 서림참치', 'https://www.foodspring.co.kr/seller/2188'], ['시세 · 튜나타임', 'https://tunatime.co.kr/cham/?idx=248'], ['시세 · G마켓', 'https://item.gmarket.co.kr/Item?goodscode=965065861']]

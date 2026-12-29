@@ -9,6 +9,7 @@
 - `slabs.js` 정면 그림 위 이름표 자리. `tools/real/pack_real.py`가 만듭니다.
 - `views.js` 측면 설명(`SIDETEXT`), 마트에서 파는 모양과 살 때 볼 것(`FORM`, `MART`), 두께 자료 출처
 - `seen.js` 측면 그림 위 이름표 자리. `tools/real/pack_real.py`가 만듭니다.
+- `species.js` 참치 어종별 살 색 설명과 그림(`SPECIES`). 그림 `d/k-어종-부위.webp`는 `tools/real/species.py`가 만듭니다.
 - `v/` 측면(`-side`), 마트 포장(`-mart`), 피할 포장(`-bad`) 그림. AI로 만들었고, 피할 포장은 `tools/real/bad.py`가 좋은 포장의 색을 바꾸고 붉은 물을 그린 것입니다.
 - `d/` 부위 그림. `분야-부위.webp`는 정면, `분야-부위-p.webp`는 무늬별 그림을 가로로 이은 것(순서는 `FAM`의 `p`), `c-분야N.webp`는 색 비교를 이름순 11부위씩 쌓은 것(`tools/real/tone.py`). AI로 만든 그림이며 실제 사진이 아닙니다.
 - `w/` 가까이서 본 무늬 사진(Unsplash 무료 사진)

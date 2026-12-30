@@ -152,7 +152,8 @@ const steps3 = z => z.disc ? [0, 1, 4, 5] : [0, 1, 2, 3, 4, 5], cutId3 = p => p.
 /* 포장할 수 있는 것: 지금 덩이의 조각과, 이 단면에 안 보이는 부위 */
 const packs3 = () => [...block3().pieces.filter(cutId3).map(p => ({ k: p.k, id: cutId3(p), name: p.link && p.k !== 'bone' ? pieceName(p) : THEMES[S.theme].cuts[cutId3(p)].name })), ...(zone3().also || []).map(([id]) => ({ k: id, id, name: THEMES[S.theme].cuts[id].name, lone: 1 }))].filter((p, i, L) => L.findIndex(q => q.k === p.k) === i);
 const part3 = () => { const L = packs3(); return L.find(p => p.k === B3.part) || L[0]; };
-function pack3() { const p = part3(), [form, use] = MART[S.theme][p.id]; return { key: `${S.theme}-${p.id}`, src: faceSrc(S.theme, p.id, 'front'), form, use, name: THEMES[S.theme].cuts[p.id].name }; }
+const SLICED = { 'tuna-bae': 'body/p-tuna-bae.webp' };       // 썬 장의 모습이 덩이의 정면과 다른 부위
+function pack3() { const p = part3(), [form, use] = MART[S.theme][p.id], key = `${S.theme}-${p.id}`; return { key, src: SLICED[key] || faceSrc(S.theme, p.id, 'front'), form, use, name: THEMES[S.theme].cuts[p.id].name }; }
 const chips3 = (L, on, d) => `<div class="chips3">${L.map(([k, n]) => `<button data-${d}="${k}" aria-pressed="${k === on}">${n}</button>`).join('')}</div>`;
 const sold3 = (id, name, say, k) => `<li data-piece="${k}">${id ? `<button data-b3part="${k}"><img src="${faceSrc(S.theme, id, 'front')}" alt="" width="104" height="74"><div><b>${name}</b><p>${say}</p></div>${ic(I.right, 18, 2)}</button>` : `<div><b>${name}</b><p>${say}</p></div>`}</li>`;
 function bodyText() {

@@ -9,7 +9,8 @@ const I = {
   fish: '<path d="M3 7.5c3-3 7-3 10-.6l3.5-2-.8 3.2.8 3.2-3.5-2c-3 2.2-7 1.2-10-1.8z"/><path d="M8 17c3-3 7-3 10-.6l3-1.8-.7 3 .7 3-3-1.8c-3 2-7 1.2-10-1.8z"/>',
   price: '<path d="M12 3.5l8.5 8.5-8 8L4 11.5V3.5z"/><circle cx="8.3" cy="7.8" r="1.3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', back: '<path d="M20 12H4M10 6l-6 6 6 6"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-  cam: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', right: '<path d="M9 5l7 7-7 7"/>', check: '<path d="M4.5 12.5l5 5 10-11"/>'
+  cam: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', right: '<path d="M9 5l7 7-7 7"/>',
+  cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', check: '<path d="M4.5 12.5l5 5 10-11"/>'
 };
 const lbl = (x, y, t, c = '#fff', s = 13) => `<text x="${x}" y="${y}" fill="${c}" font-size="${s}" font-weight="700" text-anchor="middle" pointer-events="none">${t}</text>`;
 let clipNo = 0;

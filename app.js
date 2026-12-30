@@ -29,7 +29,7 @@ PAGES.cut = () => {
   const t = T(), id = S.sel[S.theme], c = t.cuts[id], r = t.regions.find(r => r.id === c.region) || t.regions[0], view = t.views.some(v => v[0] === S.view) ? S.view : 'side';
   const cols = t.regions.length > 8 ? 5 : t.regions.length > 6 ? 4 : t.regions.length;
   const pic = v => ART[S.theme][v](r.id), here = pic(view), seen = here.includes(`data-r="${r.id}"`) ? 0 : t.views.find(v => pic(v[0]).includes(`data-r="${r.id}"`));
-  return head('음식') + `<div class="art">${here}${seen ? `<p class="tiny">${r.name}${josa(r.name, '은', '는')} ${seen[1]} 그림에 나옵니다.</p>` : ''}</div><div class="turn">${t.views.map(v => `<button data-view="${v[0]}" aria-pressed="${v[0] === view}">${v[1]}</button>`).join('')}</div></div>
+  return head('음식') + `<div class="art">${here}${seen ? `<p class="tiny">${r.name}${josa(r.name, '은', '는')} ${seen[1]} 그림에 나옵니다.</p>` : ''}</div><div class="turn">${t.views.map(v => `<button data-view="${v[0]}" aria-pressed="${v[0] === view}">${v[1]}</button>`).join('')}</div></div>${CUT3D[S.theme] ? `<a class="to3d" href="#${S.theme}-body">${ic(I.cube, 22)}<span><b>3D로 잘라 보기</b>단면이 몸의 어디인지 돌려 보며 확인</span>${ic(I.right, 18, 2)}</a>` : ''}
 <div class="tabs" style="grid-template-columns:repeat(${cols},1fr)">${t.regions.map(x => `<button data-r="${x.id}"${x.id === 'steak' ? ' class="all"' : ''} aria-pressed="${x.id === r.id}">${x.name}</button>`).join('')}</div>
 <div class="box">${r.cuts.length > 1 ? `<div class="chips slide">${r.cuts.map(k => `<button class="chip" data-cut="${k}" aria-pressed="${k === id}">${t.cuts[k].name}</button>`).join('')}</div>` : ''}
 <div class="row"><div><h2 class="name">${c.name}</h2><p class="sub">${c.alt}${meat() ? '' : ' · ' + c.where}</p><p class="cost">${c.lo ? `<span class="tiny">시세 100g</span> <b class="num">${marketText(c)}</b>` : `<span class="tiny">${marketText(c)}</span>`}</p></div></div>
@@ -238,17 +238,19 @@ ${d.kind === 'edit' ? '<button type="button" class="btn warn" data-do="delitem">
 <div class="save"><p class="err" id="err" role="alert"></p><div class="done">${only ? '' : `<p id="quick" aria-live="polite">${quick()}</p>`}<button class="btn main big" data-do="save">저장</button></div></div>`;
 };
 
+PAGES.body = bodyPage;
+
 /* 그리기와 이동 */
 async function pics(root = document) { for (const im of $$('img[data-img]', root)) { const id = im.dataset.img; if (!S.urls.has(id)) { const p = await store.get('photos', id); if (p) S.urls.set(id, URL.createObjectURL(p.blob)); } if (S.urls.has(id)) im.src = S.urls.get(id); else im.closest('button')?.remove(); } }
 function draw() {
   document.documentElement.dataset.theme = S.theme;
   $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
-  const full = S.page === 'add' || S.page === 'c', html = PAGES[S.page]();
-  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics(); if (S.page === 'pick') { const row = $('.cuts'), on = $('.cuts [aria-pressed=true]'); row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
+  bodyShut(); const full = S.page === 'add' || S.page === 'c' || S.page === 'body', html = PAGES[S.page]();
+  $('#app').innerHTML = (self !== top ? '<p class="notice">미리보기입니다. 오래 둘 기록은 설치한 앱에 넣어 주세요.</p>' : store.saving ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않습니다.</p>') + (full ? `<main style="display:flex;flex-direction:column;padding:0">${html}</main>` : `<main>${html}</main>${nav()}`); pics(); if (S.page === 'body') bodyOpen(); if (S.page === 'pick') { const row = $('.cuts'), on = $('.cuts [aria-pressed=true]'); row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
 }
 async function route() {
   const [t, p, a] = location.hash.slice(1).split('-'), was = S.theme + S.page + S.arg;
-  if (THEMES[t]) S.theme = t; S.page = PAGES[p] ? p : 'cut'; S.arg = a || ''; if (S.page === 'pick' && PICK[S.theme][S.arg]) S.sel[S.theme] = S.arg;
+  if (THEMES[t]) S.theme = t; S.page = PAGES[p] && (p !== 'body' || CUT3D[S.theme]) ? p : 'cut'; S.arg = a || ''; if (S.page === 'pick' && PICK[S.theme][S.arg]) S.sel[S.theme] = S.arg;
   if (S.page === 'add') { if (!S.draft) startDraft('new'); S.theme = S.draft.theme; }
   draw(); store.put('kv', { theme: S.theme, sel: { ...S.sel } }, 'last').catch(() => {}); if (was !== S.theme + S.page + S.arg && !(S.page === 'cut' && was.endsWith('cut'))) scrollTo(0, 0);
 }
@@ -293,7 +295,8 @@ function stay(el, row) {
   if (row !== '.cuts') now.scrollLeft = x; scrollBy(0, now.getBoundingClientRect().top - y);
 }
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
+  const el = e.target.closest('[data-b3step],[data-b3pick],[data-b3home],[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
+  if (d.b3step) return bodyGo(+d.b3step); if (d.b3pick) return bodyGo(B3.step, d.b3pick); if ('b3home' in d) return B3.view?.home();
   if (d.do) return DO[d.do](el, e);
   if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; if (d.r === 'steak' && el.closest('.tabs') && S.page === 'cut') S.view = 'bone'; return stay(el, '.tabs'); }
   if (d.cut) { S.sel[S.theme] = d.cut; return stay(el, el.closest('.twins') ? '.twins' : el.closest('.cuts') ? '.cuts' : el.closest('.chips') ? '.chips' : '.art'); }

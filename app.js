@@ -148,7 +148,7 @@ PAGES.kind = () => {
   if (S.theme === 'tuna') {
     const eaten = new Set(S.visits.filter(v => v.theme === 'tuna').flatMap(v => v.items.flatMap(i => i.cuts)));
     const my = k => { const n = Object.entries(T().cuts).filter(([id, c]) => eaten.has(id) && c.kind === k).map(([, c]) => c.name); return n.length ? '내 기록: ' + n.join(' · ') + (k === '눈다랑어' ? ' (추정)' : '') : '내 기록 없음'; };
-    return h + `<div class="box"><p class="sub">위에서부터 횟감 등급이 높은 순서입니다. 황새치는 다른 종류라 따로 봅니다. 부위 그림을 누르면 크게 보입니다.</p></div><ul class="list">${Object.entries(SPECIES).map(([s, o]) => kindRow(fish(o.name), o.name, o.alt, o.d, my(o.name)).replace('</li>', `<p class="look">${o.look}</p>${hueRow(s)}</li>`)).join('')}</ul><div class="box" style="padding-top:0">${sources(hueNote, HUE_SRC)}</div>`;
+    return h + hueCompare() + `<div class="box rule"><h2>어종마다 부위별로 보기</h2><p class="sub">위에서부터 횟감 등급이 높은 순서입니다. 황새치는 다른 종류라 따로 봅니다. 부위 그림을 누르면 크게 보입니다.</p></div><ul class="list">${Object.entries(SPECIES).map(([s, o]) => kindRow(fish(o.name), o.name, o.alt, o.d, my(o.name)).replace('</li>', `<p class="look">${o.look}</p>${hueRow(s)}</li>`)).join('')}</ul><div class="box" style="padding-top:0">${sources(hueNote, HUE_SRC)}</div>`;
   }
   if (S.theme === 'bangeo') return h + `<div class="box"><p>클수록 지방이 많아 맛이 좋습니다. 겨울에 가장 기름집니다.</p><div class="months" role="img" aria-label="제철은 12월과 1월">${[...Array(12)].map((_, i) => `<span class="${[0, 11].includes(i) ? 'on' : ''}"><i></i>${i + 1}</span>`).join('')}</div><p class="tiny">해양수산부 기준 제철은 12월과 1월입니다.</p></div>
 <ul class="list">${kindRow(fish('대방어', 116), '대방어', '8kg 이상', '지방이 많고 부위마다 맛이 뚜렷하게 다릅니다.') + kindRow(fish('중방어', 92), '중방어', '6~8kg', '대방어보다 기름기가 적습니다.') + kindRow(fish('소방어', 68), '소방어', '3~6kg', '지방층이 얇아 부위별 맛 차이가 작습니다.')}</ul>
@@ -295,7 +295,7 @@ function stay(el, row) {
   if (row !== '.cuts') now.scrollLeft = x; scrollBy(0, now.getBoundingClientRect().top - y);
 }
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-b3step],[data-b3zone],[data-b3part],[data-b3again],[data-b3pick],[data-b3home],[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
+  const el = e.target.closest('[data-b3step],[data-b3zone],[data-b3part],[data-b3again],[data-b3pick],[data-b3home],[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-huecut],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
   if (d.b3step) return bodyGo(+d.b3step); if (d.b3zone) return bodyZone(d.b3zone); if (d.b3pick) return bodyGo(B3.step, d.b3pick, ''); if (d.b3part) return bodyGo(5, B3.pick, d.b3part); if ('b3again' in d) return bodyGo(5); if ('b3home' in d) return B3.view?.home();
   if (d.do) return DO[d.do](el, e);
   if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; if (d.r === 'steak' && el.closest('.tabs') && S.page === 'cut') S.view = 'bone'; return stay(el, '.tabs'); }
@@ -311,6 +311,7 @@ document.addEventListener('click', async e => {
   if (d.photo) return pics(showBig(`<img data-img="${d.photo}" alt="등록한 사진">`));
   if (d.shot) return showBig(`<img src="${PHOTO[d.shot][0]}" alt="${esc(PHOTO[d.shot][1])}">`);
   if ('pair' in d) return void showBig(`<div class="zoom">${['mart', 'bad'].map((f, i) => `<img src="${faceSrc(S.theme, S.sel[S.theme], f)}" alt="" width="640" height="453"><h2>${['먼저 집기', '피하기'][i]}</h2><p>${PAIR[S.theme][i].join('. ')}.</p>`).join('')}</div>`);
+  if (d.huecut) { const x = $('.chips3', $('#huebox')).scrollLeft; S.hue = d.huecut; $('#huebox').outerHTML = hueCompare(); $('.chips3', $('#huebox')).scrollLeft = x; return; }
   if (d.hue) return void showBig(bigHue(d.hue));
   if (d.big) { const id = S.sel[S.theme], [k, name, , , look] = looks().p[1][d.big]; return void showBig(`<div class="zoom">${slab(S.theme, id, +d.big)}<h2>${T().cuts[id].name} · ${name}</h2><p>${look}</p>${REAL(k) ? `<img src="${tileSrc(k)}" alt="" width="480" height="360"><p>이런 무늬를 가까이에서 찍은 실제 사진입니다. 어두운 그늘은 밝게 고쳤고, 부위는 다를 수 있습니다.</p>` : ''}</div>`); }
   if (d.look) { const g = d.look[0], i = +d.look.slice(1); S.look[g] = S.look[g] === i ? null : i; S.look.last = g; $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', S.look[b.dataset.look[0]] === +b.dataset.look.slice(1))); return void ($('#answer').innerHTML = lookBar()); }

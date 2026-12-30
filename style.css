@@ -151,3 +151,4 @@ input[type=range] { width: 100%; height: 36px; margin: 0; accent-color: var(--re
 .zones3 { list-style: none; margin: 0; padding: 0; } .zones3 li { border-top: 1px solid var(--line); } .zones3 button, .sold button { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; } .zones3 button { padding: 12px 0; } .zones3 div { flex: 1; } .zones3 b { font-size: var(--f16); } .zones3 p { font-size: var(--f14); line-height: 1.45; }
 .flow3 { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .flow3 li { display: grid; grid-template-columns: 52px 1fr; } .flow3 p { line-height: 1.5; } .mart3 { margin: 0; } .mart3 img { width: 100%; height: auto; border-radius: var(--r-l); } #b3text h3 { font-size: var(--f16); }
 .b3nav { padding: 12px var(--pad) 0; } .b3, .b3 + p { user-select: none; -webkit-user-select: none; }
+#huebox { padding-bottom: 20px; }

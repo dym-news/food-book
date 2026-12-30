@@ -300,7 +300,7 @@ function stay(el, row) {
 }
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-b3step],[data-b3zone],[data-b3part],[data-b3again],[data-b3pick],[data-b3home],[data-do],[data-r],[data-cut],[data-view],[data-face],[data-map],[data-step],[data-unit],[data-place],[data-pick],[data-own],[data-photo],[data-unphoto],[data-edit],[data-visit],[data-more],[data-shut],[data-shot],[data-look],[data-big],[data-pair],[data-hue],[data-huecut],[data-shop],[data-goto],[data-shopname]'); if (!el) return; const d = el.dataset;
-  if (d.b3step) return bodyGo(+d.b3step); if (d.b3zone) return bodyZone(d.b3zone); if (d.b3pick) return bodyGo(B3.step, d.b3pick, ''); if (d.b3part) return bodyGo(5, B3.pick, d.b3part); if ('b3again' in d) return bodyGo(5); if ('b3home' in d) return B3.view?.home();
+  if (d.b3step) return bodyGo(+d.b3step); if (d.b3zone) return bodyZone(d.b3zone); if (d.b3pick) return bodyGo(B3.step, d.b3pick, ''); if (d.b3part) return bodyGo(Math.max(5, B3.step), B3.pick, d.b3part); if ('b3again' in d) return bodyGo(B3.step); if ('b3home' in d) return B3.view?.home();
   if (d.do) return DO[d.do](el, e);
   if (d.r) { S.sel[S.theme] = T().regions.find(r => r.id === d.r).cuts[0]; if (d.r === 'steak' && el.closest('.tabs') && S.page === 'cut') S.view = 'bone'; return stay(el, '.tabs'); }
   if (d.cut) { S.sel[S.theme] = d.cut; return stay(el, el.closest('.twins') ? '.twins' : el.closest('.cuts') ? '.cuts' : el.closest('.chips') ? '.chips' : '.art'); }

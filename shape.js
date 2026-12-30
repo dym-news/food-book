@@ -22,6 +22,13 @@ const SHAPE = {
     bol: ['동그랗고 작음', '한입 크기로 동그랗고 붉은 기가 돕니다.'],
     sai: ['길고 아주 붉음', '등뼈를 따라 떼어 낸 길쭉한 살로 색이 가장 진합니다.']
   },
+  gwang: {
+    deung: ['두툼하고 맑은 흰 살', '한쪽이 두툼하고 살이 맑은 우윳빛입니다. 껍질 쪽에 옅은 분홍빛이 돕니다.'],
+    bae: ['얇고 넓은 흰 살', '등살보다 얇고 넓습니다. 가장자리로 갈수록 더 얇아집니다.'],
+    jineu: ['골이 진 긴 띠', '손가락 폭의 긴 띠이고, 작은 살이 빗살처럼 나란히 붙어 골이 집니다.'],
+    bol: ['동그랗고 작음', '동전만 한 동그란 살입니다. 눈 뒤에서만 나옵니다.'],
+    seodeori: ['머리와 납작한 뼈', '반으로 가른 머리와 납작한 등뼈입니다. 뼈 사이에 살이 붙어 있습니다.']
+  },
   beef: {
     wit: ['떡심과 살치살이 함께', '노란 떡심을 가운데 두고 새우살, 알등심, 살치살, 목 쪽 살이 모두 보입니다. 가장 여러 조각으로 나뉩니다.'],
     kkot: ['떡심 하나, 살 셋', '새우살은 떡심 옆이 두껍고, 알등심을 감싸며 휘어 끝이 가늘어집니다. 휜 모양이 새우를 닮았습니다. 아래쪽에는 덧살이 붙습니다.'],
@@ -98,6 +105,7 @@ const SHAPE = {
 const TWIN = {
   tuna: [['색으로 구별하기', ['aka', 'chu', 'oto', 'bok']]],
   bangeo: [['등에서 배로', ['deung', 'jung', 'bae', 'baekkop']]],
+  gwang: [['살 두께로 구별하기', ['deung', 'bae', 'jineu', 'bol']]],
   beef: [['등심 네 부위 구별하기', ['wit', 'kkot', 'arae', 'salchi']], ['뼈 스테이크 구별하기', ['toma', 'lbone', 'tbone', 'porter']], ['스테이크 부위 구별하기', ['chaekkeut', 'ansim']], ['진한 색 특수부위 구별하기', ['anchang', 'tosi', 'jebi', 'chima']], ['겹이 있는 부위 구별하기', ['chadol', 'eopjin', 'eopan', 'yangmeori']], ['갈비 구별하기', ['kkotgalbi', 'bon', 'cham', 'galbisal']], ['사태 구별하기', ['arong', 'mungchi', 'apsa', 'dwitsa']], ['살코기 부위 구별하기', ['udun', 'hongdu', 'bosup', 'dogani']]],
   pork: [['특수부위 구별하기', ['hangjeong', 'gabeuri', 'galmaegi', 'moksim']], ['껍질이 있나 없나', ['samgyeop', 'ogyeop']], ['갈비 구별하기', ['deunggalbi', 'galbi']], ['살코기 부위 구별하기', ['deungsim', 'ansim', 'dwitdari', 'apdari']]],
   lamb: [['뼈 있는 부위 구별하기', ['french', 'shoulder', 'tbone', 'dari']], ['뼈 없는 부위 구별하기', ['deungsim', 'ansim', 'galbisal', 'moksim']]]

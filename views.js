@@ -22,6 +22,13 @@ const SIDETEXT = {
     bol: '작지만 가운데가 도톰합니다.',
     sai: '얇고 긴 막대 모양입니다. 옆면까지 진한 붉은색입니다.'
   },
+  gwang: {
+    deung: '가운데가 도톰하고 가장자리로 갈수록 얇아집니다. 네 장 가운데 눈 있는 쪽 등살이 가장 두껍습니다.',
+    bae: '한쪽만 도톰하고 나머지는 얇습니다. 그래서 비스듬히 눕혀 넓게 썹니다.',
+    jineu: '옆에서 보면 작은 살이 층층이 쌓인 모양입니다.',
+    bol: '작지만 가운데가 도톰합니다.',
+    seodeori: '등뼈는 납작하고, 가시 사이에 살이 얇게 남아 있습니다.'
+  },
   beef: {
     moksim: '여러 근육과 사이 지방이 덩어리 끝까지 이어집니다.',
     kkot: '윗면이 흰 지방으로 덮여 있습니다. 새우살은 알등심을 감싼 채 길게 이어집니다.',
@@ -107,6 +114,7 @@ const FORM = {
   ribs: ['뼈 토막', '뼈째 자른 토막입니다. 뼈보다 살이 두꺼운 토막이 많은 팩을 고르세요.'],
   la: ['뼈째 얇게 썬 장', '뼈를 가로질러 썰어 한 장에 뼈가 서너 개 보입니다. 뼈 크기가 작고 살이 넓은 장을 고르세요.'],
   bone: ['뼈째 자른 한 장', '한 장이 크고 두꺼워 보통 한 팩에 한 장씩 담습니다. 뼈 무게가 값에 들어가니 살이 차지하는 크기를 보세요.'],
+  frame: ['머리와 뼈', '머리와 납작한 뼈를 함께 담습니다. 뼈 사이에 남은 살이 희고 맑은지 보세요.'],
   chop: ['뼈 붙은 장', '한 대씩 잘라 담습니다. 살이 크고 지방 띠가 얇은 것을 고르세요.'],
   saku: ['횟감 덩어리', '썰지 않은 덩어리라 색이 늦게 변합니다. 흰 줄이 나란한 것을 고르세요.'],
   sashimi: ['썬 회', '썬 두께 예로 온라인에서 파는 눈다랑어 뱃살은 0.5cm입니다. 조각 가장자리가 마르거나 갈색인지 보세요.']
@@ -114,6 +122,7 @@ const FORM = {
 const MART = {
   tuna: { aka: ['saku', '횟감'], akami: ['saku', '횟감'], chu: ['sashimi', '횟감'], oto: ['sashimi', '횟감'], bok: ['sashimi', '횟감'], bae: ['sashimi', '횟감'], kama: ['chunk', '구이용'], tail: ['steak', '구이용'], mek: ['steak', '스테이크용'] },
   bangeo: { deung: ['sashimi', '횟감'], jung: ['sashimi', '횟감'], bae: ['sashimi', '횟감'], baekkop: ['sashimi', '횟감'], gama: ['chunk', '구이용'], kkori: ['steak', '구이·매운탕용'], bol: ['chunk', '횟감·구이용'], sai: ['sashimi', '횟감'] },
+  gwang: { deung: ['sashimi', '횟감'], bae: ['sashimi', '횟감'], jineu: ['sashimi', '횟감'], bol: ['chunk', '횟감·구이용'], seodeori: ['frame', '매운탕용'] },
   beef: {
     toma: ['bone', '스테이크용'], lbone: ['bone', '스테이크용'], tbone: ['bone', '스테이크용'], porter: ['bone', '스테이크용'],
     kkot: ['steak', '구이용'], wit: ['gui', '구이용'], arae: ['steak', '스테이크용'], chaekkeut: ['steak', '스테이크용'], ansim: ['steak', '스테이크용'], salchi: ['gui', '구이용'], moksim: ['thin', '불고기용'], kkotgalbi: ['la', 'LA갈비'], galbisal: ['strips', '구이용'], anchang: ['strips', '구이용'], tosi: ['gui', '구이용'], jebi: ['strips', '구이용'],

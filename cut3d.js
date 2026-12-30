@@ -46,6 +46,57 @@ const CUT3D = {
         blocks: [{ id: 'all', all: 1, both: 1, short: '꼬리 토막', view4: [-66, 14], parts: '십자로 나누지 않고 뼈째 둥글게 썰어 팝니다. 많이 움직이는 자리라 힘줄이 많아 주로 익혀 먹습니다.', pieces: [{ k: 'tail', say: '둥근 단면이 그대로 한 장이 됩니다.', to: [-1.3, -1.3] }] }],
         also: [['mek', '황새치 몸통을 꼬리처럼 둥글게 자른 살입니다. 다랑어가 아닙니다.']] }],
     src: [['십자로 나눈 참치와 부위 · 교군', 'https://gyogun.net/blog/visiting/maguro_bui/'], ['참치 부위 · 혼마구로', 'https://honmaguro.official.ec/p/00004'], ['참치 부위 · 마루코수산', 'https://www.maruko-fish.co.jp/tuna-bui.html'], ['참다랑어 해체 · Cooking Issues', 'https://cookingissues.com/2009/10/20/kindai-tuna-breakdown-how-to-cut-up-and-serve-a-whole-sustainable-bluefin/'], ['참치 가마살 · YTN', 'https://www.ytn.co.kr/_ln/0120_201501141006418009']] },
+  bangeo: { yc: .02, inner: '#DB9A8E', cavity: ['#EFD6CE', '#F8EDE8'], wet: 1, apart: .45, view0: [-34, 12],
+    whole: '방어 한 마리를 구간마다 잘라 떼어 놓았습니다. 참치와 같은 방법으로 나누지만 몸집이 작아 덩이도 작습니다. 앞쪽 배가 가장 기름집니다. 보고 싶은 구간을 누르세요.',
+    chunks: [{ x: [-99, -1.5], cap: [0, 'bangeo-kama'] }, { z: 'kama', x: [-1.5, -.95], cap: ['bangeo-kama', 'bangeo-kama'] }, { z: 'front', x: [-.95, 1.2], cap: ['main', 'main'] }, { z: 'rear', x: [1.2, 3.1], cap: ['bangeo-rear', 'bangeo-rear'] }, { z: 'tail', x: [3.1, 99], cap: ['bangeo-tail', 0] }],
+    zones: [
+      { id: 'kama', name: '가마', sec: 'bangeo-kama', x: -1.5, what: '아가미 바로 뒤, 가슴지느러미가 붙은 자리', cuts: ['gama', 'bol'],
+        front: '아가미 바로 뒤를 자른 면입니다. 배 쪽에 활처럼 휜 어깨뼈가 지나가고, 뼈와 껍질 사이의 살이 가마살입니다. 한 마리에서 왼쪽과 오른쪽 두 개만 나옵니다.',
+        four: '아래쪽 덩이가 가마이고, 위쪽은 등살의 맨 앞부분입니다.',
+        tags: [['어깨뼈', .39, -.35, 1.3, .9], ['등뼈', -.05, .04, -1.5, -.9], ['내장이 있던 자리', -.1, -.5, -1.2, .7], ['등살', .25, .45, 1.6, -.9]],
+        blocks: [{ id: 'low', short: '가마 덩이', lay: -75, mid: [.34, -.42], view3: [-74, 14], view4: [-70, 20], say: '껍질을 바닥에 대고 눕혔습니다. 휜 뼈가 살 사이를 지나갑니다.', tags: [['어깨뼈', .4, -.42, -.2, -1.8], ['내장이 닿던 벽', .3, -.5, -1, -1.5], ['껍질', .53, -.52, .3, 1.2], ['배 쪽 끝', .08, -.95, -.5, -1.2]], parts: '뼈와 껍질을 붙인 채 덩이로 팝니다. 굵은 소금을 뿌려 굽거나, 살만 발라 회로 먹습니다.', pieces: [{ k: 'gama', say: '뼈 둘레의 살입니다. 겉은 기름지고 속은 쫄깃합니다.', at: [.48, -.3], to: [.6, -1.6] }] },
+          { id: 'up', short: '등살 앞쪽', lay: 75, mid: [.34, .45], view3: [-74, 14], view4: [-70, 20], say: '앞토막 등살과 이어지는 덩이입니다.', tags: [['껍질', .4, .74, 0, -.9], ['등뼈', .05, .06, .6, .7], ['등살', .24, .4, -.9, 1.5]], parts: '옆구리 쪽 붉은 띠가 사잇살이고 나머지가 등살입니다.', pieces: [{ k: 'deung', say: '담백하고 단단한 살입니다.', at: [.25, .5], to: [-.4, -1], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }, { k: 'sai', say: '옆구리의 붉은 띠입니다.', at: [.45, .05], to: [.4, 1.2], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }] }],
+        also: [['bol', '머리의 눈 아래, 아가미뚜껑 앞에서 도려낸 살입니다.']] },
+      { id: 'front', name: '앞토막', sec: 'main', x: -.95, what: '배가 가장 두툼하고 기름진 자리', cuts: ['bae', 'baekkop', 'jung', 'deung', 'sai'],
+        front: '배가 가장 두툼한 자리를 자른 면입니다. 가운데가 등뼈, 그 아래 빈 곳이 내장이 있던 자리입니다. 참치와 달리 붉은 띠가 옆구리로 갈수록 넓어집니다. 흰 십자대로 자르면 네 덩이가 됩니다.',
+        four: '오른쪽 아래가 뱃살 덩이, 오른쪽 위가 등살 덩이입니다. 왼쪽 두 덩이는 거울처럼 똑같습니다.', tags: [['등', 0, .97, .6, -1], ['등뼈', -.04, .04, -1.5, -.9], ['붉은 띠(사잇살)', .5, 0, 1.4, -1.1], ['내장이 있던 자리', -.1, -.68, -1.3, .5], ['배 한가운데', 0, -.98, .5, .9]],
+        blocks: [{ id: 'low', name: '아래쪽 · 뱃살 덩이', short: '뱃살 덩이', lay: -75, mid: [.34, -.42], view3: [-74, 14, 3.9], view4: [-70, 20, 5],
+      say: '껍질을 바닥에 대고 눕혔습니다. 움푹한 쪽이 내장이 닿던 벽입니다.',
+      ends: [['왼쪽', '배 한가운데', '얇고 기름진 끝입니다. 맨 끝이 배꼽살입니다.'], ['가운데', '내장이 닿던 벽', '갈비뼈와 흰 막을 걷어 내면 뱃살이 나옵니다.'], ['오른쪽', '옆구리', '붉은 띠가 가장 넓게 보이는 쪽입니다.']],
+      tags: [['배 한가운데', .03, -.95, -.5, -1.1], ['내장이 닿던 벽', .19, -.6, -.1, -1.7], ['등뼈', .05, -.03, -.4, -1.2], ['붉은 띠', .42, -.02, 1.3, -1.2], ['껍질', .42, -.71, -.3, .8]],
+      parts: '배 끝에서 옆구리로 갈수록 기름이 줄고 살이 단단해집니다. 붉은 띠는 따로 떼어 사잇살로 팝니다.',
+      pieces: [{ k: 'baekkop', say: '배 맨 아래 끝입니다. 살과 지방이 겹겹이라 꼬들꼬들합니다.', at: [.07, -.955], to: [-.4, -1], by: [[[.1, -.905], [.2, -.975]]] },
+        { k: 'bae', say: '내장이 닿던 벽 바깥쪽 살입니다. 가장 희고 기름집니다.', at: [.28, -.72], to: [-.5, .95], by: [[[.19, -.54], [.58, -.5]], [[.1, -.905], [.2, -.975]]] },
+        { k: 'jung', say: '뱃살과 등살 사이의 살입니다. 담백함과 고소함이 반반입니다.', at: [.38, -.3], to: [.5, .95], by: [[[.1, .02], [.2, -.03], [.4, -.075], [.63, -.1]], [[.19, -.54], [.58, -.5]]] },
+        { k: 'sai', say: '옆구리의 붉은 띠입니다. 가장 빨리 변하니 바로 드세요.', at: [.45, -.02], to: [.7, -1.2], by: [[[.1, .02], [.2, -.03], [.4, -.075], [.63, -.1]]] }] }, { id: 'up', name: '위쪽 · 등살 덩이', short: '등살 덩이', lay: 75, mid: [.34, .45], view3: [-74, 14, 3.9], view4: [-70, 20, 4.8],
+      say: '등살 덩이는 껍질이 위로 오게 놓았습니다. 내장이 닿는 벽이 없어 속까지 살로 차 있습니다.',
+      ends: [['왼쪽', '등 한가운데', '등지느러미가 있던 쪽입니다.'], ['가운데', '두툼한 분홍 살', '기름이 적고 단단합니다.'], ['오른쪽', '옆구리', '아래 모서리에 붉은 띠가 보입니다.']],
+      tags: [['등 한가운데', .04, .95, -.3, -1], ['껍질', .4, .74, 0, -.9], ['등뼈', .05, .06, .6, .7], ['등살', .24, .4, -.9, 1.5], ['붉은 띠', .48, .05, .8, 1]],
+      parts: '껍질과 붉은 띠를 떼면 남는 것이 등살입니다.',
+      pieces: [{ k: 'deung', say: '담백하고 단단한 살입니다. 덩이가 크고 색이 고릅니다.', at: [.25, .5], to: [-.4, -1], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }, { k: 'sai', say: '옆구리의 붉은 띠입니다. 생김새와 맛이 육회와 비슷합니다.', at: [.45, .05], to: [.4, 1.2], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }] }] },
+      { id: 'rear', name: '뒷토막', sec: 'bangeo-rear', x: 1.2, what: '내장 자리가 끝나는 뒤쪽 몸통', cuts: ['jung', 'deung', 'sai'],
+        front: '내장이 있던 자리가 끝난 뒤쪽을 자른 면입니다. 배에도 살이 꽉 차 있습니다. 앞토막보다 기름이 적습니다.',
+        four: '위아래 덩이가 비슷하게 생겼습니다. 배 쪽 덩이가 조금 더 기름집니다.',
+        tags: [['등', 0, .97, .6, -1], ['등뼈', -.04, .04, -1.5, -.9], ['붉은 띠(사잇살)', .45, .02, 1.6, .3], ['배 쪽 살', .16, -.8, .9, .8]],
+        blocks: [{ id: 'low', short: '배 쪽 덩이', lay: -75, mid: [.34, -.45], view3: [-74, 14], view4: [-70, 20], say: '껍질을 바닥에 대고 눕혔습니다. 앞토막과 달리 움푹 파인 벽이 거의 없습니다.', tags: [['배 한가운데', .03, -.95, -.5, -1.1], ['등뼈', .05, -.03, -.4, -1.2], ['붉은 띠', .42, -.02, 1.1, -1.2], ['껍질', .42, -.75, -.3, .8]], parts: '붉은 띠를 떼고 남은 살이 중뱃살입니다.', pieces: [{ k: 'jung', say: '앞토막 뱃살보다 담백하고, 등살보다 고소합니다.', at: [.3, -.5], to: [-.4, 1], by: [[[.1, .02], [.2, -.03], [.4, -.075], [.63, -.1]]] }, { k: 'sai', say: '옆구리의 붉은 띠입니다.', at: [.45, -.02], to: [.5, -1.4], by: [[[.1, .02], [.2, -.03], [.4, -.075], [.63, -.1]]] }] },
+          { id: 'up', short: '등살 덩이', lay: 75, mid: [.34, .45], view3: [-74, 14], view4: [-70, 20], say: '껍질이 위로 오게 놓았습니다. 앞토막 등살보다 가늘고 단단합니다.', tags: [['등 한가운데', .04, .95, -.3, -1], ['껍질', .4, .74, 0, -.9], ['등뼈', .05, .06, .6, .7], ['등살', .24, .4, -.9, 1.5]], parts: '뒤로 갈수록 힘줄이 늘어 씹는 맛이 강해집니다.', pieces: [{ k: 'deung', say: '담백하고 단단한 살입니다.', at: [.25, .5], to: [-.4, -1], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }, { k: 'sai', say: '옆구리의 붉은 띠입니다.', at: [.45, .05], to: [.4, 1.2], by: [[[.1, .02], [.2, .055], [.4, .095], [.63, .115]]] }] }] },
+      { id: 'tail', name: '꼬리', sec: 'bangeo-tail', x: 3.1, disc: 1, what: '꼬리지느러미 앞의 가는 몸통', cuts: ['kkori'],
+        front: '꼬리지느러미 앞을 둥글게 자른 면입니다. 등뼈를 가운데 두고 네 덩이의 살이 둘러싸고, 힘줄이 나이테처럼 보입니다.',
+        tags: [['등뼈', 0, .03, -1.7, -1.1], ['붉은 띠(사잇살)', .45, .02, 1.6, .5], ['껍질', -.44, -.68, -.9, .7]],
+        blocks: [{ id: 'all', all: 1, both: 1, short: '꼬리 토막', view4: [-66, 14], parts: '뼈째 둥글게 썰어 굽거나 매운탕에 넣습니다. 살만 발라 회로 먹기도 합니다.', pieces: [{ k: 'kkori', say: '둥근 단면이 그대로 한 장이 됩니다.', to: [-1.3, -1.3] }] }] }],
+    src: [['방어 뜨는 순서와 가마·갈비뼈 · 혼다 낚시', 'https://www.honda.co.jp/fishing/picture-book/buri/clean01/'], ['방어 부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/35753'], ['방어 살 고르기 · 다나와', 'https://plan.danawa.com/info/?nPlanSeq=13429']] },
+  gwang: { yc: 0, inner: '#EFE3DB', cavity: ['#F1E2DA', '#F9F1EC'], wet: 1, flat: 1, back: .72, far: ['#F2EFE9', '#D9D4CA'], apart: .3, view0: [-24, 44], views: [[-68, 16], [-66, 24]],
+    whole: '광어는 바닥에 눕는 납작한 생선입니다. 눈이 있는 갈색 쪽을 위로 두었습니다. 다른 생선처럼 십자로 나누지 않고, 가운데 뼈를 두고 위아래로 살을 두 장씩 떠서 네 장과 뼈로 나눕니다. 보고 싶은 구간을 누르세요.',
+    chunks: [{ x: [-99, -.85], cap: [0, 'gwang-front'] }, { z: 'front', x: [-.85, 0], cap: ['gwang-front', 'gwang-front'] }, { z: 'mid', x: [0, 1.75], cap: ['gwang-mid', 'gwang-mid'] }, { x: [1.75, 99], cap: ['gwang-mid', 0] }],
+    zones: ['front', 'mid'].map(id => { const f = id === 'front'; return { id, name: f ? '앞쪽' : '가운데와 뒤쪽', sec: `gwang-${id}`, x: f ? -.85 : 0, mirror: 1, what: f ? '머리 바로 뒤, 내장이 있던 자리' : '내장 자리가 끝나고 살이 꽉 찬 몸통', cuts: ['deung', 'bae', 'jineu', 'seodeori', ...(f ? ['bol'] : [])],
+        front: f ? '머리 바로 뒤를 누운 채로 자른 면입니다. 가운데 뼈가 옆으로 길게 지나가고, 배 쪽에 내장이 있던 작은 빈 곳이 있습니다. 양쪽 끝의 잔살이 지느러미살입니다.' : '몸 가운데를 누운 채로 자른 면입니다. 뼈가 살을 위아래로 나누고, 등뼈가 다시 등살과 뱃살로 나눕니다. 양쪽 끝의 잔살이 지느러미살입니다.',
+        four: '눈 있는 쪽에서 두 장, 흰 쪽에서 두 장, 그리고 뼈까지 다섯으로 나눕니다. 그래서 다섯장뜨기라고 부릅니다. 위쪽 두 장이 더 두껍습니다.',
+        tags: [['등뼈', 0, 0, -.3, 1.7], ['등살', .15, .4, -.3, -1.6], ['뱃살', .16, f ? -.3 : -.4, .3, -1.6], ['지느러미살', .05, .87, -.4, -1.5], ['지느러미살', .05, -.87, .3, -1.5], ...(f ? [['내장이 있던 자리', -.05, -.45, .5, 1.5]] : [['흰 쪽', -.16, .4, -.5, 1.4]])],
+        blocks: [{ id: 'up', reg: 'up', short: '등 쪽 한 장', lay: -88, view3: [-62, 26], view4: [-58, 32], gap: .5, say: '눈 있는 쪽의 등살 한 장입니다. 껍질을 바닥에 대고 눕혔습니다. 네 장 가운데 가장 두껍습니다. 아래쪽에서도 같은 자리에서 조금 얇은 한 장이 나옵니다.', tags: [['등뼈 쪽', .08, .1, -.8, -1.1], ['지느러미살', .05, .88, .4, -1.4], ['껍질', .22, .55, .2, 1.1]], parts: '껍질을 벗긴 뒤 가장자리의 지느러미살을 떼면 등살이 남습니다.', pieces: [{ k: 'deung', reg: 'deung', say: '두툼해서 도톰하게 썰기 좋습니다.' }, { k: 'jineu', reg: 'jineuU', say: '지느러미를 움직이는 잔살입니다. 골이 져 있고 기름집니다.' }] },
+          { id: 'low', reg: 'low', short: '배 쪽 한 장', lay: -88, view3: [-62, 26], view4: [-58, 32], gap: .5, say: f ? '눈 있는 쪽의 뱃살 한 장입니다. 움푹한 자리가 내장이 닿던 벽입니다.' : '눈 있는 쪽의 뱃살 한 장입니다. 등살보다 얇고 넓습니다.', tags: [['등뼈 쪽', .08, -.08, .8, -1.1], ['지느러미살', .05, -.88, -.4, -1.4], ['껍질', .22, -.5, .2, 1.1], ...(f ? [['내장이 닿던 벽', .13, -.42, 0, -1.7]] : [])], parts: '가장자리의 지느러미살을 떼면 뱃살이 남습니다. 얇아서 비스듬히 눕혀 넓게 썹니다.', pieces: [{ k: 'bae', reg: 'bae', say: '등살보다 얇고 조금 더 고소합니다.' }, { k: 'jineu', reg: 'jineuL', say: '배 쪽 지느러미살입니다. 등 쪽과 합쳐 한 마리에 네 줄이 나옵니다.' }] },
+          { id: 'bone', reg: 'bone', both: 1, short: '뼈', lay: -88, view3: [-60, 30], view4: [-60, 30], say: '살을 네 장 떠내고 남은 등뼈입니다. 위아래로 가시가 부챗살처럼 뻗어 납작합니다.', tags: [['등뼈', 0, 0, -.6, -1.3], ['가시', .01, .5, .4, -1.2]], parts: '머리와 함께 토막 내어 서더리탕을 끓입니다.', pieces: [{ k: 'seodeori', reg: 'bone', say: '뼈에 붙은 살에서 국물 맛이 납니다.' }] }],
+        ...(f ? { also: [['bol', '머리의 눈 뒤, 아가미뚜껑 앞에서 도려낸 동그란 살입니다.']] } : {}) }; }),
+    src: [['다섯장뜨기 순서와 지느러미살 · 혼다 낚시', 'https://www.honda.co.jp/fishing/picture-book/hirame/clean01/'], ['납작한 생선 뜨기, 볼살 · 어니스트푸드', 'https://honest-food.net/fillet-flat-fish-halibut-fluke/'], ['광어 부위 · 에스콰이어', 'https://www.esquirekorea.co.kr/article/61003']] },
   beef: { yc: .29, inner: '#B5353A', cavity: ['#B8433F', '#EBD9C6'], ribs: 1, gap: [.47, .57, '#A62A2E'], bare: ['#F1E4D3', '#FFFDF6'], apart: .42, low: .3, view0: [-36, 11],
     whole: '소 한 마리를 구간마다 잘라 떼어 놓았습니다. 많이 움직이는 목과 다리는 살이 단단하고, 등과 허리는 부드럽습니다. 보고 싶은 구간을 누르세요.',
     chunks: [{ x: [-99, -1.85], cap: [0, 'beef-chuck'] }, { z: 'chuck', x: [-1.85, -.38], y: [-1.12, 99], cap: ['beef-chuck', 'beef-chuck'] }, { z: 'rib', x: [-.38, .45], y: [-1.6, 99], cap: ['main', 'main'] }, { z: 'loin', x: [.45, 1.2], cap: ['beef-loin1', 'beef-loin3'] }, { z: 'hip', x: [1.2, 1.78], y: [-.95, 99], cap: ['beef-hip', 'beef-hip'] }, { z: 'round', x: [1.78, 99], y: [-.95, 99], cap: ['beef-hip', 0] }, { z: 'shank', x: [-1.7, -.38], y: [-99, -1.12] }, { z: 'shank', x: [1.2, 99], y: [-99, -.95] }],
@@ -139,21 +190,63 @@ const CUT3D = {
         front: '정강이를 가로로 자른 면입니다. 뼈 두 개가 지나가고, 작은 근육들이 힘줄에 싸여 있습니다.',
         tags: [['정강이뼈', 'bone'], ['힘줄', .1, .1, .8, -2]],
         blocks: [{ id: 'all', all: 1, short: '정강이', view4: [-76, 9], gap: .5, parts: '뼈를 발라낸 살이 사태입니다. 힘줄이 많아 오래 삶습니다.', pieces: [{ k: 'satae', reg: 'satae', at: [.3, .2], say: '작은 근육 여러 개가 힘줄로 묶여 있습니다.', dz: .2 }, { k: 'bone', n: '정강이뼈', reg: 'bone', say: '발라낸 뼈입니다.', dz: -.5 }] }] }],
-    src: [['돼지 분할 기준 · 캐나다 식품검사청', 'https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/pork'], ['삼겹살을 이루는 근육 · 한국축산식품학회지', 'https://koreascience.kr/article/JAKO201519264065374.pdf'], ['고기 몸통의 구조 · 겔프대', 'https://animalbiosciences.uoguelph.ca/~swatland/ch4_1.htm']] }
+    src: [['돼지 분할 기준 · 캐나다 식품검사청', 'https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/pork'], ['삼겹살을 이루는 근육 · 한국축산식품학회지', 'https://koreascience.kr/article/JAKO201519264065374.pdf'], ['고기 몸통의 구조 · 겔프대', 'https://animalbiosciences.uoguelph.ca/~swatland/ch4_1.htm']] },
+  lamb: { yc: .29, inner: '#B8494A', cavity: ['#BE5650', '#EFDCCB'], ribs: 1, gap: [.42, .50, '#AE4043'], rib: [.47, -.53], bare: ['#F0E0D2', '#FFFBF5'], apart: .42, low: .3, view0: [-36, 11],
+    whole: '양 한 마리를 구간마다 잘라 떼어 놓았습니다. 소와 뼈대는 같고 몸집이 작아, 갈비와 허리를 뼈째 썰어 파는 부위가 많습니다. 보고 싶은 구간을 누르세요.',
+    chunks: [{ x: [-99, -1.25], cap: [0, 'lamb-shoulder'] }, { z: 'shoulder', x: [-1.25, -.42], y: [-1.02, 99], cap: ['lamb-shoulder', 'lamb-shoulder'] }, { z: 'rib', x: [-.42, .65], y: [-1.02, 99], cap: ['main', 'main'] }, { z: 'loin', x: [.65, 1.5], cap: ['lamb-loin', 'lamb-loin'] }, { z: 'leg', x: [1.5, 99], y: [-1.35, 99], cap: ['lamb-loin', 0] }, { z: 'shank', x: [-1.25, .05], y: [-99, -1.02] }, { z: 'shank', x: [1.5, 99], y: [-99, -1.35] }],
+    zones: [
+      { id: 'shoulder', name: '목과 어깨', sec: 'lamb-shoulder', x: -1, what: '목부터 여섯 번째 갈비까지', cuts: ['shoulder', 'eokkae', 'moksim'],
+        front: '어깨뼈가 지나가는 앞쪽을 자른 면입니다. 등뼈와 갈비 옆이 숄더랙, 그 위가 목심, 바깥이 어깨살입니다. 여러 근육 사이에 기름이 섞여 있습니다.',
+        four: '위의 목심, 바깥의 어깨살, 안쪽의 숄더랙 세 덩이로 나눕니다. 왼쪽 절반은 거울처럼 똑같습니다.',
+        tags: [['등뼈', 'spine'], ['어깨뼈', 'scap'], ['갈비뼈', 'ribs'], ['내장이 있던 자리', -.12, -.2, -1.2, .6]],
+        blocks: [{ id: 'rack', reg: 'rack', short: '숄더랙', view4: [-66, 14], say: '등뼈와 앞쪽 갈비에 붙은 덩이입니다. 둥근 살 하나로 된 프렌치랙과 달리 여러 살이 모여 있습니다.', parts: '뼈와 뼈 사이를 갈라 한 대씩 나누면 숄더랙입니다.', pieces: [{ k: 'shoulder', reg: 'rack', say: '갈비뼈에 여러 살이 함께 붙어 있습니다. 담백하고 쫄깃합니다.' }] },
+          { id: 'leg', reg: 'leg', short: '어깨살', lay: -70, view3: [-76, 16], view4: [-74, 20], say: '어깨뼈를 둘러싼 바깥쪽 덩이입니다.', parts: '뼈를 발라내고 여러 근육을 함께 팝니다.', pieces: [{ k: 'eokkae', reg: 'leg', say: '근육과 기름이 섞여 맛이 진합니다. 깍둑썰어 오래 익히면 부드러워집니다.' }] },
+          { id: 'neck', reg: 'neck', short: '목심', say: '목에서 등으로 이어지는 살입니다.', parts: '양꼬치집에서 알등심이라고도 부르는 살입니다.', pieces: [{ k: 'moksim', reg: 'neck', say: '숄더랙보다 부드럽습니다. 한입 크기로 잘라 꼬치로 굽습니다.' }] }] },
+      { id: 'rib', name: '갈비', sec: 'main', x: -.42, what: '일곱 번째부터 열세 번째 갈비까지', cuts: ['french', 'galbisal'],
+        front: '갈비가 있는 가운데 몸통을 자른 면입니다. 갈비뼈가 등뼈에서 둥글게 내려오고, 그 위의 둥근 살이 등심입니다. 흰 선대로 자르면 위가 프렌치랙, 아래가 갈비살입니다.',
+        four: '위쪽이 프렌치랙이 되는 덩이, 아래쪽이 갈비살 덩이입니다. 왼쪽과 오른쪽은 거울처럼 똑같습니다.', tags: [['등', 0, .96, .6, -1], ['등뼈', -.05, .45, -1.6, -1.2], ['갈비뼈', -.55, -.05, -1.1, .3], ['내장이 있던 자리', .1, -.3, 2.4, 1.2], ['배 한가운데', 0, -.97, -.9, .5]],
+        blocks: [{ id: 'up', name: '위쪽 · 프렌치랙 덩이', short: '프렌치랙 덩이', lay: 0, mid: [.32, .62], view3: [-70, 14, 3.05], view4: [-66, 18, 3.8],
+      say: '등뼈 옆에 붙은 덩이를 선 모습 그대로 두었습니다. 둥근 살 아래로 갈비뼈가 이어집니다.',
+      ends: [['왼쪽', '등뼈', '몸의 한가운데입니다. 등뼈를 반으로 갈랐습니다.'], ['가운데', '둥근 등심살', '프렌치랙에서 보이는 동그란 살입니다.'], ['오른쪽', '갈비뼈', '이 뼈 끝의 살을 긁어내면 손잡이처럼 됩니다.']],
+      tags: [['등뼈', .04, .45, -1, .1], ['등심살', .25, .58, -1.7, -1.4], ['바깥쪽 기름', .32, .83, .6, -.8], ['갈비뼈', .3, .37, -.4, 1.3]],
+      parts: '등뼈를 떼고, 갈비뼈에 둥근 살을 붙인 채 한 대씩 가르면 프렌치랙입니다.',
+      pieces: [{ k: 'french', n: '프렌치랙', say: '둥근 살 하나에 갈비뼈가 붙습니다. 뼈 끝의 살을 깔끔하게 긁어냅니다.', at: [.3, .6], to: [.4, -1.7], by: [[[0, .3], [.16, .36], [.13, .5], [.04, .56], [0, .92]]] }, { k: 'spine', n: '떼어 낸 등뼈', say: '한 대씩 갈라 먹기 쉽게 미리 떼어 냅니다.', dy: -.1, dz: -.3, at: [.05, .42], to: [-.2, 1.1], by: [[[0, .3], [.16, .36], [.13, .5], [.04, .56], [0, .92]]] }] },
+          { id: 'low', name: '아래쪽 · 갈비살 덩이', short: '갈비살 덩이', lay: -75, mid: [.44, -.42], view3: [-74, 16, 4.1], view4: [-70, 22, 4.9], gap: .3,
+      say: '바깥쪽을 바닥에 대고 눕혔습니다. 움푹한 쪽이 내장이 닿던 벽입니다.',
+      ends: [['왼쪽', '배 한가운데', '살과 기름이 얇게 겹칩니다.'], ['가운데', '옆구리', '내장이 닿던 벽, 갈비뼈, 살 차례입니다.'], ['오른쪽', '등 쪽 끝', '프렌치랙 덩이에서 잘라 낸 자리입니다.']],
+      tags: [['배 한가운데', .03, -.9, -.2, -1.1], ['내장이 닿던 벽', .49, -.2, -.1, -1.4], ['등 쪽 끝', .54, .26, .4, -.9], ['갈비뼈', .55, -.1, .8, 1.6], ['바깥쪽 기름', .5, -.66, -.3, .8]],
+      parts: '갈비뼈를 걷어 내고 남은 얇은 살이 갈비살입니다.',
+      pieces: [{ k: 'galbisal', say: '얇고 기름진 살입니다. 길게 잘라 센 불에 굽습니다.', at: [.6, -.25], to: [-.5, 1], by: ['rib'] }, { k: 'rib', n: '걷어 낸 갈비뼈', say: '갈비살 안쪽에서 떼어 낸 뼈판입니다.', dy: .3, at: [.53, -.1], to: [.3, -1.2], by: ['rib'] }] }] },
+      { id: 'loin', name: '허리', sec: 'lamb-loin', x: .65, what: '열세 번째 갈비 뒤부터 엉덩이뼈 앞까지', cuts: ['tbone', 'deungsim', 'ansim'],
+        front: '갈비뼈가 끝난 허리를 자른 면입니다. 등뼈에서 옆으로 뻗은 뼈가 T자의 반쪽을 이룹니다. 뼈 위가 등심, 뼈 아래 작은 살이 안심입니다.',
+        four: '위쪽이 등심과 안심이 붙은 덩이, 아래쪽이 얇은 뱃살입니다. 왼쪽 절반은 거울처럼 똑같습니다.',
+        tags: [['등뼈', 'bone'], ['등심', 'deungsim'], ['안심', 'ansim', -2.2, 1.3], ['뱃살', 'yang'], ['내장이 있던 자리', -.12, -.3, -1.1, .6]],
+        blocks: [{ id: 'up', reg: 'up', short: '등심과 안심', view3: [-68, 14], view4: [-66, 14], say: '뼈를 사이에 두고 위에 등심, 아래에 안심이 붙어 있습니다.', parts: '뼈를 발라내면 등심과 안심, 뼈째 자르면 티본입니다.', pieces: [{ k: 'deungsim', reg: 'deungsim', say: '결이 곱고 담백합니다.' }, { k: 'ansim', reg: 'ansim', say: '한 마리에 두 줄만 나오는 부드러운 살입니다.', dy: -.05 }, { k: 'bone', n: '등뼈', reg: 'bone', say: '발라낸 뼈입니다.' }, { k: 'fatin', n: '떼어 낸 기름', reg: 'fatin', say: '안심 옆을 채운 기름입니다.' }] },
+          { id: 'tb', alt: 1, reg: 'up', short: '티본으로 자르기', view3: [-68, 14], view4: [-66, 14], say: '같은 덩이를 뼈를 발라내지 않고 그대로 자릅니다.', parts: '한 장에 등심과 안심이 함께 붙습니다.', pieces: [{ k: 'tbone', reg: 'up', say: 'T자 뼈의 위가 등심, 아래가 안심입니다.' }] },
+          { id: 'low', reg: 'low', short: '뱃살', lay: -75, view3: [-74, 16], view4: [-70, 20], say: '얇은 배 쪽 덩이입니다. 살과 기름이 겹겹입니다.', parts: '양은 배가 얇아 따로 이름을 붙여 파는 일이 드뭅니다. 다져서 소시지나 만두소에 씁니다.', pieces: [{ k: 'yang', n: '뱃살', reg: 'low', say: '기름이 많고 얇습니다.' }] }] },
+      { id: 'leg', name: '뒷다리', sec: 'lamb-leg', x: 1.5, disc: 1, what: '엉덩이뼈부터 무릎까지의 넓적다리', cuts: ['dari'],
+        front: '넓적다리를 가로로 자른 면입니다. 뼈를 가운데 두고 큰 살 네 덩이가 둘러쌉니다.',
+        tags: [['넓적다리뼈', 'bone'], ['바깥쪽 기름', .96, .1, .3, -2.4]],
+        blocks: [{ id: 'all', all: 1, short: '넓적다리', view4: [-76, 9], gap: .3, parts: '통째로 오븐에 굽거나, 뼈를 발라내고 살 덩이를 나눠 팝니다. 이름은 모두 다리살입니다.', pieces: [{ k: 'in', link: 'dari', n: '안쪽 살', reg: 'in', say: '가장 크고 부드러운 덩이입니다.' }, { k: 'out', link: 'dari', n: '바깥쪽 살', reg: 'out', say: '조금 더 단단합니다. 얇게 썰기 좋습니다.' }, { k: 'front', link: 'dari', n: '앞쪽 살', reg: 'front', say: '무릎 위의 둥근 살입니다.' }, { k: 'bone', n: '넓적다리뼈', reg: 'bone', say: '발라낸 뼈입니다.' }] }] },
+      { id: 'shank', name: '정강이', sec: 'lamb-shank', x: 1.5, disc: 1, what: '무릎 아래의 다리', cuts: ['satae'],
+        front: '정강이를 가로로 자른 면입니다. 굵은 뼈 하나를 작은 근육들이 힘줄에 싸여 둘러쌉니다.',
+        tags: [['정강이뼈', 'bone'], ['힘줄', .1, .16, .8, -2]],
+        blocks: [{ id: 'all', all: 1, short: '정강이', view4: [-70, 12], parts: '작아서 뼈를 발라내지 않고 통째로 팝니다. 한 사람에 하나씩 냅니다.', pieces: [{ k: 'satae', say: '뼈째 푹 익히면 살이 뼈에서 떨어질 만큼 부드러워집니다.', at: [.3, .45], to: [1.2, -1] }] }] }],
+    src: [['양 분할 기준 · 캐나다 식품검사청', 'https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/lamb'], ['고기 몸통의 구조 · 겔프대', 'https://animalbiosciences.uoguelph.ca/~swatland/ch4_1.htm'], ['부위별 조리 · 어메이징립스', 'https://amazingribs.com/tested-recipes-lamb-recipes-lamb-cuts/']] }
 };
 for (const k in CUT3D) Object.assign(CUT3D[k], { shape: `body/${k}.json`, side: `body/${k}-side.webp`, fin: `body/${k}-fin.webp`, cut: `body/${k}-cut.webp` });
 /* 부위마다 써는 법. 두께는 부위 화면의 마트 포장 설명과 같은 자료입니다 */
-const SLICE3D = { saku: '네모난 덩어리로 다듬고 더 썰지 않습니다.', sashimi: '네모난 덩어리로 다듬은 뒤, 흰 줄을 가로질러 0.5cm 안팎으로 썹니다.', chunk: '더 썰지 않고 덩이째 겉만 다듬습니다.', steak: '덩이를 가로질러 1.5~4cm로 두껍게 썹니다.', gui: '덩이를 가로질러 0.5~1cm로 썹니다.', belly: '덩이를 가로질러 0.5~2cm로 썹니다. 앞에서 본 단면이 그대로 한 장이 됩니다.', thin: '덩이를 가로질러 1~3mm로 얇게 썹니다.', cubes: '한입 크기로 깍둑썰기합니다.', strips: '결을 따라 길게 나눕니다.', ribs: '뼈째 짧게 토막 냅니다.', la: '갈비뼈 서너 대를 가로질러 얇게 썹니다.', bone: '뼈를 발라내지 않고 뼈째 두껍게 자릅니다.' };
+const SLICE3D = { saku: '네모난 덩어리로 다듬고 더 썰지 않습니다.', sashimi: '네모난 덩어리로 다듬은 뒤, 흰 줄을 가로질러 0.5cm 안팎으로 썹니다.', chunk: '더 썰지 않고 덩이째 겉만 다듬습니다.', steak: '덩이를 가로질러 1.5~4cm로 두껍게 썹니다.', gui: '덩이를 가로질러 0.5~1cm로 썹니다.', belly: '덩이를 가로질러 0.5~2cm로 썹니다. 앞에서 본 단면이 그대로 한 장이 됩니다.', thin: '덩이를 가로질러 1~3mm로 얇게 썹니다.', cubes: '한입 크기로 깍둑썰기합니다.', strips: '결을 따라 길게 나눕니다.', ribs: '뼈째 짧게 토막 냅니다.', la: '갈비뼈 서너 대를 가로질러 얇게 썹니다.', bone: '뼈를 발라내지 않고 뼈째 두껍게 자릅니다.', chop: '뼈와 뼈 사이를 갈라 한 대씩 나누거나, 뼈째 3cm 안팎으로 두껍게 자릅니다.' };
 
 /* 화면 */
-const STEP3D = ['통째', '단면', '나누기', '한 덩이', '부위', '포장'], B3 = { step: 0, zone: { tuna: 'front', beef: 'rib', pork: 'trunk' }, pick: '', part: '', on: '', arg: '', view: null, run: 0 };
+const STEP3D = ['통째', '단면', '나누기', '한 덩이', '부위', '포장'], B3 = { step: 0, zone: { tuna: 'front', bangeo: 'front', gwang: 'mid', lamb: 'rib', beef: 'rib', pork: 'trunk' }, pick: '', part: '', on: '', arg: '', view: null, run: 0 };
 const zone3 = () => CUT3D[S.theme].zones.find(z => z.id === B3.zone[S.theme]), block3 = () => { const z = zone3(); return z.blocks.find(b => b.id === B3.pick) || z.blocks[0]; };
 const steps3 = z => z.disc ? [0, 1, 4, 5] : [0, 1, 2, 3, 4, 5], cutId3 = p => p.link || (THEMES[S.theme].cuts[p.k] ? p.k : ''), pieceName = p => p.n || THEMES[S.theme].cuts[p.k].name;
 /* 포장할 수 있는 것: 지금 덩이의 조각과, 이 단면에 안 보이는 부위 */
 const packs3 = () => [...block3().pieces.filter(cutId3).map(p => ({ k: p.k, id: cutId3(p), name: p.link && p.k !== 'bone' ? pieceName(p) : THEMES[S.theme].cuts[cutId3(p)].name })), ...(zone3().also || []).map(([id]) => ({ k: id, id, name: THEMES[S.theme].cuts[id].name, lone: 1 }))].filter((p, i, L) => L.findIndex(q => q.k === p.k) === i);
 const part3 = () => { const L = packs3(); return L.find(p => p.k === B3.part) || L[0]; };
 const SLICED = { 'tuna-bae': 'body/p-tuna-bae.webp' };       // 썬 장의 모습이 덩이의 정면과 다른 부위
-function pack3() { const p = part3(), [form, use] = MART[S.theme][p.id], key = `${S.theme}-${p.id}`; return { key, src: SLICED[key] || faceSrc(S.theme, p.id, 'front'), form, use, name: THEMES[S.theme].cuts[p.id].name }; }
+function pack3() { const p = part3(), [form, use] = MART[S.theme][p.id], key = `${S.theme}-${p.id}`; return { key, src: SLICED[key] || faceSrc(S.theme, p.id, 'front'), form: form === 'frame' ? 'bone' : key === 'gwang-bol' ? 'ribs' : form, use, name: THEMES[S.theme].cuts[p.id].name }; }
 const chips3 = (L, on, d) => `<div class="chips3">${L.map(([k, n]) => `<button data-${d}="${k}" aria-pressed="${k === on}">${n}</button>`).join('')}</div>`;
 const sold3 = (id, name, say, k) => `<li data-piece="${k}">${id ? `<button data-b3part="${k}"><img src="${faceSrc(S.theme, id, 'front')}" alt="" width="104" height="74"><div><b>${name}</b><p>${say}</p></div>${ic(I.right, 18, 2)}</button>` : `<div><b>${name}</b><p>${say}</p></div>`}</li>`;
 function bodyText() {
@@ -167,7 +260,7 @@ function bodyText() {
 const bodyNav = (s = B3.step) => { const L = steps3(zone3()), i = L.indexOf(s), end = i === L.length - 1; return `<button class="btn" data-b3step="${L[i - 1] ?? 0}"${i ? '' : ' disabled'}>${ic(I.back, 18, 2)}이전</button><button class="btn main" data-b3step="${end ? 0 : L[i + 1]}">${end ? '다른 구간' : '다음'}${ic(I.right, 18, 2)}</button>`; };
 const bodySteps = () => { const L = steps3(zone3()); return STEP3D.map((n, i) => L.includes(i) ? `<li><button data-b3step="${i}" aria-current="${i === B3.step ? 'step' : 'false'}"><i>${L.indexOf(i) + 1}</i>${n}</button></li>` : '').join(''); };
 /* 부위 화면에서 바로 들어올 때: 그 부위가 나오는 구간과 덩이를 찾습니다 */
-function find3(t, id) { const best = { chu: 'front', aka: 'front', ansim: t === 'beef' ? 'loin' : 0, deungsim: 'trunk', samgyeop: 'trunk' }[id]; for (const z of [...CUT3D[t].zones].sort((a, b) => (b.id === best) - (a.id === best))) { for (const b of z.blocks) { const p = b.pieces.find(p => (p.link || p.k) === id); if (p) return { zone: z.id, pick: b.id, part: p.k }; } if (z.also?.some(a => a[0] === id)) return { zone: z.id, pick: z.blocks[0].id, part: id }; } }
+function find3(t, id) { const best = { chu: 'front', aka: 'front', deung: t === 'gwang' ? 'mid' : 'front', bae: t === 'gwang' ? 'mid' : 'front', jineu: 'mid', jung: 'front', sai: 'front', seodeori: 'mid', ansim: t !== 'pork' ? 'loin' : 0, deungsim: t === 'lamb' ? 'loin' : 'trunk', samgyeop: 'trunk' }[id]; for (const z of [...CUT3D[t].zones].sort((a, b) => (b.id === best) - (a.id === best))) { for (const b of z.blocks) { const p = b.pieces.find(p => (p.link || p.k) === id); if (p) return { zone: z.id, pick: b.id, part: p.k }; } if (z.also?.some(a => a[0] === id)) return { zone: z.id, pick: z.blocks[0].id, part: id }; } }
 function bodyPage() {
   if (S.arg && S.arg !== B3.arg) { const f = find3(S.theme, S.arg); if (f) { B3.zone[S.theme] = f.zone; B3.pick = f.pick; B3.part = f.part; B3.step = 4; } } else if (!S.arg && B3.arg) B3.step = 0; B3.arg = S.arg; if (B3.theme !== S.theme && !S.arg) { B3.step = 0; B3.pick = B3.part = ''; } B3.theme = S.theme; const z = zone3(); if (!steps3(z).includes(B3.step)) B3.step = 1;
   return `<div class="band"><div class="top"><a class="icon" style="margin-left:-10px" href="#${S.theme}-cut" aria-label="부위 화면으로">${ic(I.back)}</a><h1 style="flex:1;font-size:var(--f22)">3D로 잘라 보기</h1></div><div class="themes">${Object.keys(CUT3D).map(k => `<a href="#${k}-body"${k === S.theme ? ' aria-current="true"' : ''}>${THEMES[k].name}</a>`).join('')}</div>

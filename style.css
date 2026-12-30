@@ -8,7 +8,7 @@
   --pad: 20px; --r: 10px; --r-l: 12px; --tap: 44px;
   --body: Pre, "Noto Sans KR", sans-serif; --title: Buri, "Nanum Myeongjo", serif;
 }
-[data-theme=tuna] { --band: #D8E5EA; } [data-theme=bangeo] { --band: #DDE8DF; } [data-theme=beef] { --band: #F1E2DA; } [data-theme=pork] { --band: #F6E1DF; } [data-theme=lamb] { --band: #E4E3D0; }
+[data-theme=tuna] { --band: #D8E5EA; } [data-theme=bangeo] { --band: #DDE8DF; } [data-theme=gwang] { --band: #E9E6D8; } [data-theme=beef] { --band: #F1E2DA; } [data-theme=pork] { --band: #F6E1DF; } [data-theme=lamb] { --band: #E4E3D0; }
 @font-face { font-family: Pre; font-weight: 45 920; font-display: swap; src: url(pretendard.woff2) format("woff2"); }
 @font-face { font-family: Buri; font-weight: 700; font-display: swap; src: url(maruburi.woff2) format("woff2"); }
 
@@ -38,7 +38,7 @@ main { flex: 1; padding-bottom: 24px; }
 .btn.warn { background: none; color: var(--red); }
 .icon { width: var(--tap); height: var(--tap); display: grid; place-items: center; }
 .themes, .switch { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: var(--r-l); background: rgba(19, 38, 46, .07); }
-.themes { margin: 0 var(--pad); }
+.themes { margin: 0 var(--pad); grid-auto-columns: auto; } @media (max-width: 374px) { .themes a { font-size: var(--f15); } }
 .themes a, .switch button { min-height: var(--tap); display: grid; place-items: center; border-radius: var(--r); font-size: var(--f16); font-weight: 500; text-decoration: none; color: var(--ink); }
 .switch { background: var(--soft); } .switch button { font-size: var(--f15); color: var(--sub); }
 .themes [aria-current], .switch [aria-pressed=true] { background: #fff; font-weight: 700; color: var(--ink); } .switch [aria-pressed=true] { box-shadow: 0 1px 3px rgba(19, 38, 46, .16); }
@@ -152,3 +152,5 @@ input[type=range] { width: 100%; height: 36px; margin: 0; accent-color: var(--re
 .flow3 { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .flow3 li { display: grid; grid-template-columns: 52px 1fr; } .flow3 p { line-height: 1.5; } .mart3 { margin: 0; } .mart3 img { width: 100%; height: auto; border-radius: var(--r-l); } #b3text h3 { font-size: var(--f16); }
 .b3nav { padding: 12px var(--pad) 0; } .b3, .b3 + p { user-select: none; -webkit-user-select: none; }
 #huebox { padding-bottom: 20px; }
+
+.more { display: grid; gap: 10px; margin: 0; } .more > div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; } .more dt { font-weight: 700; } .more dd { margin: 0; }
